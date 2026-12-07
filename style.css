@@ -253,6 +253,43 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 }
 .work-card:hover .work-visual { box-shadow: 0 30px 60px -30px rgba(20,20,20,.4); }
 .work-visual::after { content: ""; position: absolute; inset: 0; background: var(--grain-soft); pointer-events: none; }
+/* Case study covers (from each case study's hero) */
+.v-cx { background: #cfe3f7; }
+.v-alfred { background: #3f8a78; }
+.cover-bg, .cover-full {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transition: transform 1s var(--ease);
+}
+.cover-full { object-position: 50% 30%; }
+.cx-hero {
+  position: relative; z-index: 1; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 7% 7% 0; text-align: center;
+}
+.cx-title {
+  font-family: var(--display); font-weight: 600; color: #fff;
+  font-size: clamp(14px, 1.7vw, 22px); line-height: 1.15; letter-spacing: -.01em;
+  max-width: 30ch; text-shadow: 0 1px 12px rgba(30, 70, 120, .25);
+}
+.cx-shot {
+  width: 88%; margin-top: auto; translate: 0 6%;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -10px 40px -10px rgba(20, 40, 80, .35);
+  transition: transform 1s var(--ease);
+}
+.work-card:hover .cover-bg, .work-card:hover .cover-full { transform: scale(1.05); }
+.work-card:hover .cx-shot { transform: translateY(-4%); }
+.case-tag {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .92); color: var(--ink);
+  font-size: 12px; font-weight: 600;
+  border: 2px solid var(--ink); box-shadow: 0 3px 0 0 var(--ink);
+  transition: transform .4s var(--spring);
+}
+.work-card:hover .case-tag { transform: translateY(-3px) rotate(-2deg); }
+.work-card--case .work-visual::after { opacity: .5; }
+
 .v-calc { background: var(--brand); }
 .v-two { background: var(--ink); }
 .v-three { background: var(--lime); }
