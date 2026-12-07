@@ -1,0 +1,240 @@
+/* ─────────────────────────────────────────────
+   EDIT ME: your details live here.
+   ───────────────────────────────────────────── */
+const CONFIG = {
+  name: "Your Name",
+  firstName: "You",
+  initials: "YN",
+  email: "you@example.com",
+  linkedin: "#",
+  city: "Home base",
+  timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, // e.g. "Asia/Kolkata"
+};
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* ── Fill in config ── */
+$$("[data-name]").forEach((el) => (el.textContent = CONFIG.name));
+$$("[data-first]").forEach((el) => (el.textContent = CONFIG.firstName));
+$$("[data-initials]").forEach((el) => (el.textContent = CONFIG.initials));
+$$("[data-email]").forEach((el) => (el.textContent = CONFIG.email));
+$$("[data-mailto]").forEach((el) => (el.href = "mailto:" + CONFIG.email));
+$$("[data-linkedin]").forEach((el) => (el.href = CONFIG.linkedin));
+$("[data-city]").textContent = CONFIG.city;
+$("[data-year]").textContent = new Date().getFullYear();
+document.title = CONFIG.name + " · Designer & Developer";
+
+/* ── Giant footer name: split into letters that hop on hover ── */
+const giant = $(".giant");
+giant.innerHTML = [...CONFIG.name].map((c) => (c === " " ? " " : '<span class="ch">' + c + "</span>")).join("");
+
+/* ── Reveal on scroll ── */
+const io = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+  { threshold: 0.15 }
+);
+$$(".reveal").forEach((el) => io.observe(el));
+
+/* ── Active nav link ── */
+const navLinks = $$(".nav a");
+const sectionIO = new IntersectionObserver(
+  (entries) =>
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+    }),
+  { rootMargin: "-45% 0px -50% 0px" }
+);
+$$("section[id], footer[id]").forEach((s) => sectionIO.observe(s));
+
+/* ── Copy email ── */
+const toast = $("[data-toast]");
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(showToast.t);
+  showToast.t = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+$("[data-copy]").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(CONFIG.email); showToast("Email copied ✓"); }
+  catch { showToast(CONFIG.email); }
+});
+
+/* ── Hero: parallax float layer + tilting ID card ── */
+const hero = $("[data-hero]");
+const card = $("[data-tilt]");
+if (!reduce && matchMedia("(pointer: fine)").matches) {
+  const floats = $$(".tokens > *");
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    floats.forEach((el) => {
+      const d = +el.dataset.depth || 10;
+      el.style.setProperty("--px", (-nx * d * 2).toFixed(1));
+      el.style.setProperty("--py", (-ny * d * 2).toFixed(1));
+    });
+    card.style.setProperty("--ry", (nx * 16).toFixed(2) + "deg");
+    card.style.setProperty("--rx", (-ny * 12).toFixed(2) + "deg");
+  });
+  hero.addEventListener("pointerleave", () => {
+    floats.forEach((el) => { el.style.setProperty("--px", 0); el.style.setProperty("--py", 0); });
+    card.style.setProperty("--ry", "0deg");
+    card.style.setProperty("--rx", "0deg");
+  });
+}
+
+/* "Hi" button swaps greetings */
+const hiBtn = $("[data-hi]");
+const greetings = ["Hi, I'm {n}", "Hola!", "Namaste 🙏", "Bonjour!", "Ciao!", "Hey there"];
+let gi = 0;
+hiBtn.addEventListener("click", () => {
+  gi = (gi + 1) % greetings.length;
+  $(".hi-text", hiBtn).textContent = greetings[gi].replace("{n}", CONFIG.firstName);
+  hiBtn.animate([{ scale: 1 }, { scale: 1.15 }, { scale: 1 }], { duration: 400, easing: "cubic-bezier(.3,1.5,.5,1)" });
+});
+
+/* ── About: lines light up as you scroll ── */
+const lines = $$("[data-lines] .line");
+function lightLines() {
+  const mid = innerHeight * 0.62;
+  lines.forEach((l) => l.classList.toggle("lit", l.getBoundingClientRect().top < mid));
+}
+addEventListener("scroll", lightLines, { passive: true });
+lightLines();
+
+/* ── Process board ── */
+const STEPS = [
+  {
+    caption: "<b>Listen.</b> Talk to users, teammates and the data before touching pixels.",
+    notes: [
+      ["user", "“I never know where my settings are.”", 6, 12, -3],
+      ["PM", "Signups dropped 4% after the redesign.", 38, 8, 2, "blue"],
+      ["support", "Top ticket: how do I export?", 70, 14, -2],
+      ["user", "“Feels slow on my phone.”", 14, 52, 3],
+      ["analytics", "62% of visits are mobile.", 46, 48, -1, "lime"],
+      ["eng", "Old API, but we can cache it.", 74, 56, 2],
+    ],
+  },
+  {
+    caption: "<b>Sketch.</b> Many rough ideas, quickly. Throw most away, keep the obvious one.",
+    notes: [
+      ["idea A", "Settings in a ⌘K command bar", 8, 14, -2, "blue"],
+      ["idea B", "One-tap export on every table", 42, 10, 3],
+      ["idea C", "Skeleton loaders on mobile", 72, 18, -3],
+      ["cut", "Onboarding tour (nobody reads it)", 16, 56, 2, "ink"],
+      ["keep", "Bottom nav for mobile", 50, 54, -2, "lime"],
+    ],
+  },
+  {
+    caption: "<b>Build.</b> Prototype in real code so we can feel it, not just look at it.",
+    notes: [
+      ["component", "&lt;CommandBar /&gt;", 10, 12, -2, "ink"],
+      ["tokens", "space: 4 · 8 · 16 · 24", 44, 16, 2],
+      ["a11y", "Focus rings + 4.5:1 contrast", 72, 10, -3, "lime"],
+      ["perf", "LCP 2.8s → 1.3s", 18, 56, 3, "blue"],
+      ["review", "Tested with 5 users ✓", 54, 58, -1],
+    ],
+  },
+  {
+    caption: "<b>Ship.</b> Release, measure, iterate. Then do it again.",
+    notes: [
+      ["release", "v2.0 is live 🚀", 30, 14, -2, "blue"],
+      ["metric", "Signups +11% in 2 weeks", 62, 20, 3, "lime"],
+      ["support", "Export tickets −40%", 10, 52, 2],
+      ["next", "What do we learn next?", 52, 58, -3, "ink"],
+    ],
+  },
+];
+const board = $("[data-board]");
+const caption = $("[data-caption]");
+const badge = $("[data-badge]");
+const stepBtns = $$("[data-step]");
+let step = 0, autoplay;
+
+function renderStep(i) {
+  step = i;
+  stepBtns.forEach((b, j) => {
+    b.classList.toggle("is-active", j === i);
+    b.classList.toggle("pill", j === i);
+    b.setAttribute("aria-selected", j === i);
+  });
+  const s = STEPS[i];
+  board.innerHTML = s.notes
+    .map(([who, text, x, y, r, tone = ""], k) =>
+      '<div class="note ' + tone + '" style="--x:' + x + "%;--y:" + y + "%;--r:" + r + "deg;--d:" + k * 0.08 + 's"><small>' + who + "</small>" + text + "</div>")
+    .join("");
+  caption.innerHTML = s.caption;
+  badge.textContent = s.notes.length + " notes";
+}
+stepBtns.forEach((b) =>
+  b.addEventListener("click", () => { clearInterval(autoplay); renderStep(+b.dataset.step); })
+);
+renderStep(0);
+if (!reduce) {
+  const boardIO = new IntersectionObserver(([e]) => {
+    clearInterval(autoplay);
+    if (e.isIntersecting) autoplay = setInterval(() => renderStep((step + 1) % STEPS.length), 4200);
+  }, { threshold: 0.4 });
+  boardIO.observe(board);
+}
+
+/* ── Work cards: soft tilt ── */
+if (!reduce && matchMedia("(pointer: fine)").matches) {
+  $$("[data-tilt-soft]").forEach((v) => {
+    v.addEventListener("pointermove", (e) => {
+      const r = v.getBoundingClientRect();
+      v.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2) + "deg");
+      v.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - 0.5) * 8).toFixed(2) + "deg");
+    });
+    v.addEventListener("pointerleave", () => { v.style.setProperty("--rx", "0deg"); v.style.setProperty("--ry", "0deg"); });
+  });
+}
+
+/* ── Playground: drag stickers, double-click to tidy ── */
+const play = $("[data-playground]");
+const stickers = $$(".sticker", play);
+const home = stickers.map((s) => [s.style.getPropertyValue("--x"), s.style.getPropertyValue("--y")]);
+let z = 10;
+stickers.forEach((s) => {
+  s.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    s.setPointerCapture(e.pointerId);
+    s.classList.add("dragging");
+    s.style.zIndex = ++z;
+    const pr = play.getBoundingClientRect();
+    const sr = s.getBoundingClientRect();
+    const ox = e.clientX - sr.left, oy = e.clientY - sr.top;
+    const move = (ev) => {
+      const x = Math.max(0, Math.min(ev.clientX - pr.left - ox, pr.width - sr.width));
+      const y = Math.max(0, Math.min(ev.clientY - pr.top - oy, pr.height - sr.height));
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+    };
+    const up = () => {
+      s.classList.remove("dragging");
+      s.removeEventListener("pointermove", move);
+      s.removeEventListener("pointerup", up);
+    };
+    s.addEventListener("pointermove", move);
+    s.addEventListener("pointerup", up);
+  });
+});
+play.addEventListener("dblclick", () => {
+  stickers.forEach((s, i) => { s.style.left = home[i][0]; s.style.top = home[i][1]; });
+});
+
+/* ── Live clock ── */
+const clockEl = $("[data-clock]");
+const statusEl = $("[data-status]");
+function tick() {
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: CONFIG.timeZone });
+  clockEl.textContent = fmt.format(now);
+  const h = +new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: CONFIG.timeZone }).format(now);
+  statusEl.textContent = h >= 9 && h < 19 ? "online" : h >= 19 && h < 23 ? "🍝 offline" : "😴 asleep";
+}
+tick();
+setInterval(tick, 15000);
