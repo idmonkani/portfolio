@@ -89,6 +89,7 @@ if (!reduce && matchMedia("(pointer: fine)").matches) {
     const nx = (e.clientX - r.left) / r.width - 0.5;
     const ny = (e.clientY - r.top) / r.height - 0.5;
     floats.forEach((el) => {
+      if (el.classList.contains("is-dragging")) return;
       const d = +el.dataset.depth || 10;
       el.style.setProperty("--px", (-nx * d * 2).toFixed(1));
       el.style.setProperty("--py", (-ny * d * 2).toFixed(1));
@@ -274,4 +275,66 @@ setInterval(tick, 15000);
       word.classList.remove("is-in");
     }, 450);
   }, 2200);
+})();
+
+/* ── Hero stickers: drag them anywhere on the blue hero (positions remembered) ── */
+(() => {
+  const layer = $(".intro .tokens");
+  if (!layer) return;
+  const stickers = $$(".stk-wrap", layer);
+  const mq = matchMedia("(max-width: 720px)");
+  const key = () => "ac-stickers-" + (mq.matches ? "m" : "d");
+  const load = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; } };
+  const save = (all) => { try { localStorage.setItem(key(), JSON.stringify(all)); } catch {} };
+  const place = (el, x, y) => {
+    el.style.setProperty("--x", x.toFixed(2) + "%", "important");
+    el.style.setProperty("--y", y.toFixed(2) + "%", "important");
+  };
+  const home = stickers.map((el) => [el.style.getPropertyValue("--x"), el.style.getPropertyValue("--y")]);
+  const goHome = (el, i) => { el.style.setProperty("--x", home[i][0]); el.style.setProperty("--y", home[i][1]); };
+  const restore = () => {
+    const saved = load();
+    stickers.forEach((el, i) => (saved[i] ? place(el, saved[i][0], saved[i][1]) : goHome(el, i)));
+  };
+  restore();
+  mq.addEventListener("change", restore);
+
+  let top = 10;
+  stickers.forEach((el, i) => {
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const W = layer.clientWidth, H = layer.clientHeight;
+      const sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop;
+      const w = el.offsetWidth, h = el.offsetHeight;
+      let moved = false, x = 0, y = 0;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add("is-dragging");
+      el.style.zIndex = ++top;
+      const move = (ev) => {
+        const nx = Math.min(Math.max(ox + ev.clientX - sx, -w * 0.4), W - w * 0.6);
+        const ny = Math.min(Math.max(oy + ev.clientY - sy, -h * 0.2), H - h * 0.6);
+        if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 3) moved = true;
+        x = (nx / W) * 100; y = (ny / H) * 100;
+        if (moved) place(el, x, y);
+      };
+      const up = () => {
+        el.classList.remove("is-dragging");
+        el.removeEventListener("pointermove", move);
+        el.removeEventListener("pointerup", up);
+        el.removeEventListener("pointercancel", up);
+        if (moved) { const all = load(); all[i] = [x, y]; save(all); }
+      };
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointercancel", up);
+    });
+    // double-click sends a sticker back to where it started
+    el.addEventListener("dblclick", () => {
+      const all = load();
+      all[i] = null;
+      save(all);
+      goHome(el, i);
+    });
+  });
 })();
