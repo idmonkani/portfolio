@@ -87,11 +87,13 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 /* ── Paper stickers (hero) ── */
 @property --p { syntax: "<length>"; inherits: true; initial-value: 0px; }
 .stk-wrap {
-  rotate: var(--r, 0deg); pointer-events: auto; cursor: default;
+  rotate: var(--r, 0deg); scale: var(--s, 1); pointer-events: auto; cursor: default;
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.28)) drop-shadow(0 10px 14px rgba(5,12,70,.35));
 }
+.stk-badge svg { transition: rotate .6s var(--spring); }
+.stk-badge:hover svg { rotate: 14deg; }
 .stk-svg { display: block; overflow: visible; font-family: var(--display); }
-.stk-svg polygon, .stk-svg circle:first-child { stroke: #fff; stroke-width: 9; paint-order: stroke; stroke-linejoin: miter; }
+.stk-svg polygon, .stk-svg > circle:first-child { stroke: #fff; stroke-width: 9; paint-order: stroke; stroke-linejoin: miter; }
 .stk {
   --p: var(--peel, 26px);
   position: relative; display: block; padding: 6px; background: #fff;
@@ -122,10 +124,10 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .peel-tr::after { right: 0; top: 0; clip-path: polygon(0 0, 100% 100%, 0 100%);
   background: linear-gradient(45deg, #fffdf8 0%, #ece7dc 30%, #cfc8b9 46%, #8f887a 50%, transparent 50%); }
 @media (max-width: 720px) {
-  .stk-wrap { scale: .72; transform-origin: 0 0; display: none; }
+  .stk-wrap { scale: calc(var(--s, 1) * .8); transform-origin: 0 0; display: none; }
   .stk-wrap:nth-child(1) { display: block; --x: 3% !important; --y: 57% !important; }
-  .stk-wrap:nth-child(3) { display: block; --x: 40% !important; --y: 54% !important; }
-  .stk-wrap:nth-child(5) { display: block; --x: 70% !important; --y: 55% !important; }
+  .stk-badge { display: block; --x: 52% !important; --y: 54% !important; }
+
 }
 
 /* ───────── Reveal ───────── */
