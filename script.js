@@ -2,13 +2,15 @@
    EDIT ME: your details live here.
    ───────────────────────────────────────────── */
 const CONFIG = {
-  name: "Your Name",
-  firstName: "You",
-  initials: "YN",
-  email: "you@example.com",
-  linkedin: "#",
-  city: "Home base",
-  timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, // e.g. "Asia/Kolkata"
+  name: "Animesh Chandra",
+  firstName: "Animesh",
+  footerName: "Animesh C", // shown big in the footer
+  initials: "AC",
+  email: "animeshc871@gmail.com",
+  linkedin: "https://www.linkedin.com/in/animesh-chandra-45b0651a8",
+  resume: "https://drive.google.com/file/d/1HTcobWKXWYX0NOkeEn69kQ4-WoP2hIgC/view",
+  city: "Gurugram, India",
+  timeZone: "Asia/Kolkata",
 };
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,13 +24,28 @@ $$("[data-initials]").forEach((el) => (el.textContent = CONFIG.initials));
 $$("[data-email]").forEach((el) => (el.textContent = CONFIG.email));
 $$("[data-mailto]").forEach((el) => (el.href = "mailto:" + CONFIG.email));
 $$("[data-linkedin]").forEach((el) => (el.href = CONFIG.linkedin));
+$$("[data-resume]").forEach((el) => (el.href = CONFIG.resume));
 $("[data-city]").textContent = CONFIG.city;
 $("[data-year]").textContent = new Date().getFullYear();
-document.title = CONFIG.name + " · Designer & Developer";
+document.title = CONFIG.name + " · Product Designer & Builder";
 
 /* ── Giant footer name: split into letters that hop on hover ── */
 const giant = $(".giant");
-giant.innerHTML = [...CONFIG.name].map((c) => (c === " " ? " " : '<span class="ch">' + c + "</span>")).join("");
+$$("[data-footer-name]").forEach((el) => (el.textContent = CONFIG.footerName));
+giant.innerHTML = [...CONFIG.footerName].map((c) => (c === " " ? " " : '<span class="ch">' + c + "</span>")).join("");
+/* scale the giant name so it always fits one line */
+function fitGiant() {
+  giant.style.fontSize = "100px";
+  giant.style.width = "max-content";
+  const natural = giant.getBoundingClientRect().width;
+  giant.style.width = "";
+  const ps = getComputedStyle(giant.parentElement);
+  const w = giant.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - 4;
+  giant.style.fontSize = Math.min(250, (96 * w) / natural) + "px";
+}
+fitGiant();
+addEventListener("resize", fitGiant);
+document.fonts && document.fonts.ready.then(fitGiant);
 
 /* ── Reveal on scroll ── */
 const io = new IntersectionObserver(
