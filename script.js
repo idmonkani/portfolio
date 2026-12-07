@@ -107,7 +107,7 @@ if (!reduce && matchMedia("(pointer: fine)").matches) {
 const hiBtn = $("[data-hi]");
 const greetings = ["Hi, I'm {n}", "Hola!", "Namaste 🙏", "Bonjour!", "Ciao!", "Hey there"];
 let gi = 0;
-hiBtn.addEventListener("click", () => {
+if (hiBtn) hiBtn.addEventListener("click", () => {
   gi = (gi + 1) % greetings.length;
   $(".hi-text", hiBtn).textContent = greetings[gi].replace("{n}", CONFIG.firstName);
   hiBtn.animate([{ scale: 1 }, { scale: 1.15 }, { scale: 1 }], { duration: 400, easing: "cubic-bezier(.3,1.5,.5,1)" });
