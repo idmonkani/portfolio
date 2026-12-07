@@ -81,7 +81,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   height: 56px; padding: 6px; gap: 6px;
 }
 .nav a { display: flex; align-items: center; height: 100%; padding: 0 22px; border-radius: 0; font-size: 15px; transition: background .2s, color .2s; }
-.nav a:hover, .nav a.is-active { background: var(--ink); color: #fff; }
+.nav a:hover, .nav a.is-active { background: var(--brand); color: #fff; }
 
 /* ───────── Reveal ───────── */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease) var(--delay, 0s), transform .8s var(--ease) var(--delay, 0s); }
@@ -161,12 +161,16 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .scribble { font-family: var(--hand); color: var(--brand); font-size: 30px; line-height: .9; }
 /* ───────── Intro: blue stage, headline + hanging ID card ───────── */
 .intro {
-  position: relative; min-height: max(100svh, 760px); overflow: clip;
+  position: relative; min-height: max(87svh, 660px); overflow: clip;
   display: flex; align-items: center;
   padding: 120px var(--gutter) 80px;
   background: var(--grain) var(--brand); background-size: 160px; color: #fff;
 }
 .intro .hero-copy { position: relative; z-index: 3; max-width: 920px; text-align: left; }
+.swap { display: inline-block; vertical-align: bottom; overflow: clip; overflow-clip-margin: 0; padding-bottom: .1em; margin-bottom: -.1em; }
+.swap-word { display: inline-block; transition: transform .45s cubic-bezier(.7, 0, .2, 1), opacity .45s; }
+.swap-word.is-out { transform: translateY(-105%); opacity: 0; }
+.swap-word.is-in { transform: translateY(105%); opacity: 0; transition: none; }
 .intro .display { color: #fff; font-size: calc(var(--h1) * 1.4); }
 .intro .muted { color: #b8c2ff; }
 .intro .sub { color: rgba(255,255,255,.8); }
@@ -523,7 +527,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 
 /* ───────── Responsive ───────── */
 @media (max-width: 1000px) {
-  .intro { align-items: flex-end; padding-bottom: 48px; min-height: max(100svh, 700px); }
+  .intro { align-items: flex-end; padding-bottom: 48px; min-height: max(87svh, 620px); }
   .lanyard { --bw: 224px; --L: 88px; right: 50%; margin-right: calc(var(--bw) / -2); }
   .intro .hero-copy { margin-top: 470px; }
   .pass-face { padding: 22px 14px 14px; border-radius: 0; }
