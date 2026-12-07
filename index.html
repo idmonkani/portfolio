@@ -3,92 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Portfolio</title>
-  <meta name="description" content="Portfolio of Your Name: designer and developer." />
+  <title>Your Name · Designer &amp; Developer</title>
+  <meta name="description" content="Your Name designs interfaces, prototypes ideas and ships code." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="logo">YN</a>
-    <nav>
-      <a href="#work">Work</a>
+  <!-- ───────── Header ───────── -->
+  <header class="header">
+    <a href="#top" class="pill logo" aria-label="Home">
+      <span class="logo-dot" aria-hidden="true"></span><span data-initials>YN</span>
+    </a>
+    <nav class="pill nav" aria-label="Main">
       <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#play">Play</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="pill copy" type="button" data-copy>
+      <span class="copy-email" data-email>you@example.com</span>
+      <span class="btn-blue">Copy</span>
+    </button>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Designer &amp; Developer</p>
-      <h1>Hi, I'm <span class="accent">Your Name</span>.<br />I build thoughtful things for the web.</h1>
-      <p class="lede">I design and build clean, fast, accessible interfaces. Currently open to new projects and collaborations.</p>
-      <div class="cta">
-        <a class="btn primary" href="#work">See my work</a>
-        <a class="btn" href="#contact">Get in touch</a>
+    <!-- ───────── Hero ───────── -->
+    <section class="hero" data-hero>
+      <div class="tokens" aria-hidden="true">
+        <span class="t" data-depth="10" style="--x:8%;--y:24%;--d:0s">#1f3dff</span>
+        <span class="t" data-depth="14" style="--x:82%;--y:30%;--d:-2s">display: grid</span>
+        <span class="t" data-depth="8" style="--x:20%;--y:58%;--d:-4s">⌘K</span>
+        <span class="t" data-depth="12" style="--x:74%;--y:62%;--d:-1s">git push</span>
+        <span class="t" data-depth="6" style="--x:34%;--y:90%;--d:-3s">16 / 24</span>
+        <span class="t" data-depth="10" style="--x:64%;--y:92%;--d:-5s">.tsx</span>
+        <span class="t" data-depth="16" style="--x:4%;--y:46%;--d:-6s">auto layout</span>
+        <span class="t" data-depth="8" style="--x:92%;--y:46%;--d:-2.5s">=&gt;</span>
+        <span class="t" data-depth="6" style="--x:40%;--y:6%;--d:-2.2s">8px</span>
+        <span class="t" data-depth="12" style="--x:2%;--y:88%;--d:-5.5s">:hover</span>
+        <span class="obj obj-chip" data-depth="22" style="--x:12%;--y:14%;--d:-1s;--r:-8deg">Aa</span>
+        <span class="obj obj-score" data-depth="28" style="--x:86%;--y:12%;--d:-3s;--r:6deg"><span>72</span></span>
+        <span class="obj obj-chip obj-blue" data-depth="20" style="--x:9%;--y:70%;--d:-2s;--r:6deg">✦ ship it</span>
+        <span class="obj obj-keys" data-depth="18" style="--x:84%;--y:76%;--d:-4s;--r:-4deg"><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i></span>
+        <span class="obj obj-chip obj-lime" data-depth="24" style="--x:70%;--y:10%;--d:-5s;--r:-6deg">{ }</span>
+        <span class="obj obj-cursor" data-depth="30" style="--x:24%;--y:34%;--d:-1.5s">
+          <svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#141414" stroke-width="2" stroke-linejoin="round"/></svg>
+          <b>you</b>
+        </span>
       </div>
-    </section>
 
-    <section id="work" class="section">
-      <h2>Selected work</h2>
-      <div class="grid">
-        <a class="card" href="https://github.com/idmonkani/html-calculator" target="_blank" rel="noopener">
-          <div class="thumb t1">=</div>
-          <div class="card-body">
-            <h3>HTML Calculator</h3>
-            <p>A clean, responsive calculator built with HTML, CSS and JavaScript.</p>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          </div>
-        </a>
-        <article class="card">
-          <div class="thumb t2">✦</div>
-          <div class="card-body">
-            <h3>Project Two</h3>
-            <p>Short description of the problem, what you built, and the result.</p>
-            <ul class="tags"><li>Design</li><li>Frontend</li></ul>
-          </div>
-        </article>
-        <article class="card">
-          <div class="thumb t3">◐</div>
-          <div class="card-body">
-            <h3>Project Three</h3>
-            <p>Short description of the problem, what you built, and the result.</p>
-            <ul class="tags"><li>UX</li><li>Prototyping</li></ul>
-          </div>
-        </article>
-      </div>
-    </section>
+      <h1 class="display reveal">
+        I design interfaces<br />
+        <span class="muted">that feel <span class="ring" aria-hidden="true"></span> obvious.</span>
+      </h1>
+      <p class="sub reveal" style="--delay:.1s">Designer &amp; front-end developer. I prototype ideas and ship the code.</p>
 
-    <section id="about" class="section about">
-      <h2>About</h2>
-      <div class="about-grid">
-        <p>Write a few sentences about yourself here: what you do, what you care about, and what kind of work you're looking for.</p>
-        <div>
-          <h3>Skills</h3>
-          <ul class="skills">
-            <li>UI / UX Design</li><li>HTML &amp; CSS</li><li>JavaScript</li>
-            <li>Figma</li><li>Responsive Design</li><li>Git &amp; GitHub</li>
-          </ul>
+      <div class="stage reveal" style="--delay:.2s">
+        <div class="id-card" data-tilt>
+          <div class="id-top">
+            <span class="id-chip"></span>
+            <span class="mono">PORTFOLIO / 2026</span>
+          </div>
+          <div class="id-avatar" aria-hidden="true"><span data-initials>YN</span></div>
+          <div class="id-name" data-name>Your Name</div>
+          <div class="id-role mono">designer · developer</div>
+          <div class="id-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
+        <button class="pill hi" type="button" data-hi>
+          <span class="hi-text">Hi, I'm <span data-first>You</span></span>
+          <span class="wave" aria-hidden="true">👋</span>
+        </button>
+        <p class="scribble scribble-left" aria-hidden="true">
+          that's me,<br />more or less
+          <svg viewBox="0 0 120 40" class="scribble-arrow"><path d="M4 8 C 40 4, 80 14, 112 30 M112 30 l-12 -2 M112 30 l-4 -11" /></svg>
+        </p>
       </div>
     </section>
 
-    <section id="contact" class="section contact">
-      <h2>Let's work together</h2>
-      <p class="lede">Have a project in mind? I'd love to hear about it.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:you@example.com">Email me</a>
-        <a class="btn" href="https://github.com/idmonkani" target="_blank" rel="noopener">GitHub</a>
+    <!-- ───────── About (scroll-highlight) ───────── -->
+    <section id="about" class="about">
+      <p class="about-lead reveal">I build at the edge of <span class="pill tag">design</span> and <span class="pill tag">code</span>.</p>
+      <p class="about-lines" data-lines>
+        <span class="line">I <span class="word-pill">listen</span> to people &amp; problems,</span>
+        <span class="line"><span class="word-pill">sketch</span> the simplest idea,</span>
+        <span class="line">and <span class="word-pill">ship</span> the design &amp; the code</span>
+        <span class="line">until it <span class="word-pill">works</span> for real users.</span>
+      </p>
+    </section>
+
+    <!-- ───────── Process (tabs + board) ───────── -->
+    <section id="process" class="section">
+      <h2 class="display center reveal">Many tools,<br /><span class="muted"><span class="ink-blue">one job:</span> things that work.</span></h2>
+
+      <div class="steps reveal" role="tablist" aria-label="Process">
+        <button class="pill step is-active" role="tab" data-step="0">Listen</button>
+        <button class="step" role="tab" data-step="1">Sketch</button>
+        <button class="step" role="tab" data-step="2">Build</button>
+        <button class="step" role="tab" data-step="3">Ship</button>
+      </div>
+
+      <div class="board reveal">
+        <div class="board-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="mono board-title">process.board</span>
+          <span class="board-badge" data-badge>6 notes</span>
+        </div>
+        <div class="board-body" data-board></div>
+      </div>
+      <p class="board-caption" data-caption></p>
+    </section>
+
+    <!-- ───────── Work ───────── -->
+    <section id="work" class="section">
+      <div class="section-head">
+        <h2 class="display reveal">Selected <span class="muted">work.</span></h2>
+        <p class="section-note reveal">Things I designed and built. Most of them I also shipped myself.</p>
+      </div>
+
+      <div class="work-grid">
+        <a class="work-card reveal" href="https://github.com/idmonkani/html-calculator" target="_blank" rel="noopener">
+          <div class="work-visual v-calc" data-tilt-soft aria-hidden="true">
+            <span class="corner">↗</span>
+            <div class="calc">
+              <div class="calc-screen mono">128 × 3 = <b>384</b></div>
+              <div class="calc-keys"><i>7</i><i>8</i><i>9</i><i class="op">÷</i><i>4</i><i>5</i><i>6</i><i class="op">×</i><i>1</i><i>2</i><i>3</i><i class="op">=</i></div>
+            </div>
+          </div>
+          <p class="caption"><b>A calculator that just works</b><span>HTML Calculator · Side project</span></p>
+        </a>
+
+        <article class="work-card reveal" style="--delay:.08s">
+          <div class="work-visual v-two" data-tilt-soft aria-hidden="true">
+            <span class="corner">↗</span>
+            <div class="mini-ui">
+              <div class="mini-row"><span class="mini-av"></span><span class="mini-line w60"></span></div>
+              <div class="mini-chart"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:92%"></i></div>
+              <div class="mini-btn">Get started</div>
+            </div>
+          </div>
+          <p class="caption"><b>Project two: one line on the outcome</b><span>Client · Product design</span></p>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="work-visual v-three" data-tilt-soft aria-hidden="true">
+            <span class="corner">↗</span>
+            <div class="sticker-stack">
+              <span class="pill s1">Aa</span>
+              <span class="pill s2">◐ dark</span>
+              <span class="pill s3">8 / 16 / 24</span>
+              <span class="pill s4 btn-blue">Primary</span>
+            </div>
+          </div>
+          <p class="caption"><b>Project three: a design system</b><span>Client · Figma &amp; code</span></p>
+        </article>
+
+        <article class="work-card reveal" style="--delay:.08s">
+          <div class="work-visual v-soon">
+            <div class="soon">
+              <p class="display-sm">More, soon.</p>
+              <p class="soon-note">Want the full case studies?</p>
+              <a class="pill btn-blue" href="#contact">Ask me ↗</a>
+            </div>
+          </div>
+          <p class="caption"><b>Case studies</b><span>On request</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── Play (draggable stickers) ───────── -->
+    <section id="play" class="section">
+      <div class="section-head">
+        <h2 class="display reveal">About me. <span class="muted">Off the clock.</span></h2>
+        <p class="section-note reveal">Things I like outside of work. Drag them around, make a mess. Double-click to tidy up.</p>
+      </div>
+      <div class="playground reveal" data-playground>
+        <span class="sticker" style="--x:6%;--y:14%;--r:-8deg">☕ coffee</span>
+        <span class="sticker" style="--x:30%;--y:56%;--r:6deg">🎧 lo-fi</span>
+        <span class="sticker" style="--x:58%;--y:18%;--r:-4deg">📷 film photos</span>
+        <span class="sticker" style="--x:76%;--y:60%;--r:10deg">🎮 indie games</span>
+        <span class="sticker" style="--x:14%;--y:72%;--r:4deg">✏️ sketchbooks</span>
+        <span class="sticker" style="--x:46%;--y:76%;--r:-6deg">🚲 long rides</span>
+        <span class="sticker" style="--x:82%;--y:12%;--r:-12deg">🌱 plants</span>
+        <span class="sticker sticker--blue" style="--x:40%;--y:36%;--r:2deg">⌨️ side projects</span>
+        <p class="scribble scribble-play" aria-hidden="true">go on, drag one</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© <span id="year"></span> Your Name</p>
+  <!-- ───────── Contact ───────── -->
+  <footer id="contact" class="contact">
+    <div class="contact-inner">
+      <div class="contact-top">
+        <div>
+          <h2 class="contact-title">Let's build something.<br /><span class="soft">Open to freelance, full-time &amp; fun side projects.</span></h2>
+          <div class="contact-links">
+            <a class="pill pill-white" href="https://github.com/idmonkani" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="pill pill-white" href="#" data-linkedin>LinkedIn ↗</a>
+            <a class="pill pill-white" href="mailto:you@example.com" data-mailto>Email ↗</a>
+          </div>
+        </div>
+        <div class="clock-card">
+          <span class="clock-badge">local time</span>
+          <span class="clock-city" data-city>Home base</span>
+          <span class="clock-time mono" data-clock>--:--</span>
+          <span class="clock-status"><i></i><span data-status>online</span></span>
+        </div>
+      </div>
+      <a class="pill pill-white back" href="#top">↑ Back to top</a>
+      <p class="giant" data-name aria-hidden="true">Your Name</p>
+      <div class="contact-foot">
+        <span>© <span data-year></span> <span data-name>Your Name</span></span>
+        <span class="mono">designed &amp; coded by hand</span>
+      </div>
+    </div>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <div class="toast" data-toast role="status" aria-live="polite">Copied ✓</div>
+
+  <script src="script.js"></script>
 </body>
 </html>
