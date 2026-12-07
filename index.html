@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name: designer and developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="logo">YN</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Designer &amp; Developer</p>
+      <h1>Hi, I'm <span class="accent">Your Name</span>.<br />I build thoughtful things for the web.</h1>
+      <p class="lede">I design and build clean, fast, accessible interfaces. Currently open to new projects and collaborations.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <h2>Selected work</h2>
+      <div class="grid">
+        <a class="card" href="https://github.com/idmonkani/html-calculator" target="_blank" rel="noopener">
+          <div class="thumb t1">=</div>
+          <div class="card-body">
+            <h3>HTML Calculator</h3>
+            <p>A clean, responsive calculator built with HTML, CSS and JavaScript.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+        </a>
+        <article class="card">
+          <div class="thumb t2">✦</div>
+          <div class="card-body">
+            <h3>Project Two</h3>
+            <p>Short description of the problem, what you built, and the result.</p>
+            <ul class="tags"><li>Design</li><li>Frontend</li></ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb t3">◐</div>
+          <div class="card-body">
+            <h3>Project Three</h3>
+            <p>Short description of the problem, what you built, and the result.</p>
+            <ul class="tags"><li>UX</li><li>Prototyping</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <h2>About</h2>
+      <div class="about-grid">
+        <p>Write a few sentences about yourself here: what you do, what you care about, and what kind of work you're looking for.</p>
+        <div>
+          <h3>Skills</h3>
+          <ul class="skills">
+            <li>UI / UX Design</li><li>HTML &amp; CSS</li><li>JavaScript</li>
+            <li>Figma</li><li>Responsive Design</li><li>Git &amp; GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Let's work together</h2>
+      <p class="lede">Have a project in mind? I'd love to hear about it.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:you@example.com">Email me</a>
+        <a class="btn" href="https://github.com/idmonkani" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Your Name</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
