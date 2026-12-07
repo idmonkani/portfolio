@@ -125,8 +125,8 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   background: linear-gradient(45deg, #fffdf8 0%, #ece7dc 30%, #cfc8b9 46%, #8f887a 50%, transparent 50%); }
 @media (max-width: 720px) {
   .stk-wrap { scale: calc(var(--s, 1) * .8); transform-origin: 0 0; display: none; }
-  .stk-wrap:nth-child(1) { display: block; --x: 3% !important; --y: 57% !important; }
-  .stk-badge { display: block; --x: 52% !important; --y: 54% !important; }
+  .stk-wrap:nth-child(1) { display: block; --x: 4% !important; --y: 46% !important; }
+  .stk-badge { display: block; --x: 52% !important; --y: 43.5% !important; }
 
 }
 
@@ -208,7 +208,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .scribble { font-family: var(--hand); color: var(--brand); font-size: 30px; line-height: .9; }
 /* ───────── Intro: blue stage, headline + hanging ID card ───────── */
 .intro {
-  position: relative; min-height: max(87svh, 660px); overflow: clip;
+  position: relative; min-height: max(100svh, 760px); overflow: clip;
   display: flex; align-items: center;
   padding: 120px var(--gutter) 80px;
   background: var(--grain) var(--brand); background-size: 160px; color: #fff;
@@ -221,6 +221,12 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .intro .display { color: #fff; font-size: calc(var(--h1) * 1.4); }
 .intro .muted { color: #b8c2ff; }
 .intro .sub { color: rgba(255,255,255,.8); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.cta { height: 50px; padding: 0 22px; gap: 10px; font-size: 15px; font-weight: 600; }
+.cta svg { width: 18px; height: 18px; }
+.cta-primary { background: var(--lime); color: var(--ink); }
+.cta-ghost { background: transparent; color: #fff; border-color: #fff; box-shadow: 0 4px 0 0 rgba(0,0,0,.35); }
+a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0 rgba(0,0,0,.35); }
 .intro .ring { animation-name: ringSpinBlue; border-color: var(--lime); }
 @keyframes ringSpinBlue {
   0%, 100% { transform: scale(1); border-color: var(--lime); }
@@ -574,9 +580,9 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 
 /* ───────── Responsive ───────── */
 @media (max-width: 1000px) {
-  .intro { align-items: flex-end; padding-bottom: 48px; min-height: max(87svh, 620px); }
+  .intro { align-items: flex-end; padding-bottom: 48px; min-height: max(100svh, 700px); }
   .lanyard { --bw: 224px; --L: 88px; right: 50%; margin-right: calc(var(--bw) / -2); }
-  .intro .hero-copy { margin-top: 470px; }
+  .intro .hero-copy { margin-top: 560px; }
   .pass-face { padding: 22px 14px 14px; border-radius: 0; }
   .pass-name { font-size: 22px; }
   .pass-row { font-size: 9px; }
