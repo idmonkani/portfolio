@@ -74,10 +74,14 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   transition: transform .6s var(--spring);
 }
 .logo:hover .logo-dot { transform: rotate(180deg) scale(1.1); }
-.nav { padding: 0 4px; gap: 0; }
-.nav a { padding: 8px 14px; border-radius: 0; font-size: 15px; transition: background .2s, color .2s; }
+.logo, a.logo:hover, a.logo:active { box-shadow: none; }
+.logo { height: 56px; padding: 0 20px 0 10px; }
+.nav {
+  position: absolute; left: 50%; top: 0; translate: -50% 0;
+  height: 56px; padding: 6px; gap: 6px;
+}
+.nav a { display: flex; align-items: center; height: 100%; padding: 0 22px; border-radius: 0; font-size: 15px; transition: background .2s, color .2s; }
 .nav a:hover, .nav a.is-active { background: var(--ink); color: #fff; }
-.copy { padding: 0 4px 0 18px; gap: 12px; font-size: 14px; }
 
 /* ───────── Reveal ───────── */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease) var(--delay, 0s), transform .8s var(--ease) var(--delay, 0s); }
@@ -529,8 +533,8 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   .pass-hello { font-size: 34px; margin: 12px 0 8px; }
   .pass-link { padding: 8px 0; }
   .pass-link span { font-size: 13px; }
-  .copy-email { display: none; }
-  .copy { padding: 0 4px; }
+  .nav { gap: 2px; padding: 5px; }
+  .nav a { padding: 0 14px; }
   .me-note { right: auto; left: -4%; top: -9%; font-size: 26px; transform: rotate(-5deg); text-align: left; }
   .me-arrow { display: none; }
   .me .hi { left: auto; right: -4%; top: auto; bottom: 14%; }
