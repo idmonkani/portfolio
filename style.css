@@ -84,6 +84,50 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .nav a:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--ink); }
 .nav a.is-active, .nav a.is-active:hover { background: var(--brand); color: #fff; }
 
+/* ── Paper stickers (hero) ── */
+@property --p { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.stk-wrap {
+  rotate: var(--r, 0deg); pointer-events: auto; cursor: default;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.28)) drop-shadow(0 10px 14px rgba(5,12,70,.35));
+}
+.stk-svg { display: block; overflow: visible; font-family: var(--display); }
+.stk-svg polygon, .stk-svg circle:first-child { stroke: #fff; stroke-width: 9; paint-order: stroke; stroke-linejoin: miter; }
+.stk {
+  --p: var(--peel, 26px);
+  position: relative; display: block; padding: 6px; background: #fff;
+  transition: --p .5s var(--spring);
+}
+.stk-wrap:hover .stk { --p: calc(var(--peel, 26px) * 1.9); }
+.stk b {
+  display: block; padding: 12px 16px; background: var(--c); color: var(--fg);
+  font-family: var(--display); font-weight: 800; font-size: 21px; line-height: .95;
+  letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
+}
+.stk b.mono { font-family: var(--mono); font-weight: 500; font-size: 17px; text-transform: none; letter-spacing: 0; padding: 14px 16px; }
+.stk b.hand { font-family: "Reenie Beanie", cursive; font-weight: 400; font-size: 34px; text-transform: none; padding: 4px 16px 6px; line-height: 1; }
+/* the lifted corner: cut away from the sticker, folded back on top */
+.stk::after {
+  content: ""; position: absolute; width: var(--p); height: var(--p);
+}
+.peel-br { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--p)), calc(100% - var(--p)) 100%, 0 100%); }
+.peel-br::after { right: 0; bottom: 0; clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(135deg, #fffdf8 0%, #ece7dc 30%, #cfc8b9 46%, #8f887a 50%, transparent 50%); }
+.peel-tl { clip-path: polygon(var(--p) 0, 100% 0, 100% 100%, 0 100%, 0 var(--p)); }
+.peel-tl::after { left: 0; top: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(315deg, #fffdf8 0%, #ece7dc 30%, #cfc8b9 46%, #8f887a 50%, transparent 50%); }
+.peel-bl { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--p) 100%, 0 calc(100% - var(--p))); }
+.peel-bl::after { left: 0; bottom: 0; clip-path: polygon(0 0, 100% 0, 100% 100%);
+  background: linear-gradient(225deg, #fffdf8 0%, #ece7dc 30%, #cfc8b9 46%, #8f887a 50%, transparent 50%); }
+.peel-tr { clip-path: polygon(0 0, calc(100% - var(--p)) 0, 100% var(--p), 100% 100%, 0 100%); }
+.peel-tr::after { right: 0; top: 0; clip-path: polygon(0 0, 100% 100%, 0 100%);
+  background: linear-gradient(45deg, #fffdf8 0%, #ece7dc 30%, #cfc8b9 46%, #8f887a 50%, transparent 50%); }
+@media (max-width: 720px) {
+  .stk-wrap { scale: .72; transform-origin: 0 0; display: none; }
+  .stk-wrap:nth-child(1) { display: block; --x: 3% !important; --y: 57% !important; }
+  .stk-wrap:nth-child(3) { display: block; --x: 40% !important; --y: 54% !important; }
+  .stk-wrap:nth-child(5) { display: block; --x: 70% !important; --y: 55% !important; }
+}
+
 /* ───────── Reveal ───────── */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease) var(--delay, 0s), transform .8s var(--ease) var(--delay, 0s); }
 .reveal.in { opacity: 1; transform: none; }
@@ -547,7 +591,6 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 @media (max-width: 720px) {
   .nav { display: none; }
   .work-grid { grid-template-columns: 1fr; }
-  .tokens > :nth-child(n+9) { display: none; }
   .note { width: 46%; font-size: 12px; }
   .clock-card { rotate: 0deg; }
   .hero-sticky { padding-top: 80px; }
