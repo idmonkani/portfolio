@@ -80,7 +80,7 @@ $("[data-copy]").addEventListener("click", async () => {
 });
 
 /* ── Hero: parallax float layer + tilting ID card ── */
-const hero = $("[data-hero]");
+const hero = $("[data-intro]");
 const card = $("[data-tilt]") || document.createElement("div");
 if (!reduce && matchMedia("(pointer: fine)").matches) {
   const floats = $$(".tokens > *");
