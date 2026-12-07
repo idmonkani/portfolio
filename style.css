@@ -74,14 +74,15 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   transition: transform .6s var(--spring);
 }
 .logo:hover .logo-dot { transform: rotate(180deg) scale(1.1); }
-.logo, a.logo:hover, a.logo:active { box-shadow: none; }
+.logo, a.logo:hover, a.logo:active { box-shadow: none; border: 0; }
 .logo { height: 56px; padding: 0 20px 0 10px; }
 .nav {
   position: absolute; left: 50%; top: 0; translate: -50% 0;
   height: 56px; padding: 6px; gap: 6px;
 }
 .nav a { display: flex; align-items: center; height: 100%; padding: 0 22px; border-radius: 0; font-size: 15px; transition: background .2s, color .2s; }
-.nav a:hover, .nav a.is-active { background: var(--brand); color: #fff; }
+.nav a:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--ink); }
+.nav a.is-active, .nav a.is-active:hover { background: var(--brand); color: #fff; }
 
 /* ───────── Reveal ───────── */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease) var(--delay, 0s), transform .8s var(--ease) var(--delay, 0s); }
