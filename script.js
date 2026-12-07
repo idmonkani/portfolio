@@ -255,3 +255,23 @@ function tick() {
 }
 tick();
 setInterval(tick, 15000);
+
+/* ── Hero: rotating word ("I design …") ── */
+(() => {
+  const word = $("[data-swap] .swap-word");
+  if (!word || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const words = ["interfaces", "systems", "flows", "products", "emotions", "experiences"];
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    word.classList.add("is-out");
+    setTimeout(() => {
+      i = (i + 1) % words.length;
+      word.textContent = words[i];
+      word.classList.remove("is-out");
+      word.classList.add("is-in");
+      void word.offsetWidth;            // restart from below
+      word.classList.remove("is-in");
+    }, 450);
+  }, 2200);
+})();
