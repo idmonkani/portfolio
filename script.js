@@ -74,7 +74,7 @@ function showToast(msg) {
   clearTimeout(showToast.t);
   showToast.t = setTimeout(() => toast.classList.remove("show"), 1800);
 }
-$("[data-copy]").addEventListener("click", async () => {
+$("[data-copy]")?.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(CONFIG.email); showToast("Email copied ✓"); }
   catch { showToast(CONFIG.email); }
 });
