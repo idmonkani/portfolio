@@ -32,10 +32,8 @@
       transition: opacity .4s var(--ease);
     }
     .case-frame.ready .case-load { opacity: 0; pointer-events: none; }
-    @media (max-width: 900px) { .case-bar .nav { display: none; } }
     @media (max-width: 520px) {
       .case-bar { padding: 10px 12px 12px; }
-      .case-bar .logo { display: none; }
       .next .label { display: none; }
       .pill { height: 40px; }
     }
@@ -45,15 +43,7 @@
   <header class="case-bar">
     <div class="left">
       <a href="/#work" class="pill case-back" data-back aria-label="Back to work"><span class="arr">←</span> Back</a>
-      <a href="/" class="pill logo" aria-label="Home"><span class="logo-dot" aria-hidden="true"></span>AC</a>
     </div>
-    <nav class="pill nav" aria-label="Main">
-      <a href="/#about">About</a>
-      <a href="/#process">Process</a>
-      <a href="/#work" class="is-active">Work</a>
-      <a href="/#play">Play</a>
-      <a href="/#contact">Contact</a>
-    </nav>
     <div class="right">
       <a href="/cx" class="pill next"><span class="label">Next: CX</span> <span class="arr">→</span></a>
     </div>
