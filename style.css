@@ -162,8 +162,8 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   padding: 120px var(--gutter) 80px;
   background: var(--grain) var(--brand); background-size: 160px; color: #fff;
 }
-.intro .hero-copy { position: relative; z-index: 3; max-width: 640px; text-align: left; }
-.intro .display { color: #fff; }
+.intro .hero-copy { position: relative; z-index: 3; max-width: 920px; text-align: left; }
+.intro .display { color: #fff; font-size: calc(var(--h1) * 1.4); }
 .intro .muted { color: #b8c2ff; }
 .intro .sub { color: rgba(255,255,255,.8); }
 .intro .ring { animation-name: ringSpinBlue; border-color: var(--lime); }
