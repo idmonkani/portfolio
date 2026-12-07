@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CX Operations · Animesh Chandra</title>
+  <meta name="description" content="Case study: a role-based CX Operations system for Stanza Living that cut agent intervention time by 61%." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    body { display: flex; flex-direction: column; background: #fff; }
+    .case-bar {
+      flex: none; position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px var(--gutter) 16px; background: #fff; border-bottom: 2px solid var(--ink);
+    }
+    .case-bar .left, .case-bar .right { display: flex; align-items: center; gap: 10px; }
+    .case-back { padding: 0 18px 0 12px; font-weight: 600; }
+    .case-back .arr { display: inline-block; transition: transform .3s var(--spring); }
+    .case-back:hover .arr { transform: translateX(-4px); }
+    .next { font-weight: 600; }
+    .next .arr { display: inline-block; transition: transform .3s var(--spring); }
+    .next:hover .arr { transform: translateX(4px); }
+    .case-frame { flex: 1; position: relative; background: var(--p1); }
+    .case-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .case-load {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: var(--display); font-weight: 720; font-size: 20px; color: var(--g);
+      transition: opacity .4s var(--ease);
+    }
+    .case-frame.ready .case-load { opacity: 0; pointer-events: none; }
+    @media (max-width: 900px) { .case-bar .nav { display: none; } }
+    @media (max-width: 520px) {
+      .case-bar { padding: 10px 12px 12px; }
+      .case-bar .logo { display: none; }
+      .next .label { display: none; }
+      .pill { height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="case-bar">
+    <div class="left">
+      <a href="/#work" class="pill case-back" data-back aria-label="Back to work"><span class="arr">←</span> Back</a>
+      <a href="/" class="pill logo" aria-label="Home"><span class="logo-dot" aria-hidden="true"></span>AC</a>
+    </div>
+    <nav class="pill nav" aria-label="Main">
+      <a href="/#about">About</a>
+      <a href="/#process">Process</a>
+      <a href="/#work" class="is-active">Work</a>
+      <a href="/#play">Play</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="right">
+      <a href="/alfred" class="pill next"><span class="label">Next: Alfred</span> <span class="arr">→</span></a>
+    </div>
+  </header>
+  <main class="case-frame">
+    <div class="case-load">Loading case study…</div>
+    <iframe src="https://idmonk.framer.website/latest-case-studies/cx-case-main-done" title="CX Operations case study" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </main>
+  <script>
+    var f = document.querySelector(".case-frame");
+    f.querySelector("iframe").addEventListener("load", function () { f.classList.add("ready"); });
+    // Go back to the exact spot on the homepage when we came from it.
+    document.querySelector("[data-back]").addEventListener("click", function (e) {
+      try {
+        var r = document.referrer && new URL(document.referrer);
+        if (r && r.origin === location.origin && (r.pathname === "/" || r.pathname === "/index.html") && history.length > 1) {
+          e.preventDefault(); history.back();
+        }
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
