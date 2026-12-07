@@ -87,9 +87,16 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 /* ── Paper stickers (hero) ── */
 @property --p { syntax: "<length>"; inherits: true; initial-value: 0px; }
 .stk-wrap {
-  rotate: var(--r, 0deg); scale: var(--s, 1); pointer-events: auto; cursor: default;
+  rotate: var(--r, 0deg); scale: var(--s, 1); pointer-events: auto; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.28)) drop-shadow(0 10px 14px rgba(5,12,70,.35));
+  transition: transform .9s var(--ease), scale .3s var(--spring), filter .3s;
 }
+.stk-wrap.is-dragging {
+  cursor: grabbing; scale: calc(var(--s, 1) * 1.08); animation-play-state: paused;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)) drop-shadow(0 22px 26px rgba(5,12,70,.45));
+}
+.stk-wrap.is-dragging .stk { --p: calc(var(--peel, 26px) * 2.4); }
 .stk-badge svg { transition: rotate .6s var(--spring); }
 .stk-badge:hover svg { rotate: 14deg; }
 .stk-svg { display: block; overflow: visible; font-family: var(--display); }
@@ -125,6 +132,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   background: linear-gradient(45deg, #fffdf8 0%, #ece7dc 30%, #cfc8b9 46%, #8f887a 50%, transparent 50%); }
 @media (max-width: 720px) {
   .stk-wrap { scale: calc(var(--s, 1) * .8); transform-origin: 0 0; display: none; }
+  .stk-wrap.is-dragging { scale: calc(var(--s, 1) * .86); }
   .stk-wrap:nth-child(1) { display: block; --x: 4% !important; --y: 46% !important; }
   .stk-badge { display: block; --x: 52% !important; --y: 43.5% !important; }
 
@@ -234,7 +242,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   50% { transform: scale(1.05); border-color: #ff4fa3; border-radius: 50%; }
   75% { transform: scale(.8); border-color: #fff; border-radius: 22%; }
 }
-.intro .tokens { z-index: 1; }
+.intro .tokens { z-index: 5; }
 .intro .tokens .t { color: rgba(255,255,255,.4); }
 .intro .obj { color: var(--ink); }
 .intro .obj-blue { background: #ff4fa3; color: #fff; }
