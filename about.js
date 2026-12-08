@@ -120,8 +120,7 @@
     f.className = "pola";
     const img = p.src ? '<img src="' + p.src + '" alt="' + p.cap + '" loading="lazy" draggable="false" />' : "";
     f.innerHTML =
-      '<div class="pola-card"><div class="pola-img" role="img" aria-label="' + p.cap + '" style="--h1:' + (p.a || "#eee") + ";--h2:" + (p.b || "#ccc") + '">' + img + "</div>" +
-      "<figcaption>" + p.cap + "</figcaption></div>";
+      '<div class="pola-card"><div class="pola-img" role="img" aria-label="' + p.cap + '" style="--h1:' + (p.a || "#eee") + ";--h2:" + (p.b || "#ccc") + '">' + img + "</div></div>";
     return f;
   }
   // vector from an element's resting centre to the folder's centre
