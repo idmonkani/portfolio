@@ -9,8 +9,58 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+<script>
+  // hold the hero back until the loader lifts (safety net if scripts fail)
+  document.documentElement.classList.add("is-loading");
+  setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 9000);
+</script>
 </head>
 <body>
+<!-- embroidery filters for the hero patches -->
+<svg class="sr-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="emb" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1 0.09" numOctaves="2" seed="7" result="tex"/>
+      <feColorMatrix in="tex" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.75 0 0 0 .5" result="texA"/>
+      <feComposite in="texA" in2="SourceAlpha" operator="in" result="threads"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="blur"/>
+      <feSpecularLighting in="blur" surfaceScale="3.5" specularConstant=".6" specularExponent="16" lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="235" elevation="50"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feComposite in="SourceGraphic" in2="specIn" operator="arithmetic" k2="1" k3=".5" result="lit"/>
+      <feMerge><feMergeNode in="lit"/><feMergeNode in="threads"/></feMerge>
+    </filter>
+    <filter id="emb-t" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08 1.3" numOctaves="1" seed="3" result="tex"/>
+      <feColorMatrix in="tex" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.6 0 0 0 .38" result="texA"/>
+      <feComposite in="texA" in2="SourceAlpha" operator="in" result="threads"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="blur"/>
+      <feSpecularLighting in="blur" surfaceScale="2" specularConstant=".55" specularExponent="12" lighting-color="#ffffff" result="spec">
+        <feDistantLight azimuth="235" elevation="55"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feComposite in="SourceGraphic" in2="specIn" operator="arithmetic" k2="1" k3=".45" result="lit"/>
+      <feOffset in="SourceAlpha" dy="1.2" result="off"/>
+      <feFlood flood-color="#000" flood-opacity=".35"/>
+      <feComposite in2="off" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/><feMergeNode in="threads"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+<!-- ───────── Loader ───────── -->
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader-mat">
+    <div class="rulers" data-rulers></div>
+    <span class="loader-meta tl">AC — portfolio</span>
+    <span class="loader-meta tr">N° 026 · ’26</span>
+    <svg class="loader-hello" viewBox="0 0 760 220"><text x="380" y="160" text-anchor="middle">hi, i'm animesh</text></svg>
+    <span class="loader-meta bl">product designer · builder</span>
+    <span class="loader-meta br">gurugram, in</span>
+  </div>
+  <div class="loader-tab"><span>loading <b data-load-pct>0</b>%</span></div>
+</div>
+
   <!-- ───────── Header ───────── -->
   <header class="header">
     <a href="#top" class="pill logo" aria-label="Home">
@@ -23,53 +73,141 @@
       <a href="#play">Play</a>
       <a href="#contact">Contact</a>
     </nav>
-  </header>
+  <button class="pill sound" type="button" data-sound aria-pressed="false" aria-label="Sound off — turn on">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span>
+  </button>
+</header>
 
   <main id="top">
     <!-- ───────── Hero ───────── -->
     <section class="intro" data-intro>
-      <div class="tokens" aria-hidden="true">
-        <!-- paper stickers: some stuck flat, some half peeled -->
-        <span class="stk-wrap" data-depth="16" style="--x:5%;--y:17%;--d:0s;--r:-7deg;--s:.88">
-          <span class="stk peel-br" style="--c:var(--lime);--fg:var(--ink)"><b>Systems<br>thinker</b></span>
-        </span>
-        <span class="stk-wrap" data-depth="12" style="--x:23%;--y:11%;--d:-3s;--r:4deg;--s:.74">
-          <svg class="stk-svg" viewBox="-8 -8 256 92" width="236"><polygon points="34,0 34,16 206,16 206,0 240,38 206,76 206,60 34,60 34,76 0,38" fill="#ffd43b"/><text x="120" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#141414" letter-spacing=".5">AUTO LAYOUT</text></svg>
-        </span>
-        <span class="stk-wrap" data-depth="20" style="--x:58%;--y:70%;--d:-5s;--r:12deg;--s:.78">
-          <svg class="stk-svg" viewBox="-8 -8 144 144" width="132"><polygon points="64.0,4.0 75.1,15.3 90.0,9.9 95.2,24.9 110.9,26.6 109.0,42.3 122.5,50.6 114.0,64.0 122.5,77.4 109.0,85.7 110.9,101.4 95.2,103.1 90.0,118.1 75.1,112.7 64.0,124.0 52.9,112.7 38.0,118.1 32.8,103.1 17.1,101.4 19.0,85.7 5.5,77.4 14.0,64.0 5.5,50.6 19.0,42.3 17.1,26.6 32.8,24.9 38.0,9.9 52.9,15.3" fill="#ff6a2b"/><text x="64" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="#141414">◇ ◆ ◇</text><text x="64" y="77" text-anchor="middle" font-size="15" font-weight="800" fill="#141414">COMPONENTS</text></svg>
-        </span>
-        <span class="stk-wrap" data-depth="14" style="--x:82%;--y:86%;--d:-2s;--r:-5deg;--s:.78">
-          <span class="stk peel-br" style="--c:var(--ink);--fg:var(--lime)"><b class="mono">--variables</b></span>
-        </span>
-        <span class="stk-wrap" data-depth="18" style="--x:89%;--y:34%;--d:-4s;--r:8deg;--s:.76">
-          <svg class="stk-svg" viewBox="-8 -8 136 136" width="122"><circle cx="60" cy="60" r="60" fill="#fff"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1f3dff" stroke-width="3"/><text x="60" y="56" text-anchor="middle" font-size="17" font-weight="800" fill="#1f3dff">DESIGN</text><text x="60" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#1f3dff">SYSTEMS</text></svg>
-        </span>
-        <span class="stk-wrap" data-depth="10" style="--x:30%;--y:87%;--d:-1s;--r:-3deg;--s:.82">
-          <svg class="stk-svg" viewBox="-9 -9 278 88" width="250"><polygon points="0,0 260,0 242,35 260,70 0,70 18,35" fill="#ff5a4e"/><polygon points="30,8 230,8 230,62 30,62" fill="none" stroke="#fff4e0" stroke-width="1.5" stroke-dasharray="4 4"/><text x="130" y="35" text-anchor="middle" font-size="18.5" font-weight="800" fill="#fff4e0" letter-spacing="0">PRODUCT THINKING</text><text x="130" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fff4e0" letter-spacing="1">why → what → how</text></svg>
-        </span>
-        <span class="stk-wrap" data-depth="12" style="--x:4%;--y:88%;--d:-6s;--r:-4deg;--s:.74">
-          <span class="stk peel-bl" style="--c:#fff;--fg:#ff4fa3"><b class="hand">user research ✎</b></span>
-        </span>
-        <span class="stk-wrap stk-badge" data-depth="22" style="--x:44%;--y:10%;--d:-3.5s;--r:-9deg;--s:.9">
-          <svg class="stk-svg" viewBox="-10 -10 180 180" width="196" role="img" aria-label="3+ years of experience, NID graduate">
-            <defs>
-              <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffc8ec"/><stop offset=".28" stop-color="#bfe9ff"/>
-                <stop offset=".52" stop-color="#e4ff9e"/><stop offset=".76" stop-color="#fff0a8"/><stop offset="1" stop-color="#d7c4ff"/>
-                <animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="9s" repeatCount="indefinite"/>
-              </linearGradient>
-              <path id="ring" d="M80,80 m-59,0 a59,59 0 1,1 118,0 a59,59 0 1,1 -118,0"/>
-            </defs>
-            <polygon points="80.0,0.5 84.1,2.4 87.8,6.2 91.3,8.4 95.4,7.4 100.1,4.9 104.6,4.4 107.9,7.4 110.2,12.2 112.9,15.4 117.1,15.7 122.3,14.8 126.7,15.7 128.9,19.6 129.7,24.8 131.3,28.7 135.2,30.3 140.4,31.1 144.3,33.3 145.2,37.7 144.3,42.9 144.6,47.1 147.8,49.8 152.6,52.1 155.6,55.4 155.1,59.9 152.6,64.6 151.6,68.7 153.8,72.2 157.6,75.9 159.5,80.0 157.6,84.1 153.8,87.8 151.6,91.3 152.6,95.4 155.1,100.1 155.6,104.6 152.6,107.9 147.8,110.2 144.6,112.9 144.3,117.1 145.2,122.3 144.3,126.7 140.4,128.9 135.2,129.7 131.3,131.3 129.7,135.2 128.9,140.4 126.7,144.3 122.3,145.2 117.1,144.3 112.9,144.6 110.2,147.8 107.9,152.6 104.6,155.6 100.1,155.1 95.4,152.6 91.3,151.6 87.8,153.8 84.1,157.6 80.0,159.5 75.9,157.6 72.2,153.8 68.7,151.6 64.6,152.6 59.9,155.1 55.4,155.6 52.1,152.6 49.8,147.8 47.1,144.6 42.9,144.3 37.7,145.2 33.3,144.3 31.1,140.4 30.3,135.2 28.7,131.3 24.8,129.7 19.6,128.9 15.7,126.7 14.8,122.3 15.7,117.1 15.4,112.9 12.2,110.2 7.4,107.9 4.4,104.6 4.9,100.1 7.4,95.4 8.4,91.3 6.2,87.8 2.4,84.1 0.5,80.0 2.4,75.9 6.2,72.2 8.4,68.7 7.4,64.6 4.9,59.9 4.4,55.4 7.4,52.1 12.2,49.8 15.4,47.1 15.7,42.9 14.8,37.7 15.7,33.3 19.6,31.1 24.8,30.3 28.7,28.7 30.3,24.8 31.1,19.6 33.3,15.7 37.7,14.8 42.9,15.7 47.1,15.4 49.8,12.2 52.1,7.4 55.4,4.4 59.9,4.9 64.6,7.4 68.7,8.4 72.2,6.2 75.9,2.4" fill="url(#holo)"/>
-            <circle cx="80" cy="80" r="70" fill="none" stroke="#141414" stroke-width="1.5" stroke-dasharray="2 4"/>
-            <text font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="500" fill="#141414" letter-spacing="1"><textPath href="#ring" textLength="366" lengthAdjust="spacing">NID GRADUATE ✦ NID GRADUATE ✦ </textPath></text>
-            <circle cx="80" cy="80" r="47" fill="#141414"/>
-            <text x="80" y="87" text-anchor="middle" font-size="44" font-weight="800" fill="#c8f560" letter-spacing="-1">3+</text>
-            <text x="80" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#fff" letter-spacing=".4">YRS EXPERIENCE</text>
-          </svg>
-        </span>
-      </div>
+      <div class="rulers" data-rulers aria-hidden="true"></div>
+<div class="tokens" aria-hidden="true">
+  <!-- woven / embroidered patches — drag them anywhere -->
+  <span class="stk-wrap" data-depth="16" style="--x:5%;--y:15%;--d:0s;--r:-6deg;--s:1.06">
+    <svg class="patch" viewBox="-12 -12 224 154" width="196">
+      <g filter="url(#emb)">
+        <rect x="0" y="0" width="200" height="130" rx="20" fill="#1d2b2c" stroke="#5fc4ad" stroke-width="12" paint-order="stroke"/>
+        <rect class="satin" x="0" y="0" width="200" height="130" rx="20" stroke="#3e9c86" stroke-width="12"/>
+        <rect class="run" x="12" y="12" width="176" height="106" rx="12" stroke="#f3ecdc" stroke-width="1.6" opacity=".75"/>
+        <g filter="url(#emb-t)" fill="#5fc4ad">
+          <polygon points="22,40 48,28 48,46 35,52 35,64 22,70"/>
+          <polygon points="62,62 49,68 49,80 36,86 36,104 62,92" transform="translate(-14 -4)"/>
+        </g>
+        <g filter="url(#emb-t)" font-weight="800" font-size="31" fill="#f6f1e4" letter-spacing="-.5">
+          <text x="70" y="61">stanza</text>
+          <text x="70" y="94">living</text>
+        </g>
+      </g>
+    </svg>
+  </span>
+  <span class="stk-wrap" data-depth="12" style="--x:22%;--y:9%;--d:-3s;--r:5deg;--s:1">
+    <svg class="patch" viewBox="-12 -12 244 154" width="204">
+      <g filter="url(#emb)">
+        <ellipse cx="110" cy="65" rx="110" ry="65" fill="#fff3d6" stroke="#e8452c" stroke-width="12" paint-order="stroke"/>
+        <ellipse class="satin" cx="110" cy="65" rx="110" ry="65" stroke="#b72f1c" stroke-width="12"/>
+        <ellipse class="run" cx="110" cy="65" rx="97" ry="52" stroke="#e8452c" stroke-width="1.6" opacity=".8"/>
+        <g filter="url(#emb-t)" font-weight="800" text-anchor="middle">
+          <text x="110" y="56" font-size="27" fill="#1b2a8a" letter-spacing="-.4">CONSUMER</text>
+          <text x="110" y="84" font-size="27" fill="#e8452c" letter-spacing="-.4">&amp; B2B</text>
+          <text x="110" y="104" font-size="10.5" fill="#1b2a8a" letter-spacing="2.6" font-family="JetBrains Mono, monospace" font-weight="500">✦ PRODUCTS ✦</text>
+        </g>
+      </g>
+    </svg>
+  </span>
+  <span class="stk-wrap stk-badge" data-depth="22" style="--x:43%;--y:8%;--d:-3.5s;--r:-8deg;--s:1.1">
+    <svg class="patch" viewBox="-10 -10 200 200" width="172">
+      <g filter="url(#emb)">
+        <polygon points="176.5,90.0 176.0,92.3 174.5,94.4 172.4,96.5 170.2,98.4 168.1,100.3 166.8,102.2 166.3,104.1 166.6,106.3 167.7,108.7 169.2,111.2 170.6,113.9 171.4,116.5 171.5,118.9 170.5,120.9 168.7,122.6 166.2,123.9 163.4,125.0 160.7,126.0 158.5,127.2 157.1,128.8 156.5,130.7 156.6,133.2 157.0,136.0 157.5,139.0 157.6,141.9 157.1,144.3 155.7,146.1 153.6,147.3 151.0,147.9 148.0,148.0 145.0,148.0 142.4,148.2 140.4,149.0 138.9,150.4 138.0,152.5 137.4,155.2 136.8,158.2 136.1,161.0 134.9,163.3 133.2,164.9 131.0,165.6 128.4,165.4 125.6,164.6 122.8,163.6 120.2,162.8 117.9,162.6 115.9,163.1 114.2,164.5 112.7,166.7 111.2,169.2 109.6,171.7 107.8,173.8 105.8,175.0 103.5,175.2 101.1,174.5 98.7,172.9 96.4,171.0 94.2,169.2 92.0,168.0 90.0,167.5 88.0,168.0 85.8,169.2 83.6,171.0 81.3,172.9 78.9,174.5 76.5,175.2 74.2,175.0 72.2,173.8 70.4,171.7 68.8,169.2 67.3,166.7 65.8,164.5 64.1,163.1 62.1,162.6 59.8,162.8 57.2,163.6 54.4,164.6 51.6,165.4 49.0,165.6 46.8,164.9 45.1,163.3 43.9,161.0 43.2,158.2 42.6,155.2 42.0,152.5 41.1,150.4 39.6,149.0 37.6,148.2 35.0,148.0 32.0,148.0 29.0,147.9 26.4,147.3 24.3,146.1 22.9,144.3 22.4,141.9 22.5,139.0 23.0,136.0 23.4,133.2 23.5,130.7 22.9,128.8 21.5,127.2 19.3,126.0 16.6,125.0 13.8,123.9 11.3,122.6 9.5,120.9 8.5,118.9 8.6,116.5 9.4,113.9 10.8,111.2 12.3,108.7 13.4,106.3 13.7,104.1 13.2,102.2 11.9,100.3 9.8,98.4 7.6,96.5 5.5,94.4 4.0,92.3 3.5,90.0 4.0,87.7 5.5,85.6 7.6,83.5 9.8,81.6 11.9,79.7 13.2,77.8 13.7,75.9 13.4,73.7 12.3,71.3 10.8,68.8 9.4,66.1 8.6,63.5 8.5,61.1 9.5,59.1 11.3,57.4 13.8,56.1 16.6,55.0 19.3,54.0 21.5,52.8 22.9,51.2 23.5,49.3 23.4,46.8 23.0,44.0 22.5,41.0 22.4,38.1 22.9,35.7 24.3,33.9 26.4,32.7 29.0,32.1 32.0,32.0 35.0,32.0 37.6,31.8 39.6,31.0 41.1,29.6 42.0,27.5 42.6,24.8 43.2,21.8 43.9,19.0 45.1,16.7 46.7,15.1 49.0,14.4 51.6,14.6 54.4,15.4 57.2,16.4 59.8,17.2 62.1,17.4 64.1,16.9 65.8,15.5 67.3,13.3 68.8,10.8 70.4,8.3 72.2,6.2 74.2,5.0 76.5,4.8 78.9,5.5 81.3,7.1 83.6,9.0 85.8,10.8 88.0,12.0 90.0,12.5 92.0,12.0 94.2,10.8 96.4,9.0 98.7,7.1 101.1,5.5 103.5,4.8 105.8,5.0 107.8,6.2 109.6,8.3 111.2,10.8 112.7,13.3 114.2,15.5 115.9,16.9 117.9,17.4 120.2,17.2 122.8,16.4 125.6,15.4 128.4,14.6 131.0,14.4 133.2,15.1 134.9,16.7 136.1,19.0 136.8,21.8 137.4,24.8 138.0,27.5 138.9,29.6 140.4,31.0 142.4,31.8 145.0,32.0 148.0,32.0 151.0,32.1 153.6,32.7 155.7,33.9 157.1,35.7 157.6,38.1 157.5,41.0 157.0,44.0 156.6,46.8 156.5,49.3 157.1,51.2 158.5,52.8 160.7,54.0 163.4,55.0 166.2,56.1 168.7,57.4 170.5,59.1 171.5,61.1 171.4,63.5 170.6,66.1 169.2,68.8 167.7,71.3 166.6,73.7 166.3,75.9 166.8,77.8 168.1,79.7 170.2,81.6 172.4,83.5 174.5,85.6 176.0,87.7" fill="#f2b632" stroke="#d6941b" stroke-width="2"/>
+        <circle cx="90" cy="90" r="70" fill="#7d1b22"/>
+        <circle class="satin" cx="90" cy="90" r="70" stroke="#5c1016" stroke-width="5"/>
+        <circle class="run" cx="90" cy="90" r="63" stroke="#f6e7c8" stroke-width="1.6" opacity=".7"/>
+        <g filter="url(#emb-t)" text-anchor="middle">
+          <text x="90" y="46" font-size="12" fill="#f2b632" letter-spacing="6">★★★</text>
+          <text x="90" y="100" font-size="60" font-weight="800" fill="#f6ecd6" stroke="#2a0a0d" stroke-width="5" paint-order="stroke" letter-spacing="-2">3+</text>
+        </g>
+        <path d="M22 106 H158 L150 118 L158 130 H22 L30 118 Z" fill="#f6ecd6" stroke="#f2b632" stroke-width="2.5"/>
+        <g filter="url(#emb-t)" text-anchor="middle">
+          <text x="90" y="124" font-size="15" font-weight="800" fill="#7d1b22" letter-spacing="3">YEARS</text>
+          <text x="90" y="147" font-size="15" fill="#f6ecd6" font-family="Instrument Serif, serif" font-style="italic">of experience</text>
+        </g>
+      </g>
+    </svg>
+  </span>
+  <span class="stk-wrap" data-depth="18" style="--x:88%;--y:31%;--d:-4s;--r:7deg;--s:1.02">
+    <svg class="patch" viewBox="-12 -12 184 196" width="150">
+      <g filter="url(#emb)">
+        <path d="M0 20 Q0 0 20 0 H140 Q160 0 160 20 V112 Q160 128 144 138 L80 170 L16 138 Q0 128 0 112 Z" fill="#135c66" stroke="#fbb614" stroke-width="11" paint-order="stroke" stroke-linejoin="round"/>
+        <path class="satin" d="M0 20 Q0 0 20 0 H140 Q160 0 160 20 V112 Q160 128 144 138 L80 170 L16 138 Q0 128 0 112 Z" stroke="#c98d06" stroke-width="11"/>
+        <g filter="url(#emb-t)" fill="none" stroke="#fbb614" stroke-linecap="round">
+          <circle cx="80" cy="52" r="29" stroke-width="5.5"/>
+          <path d="M63 38 L80 60 L97 38" stroke-width="7"/>
+          <path d="M80 60 V77" stroke-width="10"/>
+        </g>
+        <g filter="url(#emb-t)" fill="#fbb614">
+          <circle cx="80" cy="45" r="5.5"/>
+          <rect x="73" y="15" width="14" height="10" rx="2"/>
+          <rect x="75" y="9" width="3" height="7"/><rect x="82" y="9" width="3" height="7"/>
+        </g>
+        <g filter="url(#emb-t)" text-anchor="middle" font-weight="800">
+          <text x="80" y="106" font-size="19" fill="#f6f1e4" letter-spacing="-.2">EV MOBILITY</text>
+          <text x="80" y="127" font-size="19" fill="#fbb614" letter-spacing="1.5">DESIGN</text>
+          <text x="80" y="146" font-size="8.5" fill="#bfe3e6" letter-spacing="1.6" font-family="JetBrains Mono, monospace" font-weight="500">HYGGE ENERGY</text>
+        </g>
+      </g>
+    </svg>
+  </span>
+  <span class="stk-wrap" data-depth="20" style="--x:57%;--y:68%;--d:-5s;--r:-9deg;--s:1">
+    <svg class="patch" viewBox="-12 -12 154 186" width="128">
+      <g filter="url(#emb)">
+        <rect x="0" y="0" width="130" height="126" rx="24" fill="#141414" stroke="#c8f560" stroke-width="11" paint-order="stroke"/>
+        <rect class="satin" x="0" y="0" width="130" height="126" rx="24" stroke="#8fbf2c" stroke-width="11"/>
+        <g filter="url(#emb-t)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M44 92 V44 A22 22 0 1 1 66 66 H56" stroke="#f3f3ee" stroke-width="20"/>
+          <path d="M44 92 V44 A22 22 0 1 1 66 66 H56" stroke="#141414" stroke-width="13"/>
+          <path d="M44 92 V44 A22 22 0 1 1 66 66 H56" stroke="#f3f3ee" stroke-width="6"/>
+          <path d="M44 92 V44 A22 22 0 1 1 66 66 H56" stroke="#141414" stroke-width="1.6"/>
+        </g>
+        <text filter="url(#emb-t)" x="65" y="114" text-anchor="middle" font-size="10" fill="#f3f3ee" font-family="JetBrains Mono, monospace" letter-spacing=".6">planet sustech</text>
+        <rect x="8" y="128" width="114" height="32" rx="8" fill="#141414" stroke="#c8f560" stroke-width="5" paint-order="stroke"/>
+        <text filter="url(#emb-t)" x="65" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#c8f560" letter-spacing=".3">0→1 DESIGNER</text>
+      </g>
+    </svg>
+  </span>
+  <span class="stk-wrap" data-depth="14" style="--x:82%;--y:80%;--d:-2s;--r:6deg;--s:1.04">
+    <svg class="patch" viewBox="-12 -12 144 144" width="128">
+      <defs><path id="arc-pt" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+      <g filter="url(#emb)">
+        <circle cx="60" cy="60" r="60" fill="#1f7a52" stroke="#f6ecd6" stroke-width="10" paint-order="stroke"/>
+        <circle class="satin" cx="60" cy="60" r="60" stroke="#cfc3a6" stroke-width="10"/>
+        <circle cx="60" cy="60" r="33" fill="#175f40"/>
+        <text filter="url(#emb-t)" font-size="10.5" font-weight="800" fill="#f6ecd6" letter-spacing="1.2"><textPath href="#arc-pt" textLength="272">PRODUCT THINKING ✦ WHY → WHAT → HOW ✦</textPath></text>
+        <g filter="url(#emb-t)">
+          <circle cx="60" cy="55" r="15" fill="#ffd43b" stroke="#f0a400" stroke-width="2"/>
+          <rect x="53" y="68" width="14" height="11" rx="2" fill="#d9dcd6"/>
+          <path d="M53 72 H67 M53 76 H67" stroke="#8a8d86" stroke-width="1.4"/>
+          <path d="M60 34 V30 M44 41 L41 38 M76 41 L79 38 M38 55 H34 M82 55 H86" stroke="#ffd43b" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+  </span>
+  <span class="stk-wrap" data-depth="10" style="--x:27%;--y:82%;--d:-1s;--r:-4deg;--s:1.02">
+    <svg class="patch" viewBox="-6 -8 230 186" width="190">
+      <g filter="url(#emb)">
+        <g fill="#a982f2" stroke="#ff7a2f" stroke-width="9" paint-order="stroke">
+          <path d="M46 62 A28 28 0 0 1 86 30 A34 34 0 0 1 146 28 A28 28 0 0 1 188 64 A26 26 0 0 1 172 112 A30 30 0 0 1 120 128 A32 32 0 0 1 66 122 A27 27 0 0 1 46 62 Z"/>
+          <circle cx="36" cy="140" r="11"/>
+          <circle cx="14" cy="162" r="6"/>
+        </g>
+        <path class="satin" d="M46 62 A28 28 0 0 1 86 30 A34 34 0 0 1 146 28 A28 28 0 0 1 188 64 A26 26 0 0 1 172 112 A30 30 0 0 1 120 128 A32 32 0 0 1 66 122 A27 27 0 0 1 46 62 Z" stroke="#c9531a" stroke-width="9"/>
+        <g filter="url(#emb-t)" text-anchor="middle">
+          <text x="116" y="72" font-size="24" font-weight="800" fill="#fff6e6" stroke="#3b1d6e" stroke-width="4" paint-order="stroke" letter-spacing=".5">PRODUCT</text>
+          <text x="116" y="112" font-size="54" fill="#ffe14d" stroke="#3b1d6e" stroke-width="5" paint-order="stroke" font-family="Reenie Beanie, cursive">thinker</text>
+        </g>
+      </g>
+    </svg>
+  </span>
+</div>
       <div class="hero-copy" data-hero-copy>
         <h1 class="display reveal">
           I design <span class="swap" data-swap><span class="swap-word">interfaces</span></span><br />
@@ -254,6 +392,10 @@
   </footer>
 
   <div class="toast" data-toast role="status" aria-live="polite">Copied ✓</div>
+
+  <script src="sound.js"></script>
+
+  <script src="loader.js"></script>
 
   <script src="script.js"></script>
   <script src="lanyard.js"></script>
