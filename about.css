@@ -100,15 +100,35 @@
 }
 .tile:nth-child(3n) { border-right: 0; }
 .tile:nth-last-child(-n + 3) { border-bottom: 0; }
+/* tool icons as woven / embroidered patches, like the hero stickers:
+   twill weave texture, a thick merrowed edge, a stitched inner line, layered drop shadows */
 .tile b {
-  display: grid; place-items: center; width: 54px; height: 54px;
-  background: var(--c, #fff); color: var(--t, #fff); border: 2px solid var(--ink); box-shadow: 0 4px 0 0 var(--ink);
-  font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -.02em;
-  rotate: -3deg; transition: translate .3s var(--spring), rotate .3s var(--spring), box-shadow .3s var(--spring);
+  --edge: color-mix(in srgb, var(--c, #fff) 68%, #000);
+  position: relative; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 18px;
+  color: var(--t, #fff);
+  background:
+    radial-gradient(120% 90% at 28% 18%, rgba(255,255,255,.32), transparent 58%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px),
+    var(--c, #fff);
+  border: 4px solid var(--edge);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), inset 0 -3px 6px rgba(0,0,0,.18);
+  outline: 1.5px dashed color-mix(in srgb, var(--t, #fff) 60%, transparent); outline-offset: -10px;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 3px 3px rgba(0,0,0,.2)) drop-shadow(0 10px 12px rgba(5,12,70,.28));
+  font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35), 0 -1px 0 rgba(255,255,255,.18);
+  rotate: -5deg; transition: translate .35s var(--spring), rotate .35s var(--spring), scale .35s var(--spring);
 }
-.tile:nth-child(even) b { rotate: 3deg; }
-.tile:hover b { translate: 0 -4px; rotate: 0deg; box-shadow: 0 8px 0 0 var(--ink); }
-
+/* the merrowed edge: a ring of tiny thread stitches */
+.tile b::before {
+  content: ""; position: absolute; inset: -4px; border-radius: inherit; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.22) 0 2deg, transparent 2deg 5deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+.tile:nth-child(3n + 1) b { border-radius: 50%; }          /* a few round badges, like the hero */
+.tile:nth-child(even) b { rotate: 4deg; }
+.tile:nth-child(3n) b { border-radius: 14px 26px 14px 26px; }
+.tile:hover b { translate: 0 -5px; rotate: 0deg; scale: 1.07; }
 .skills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 32px; }
 .skills-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--g); margin-right: 6px; }
 .chip {
@@ -124,9 +144,11 @@
 .wall {
   --pw: clamp(120px, 13vw, 184px);
   position: relative; overflow: hidden; overflow: clip;   /* clip: never scrolls inside while polaroids fly */
+  margin-inline: calc(50% - 50vw);                        /* full bleed, edge to edge like the hero */
   background: var(--mat), var(--grain) 0 0 / 160px, var(--brand);
-  border: 2px solid var(--ink); box-shadow: 0 8px 0 0 var(--ink);
 }
+.ab-wall { padding-bottom: 0; }
+.ab-wall + * { margin-top: 0; }
 .wall-line { position: relative; height: clamp(380px, 36vw, 470px); }
 /* the wire the strings hang from */
 .wall-line::before {
@@ -141,17 +163,17 @@
 .pola-string { position: absolute; left: 50%; top: 0; width: 1.5px; height: var(--len); translate: -50% 0; background: rgba(255,255,255,.75); }
 .pola-clip {
   position: absolute; left: 50%; top: calc(var(--len) - 6px); translate: -50% 0; z-index: 2;
-  width: 14px; height: 22px; background: var(--lime); border: 2px solid var(--ink);
+  width: 14px; height: 22px; background: var(--lime); border: 2px solid var(--ink); border-radius: 4px;
 }
 .pola-card {
-  position: relative; margin-top: calc(var(--len) + 6px); padding: 8px 8px 10px; background: #fff;
-  border: 2px solid var(--ink); box-shadow: 0 5px 0 0 rgba(5,12,70,.55), 0 18px 30px -12px rgba(5,12,70,.6);
+  position: relative; margin-top: calc(var(--len) + 6px); padding: 9px 9px 10px; background: #fff;
+  border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 5px 0 0 rgba(5,12,70,.55), 0 18px 30px -12px rgba(5,12,70,.6);
   transition: scale .35s var(--spring), rotate .35s var(--spring);
 }
 .pola:hover { animation-play-state: paused; z-index: 3; }
 .pola:hover .pola-card { scale: 1.06; rotate: calc(var(--r) * -1); }
 .pola-img {
-  position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden;
+  position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 7px;
   background:
     radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.55), transparent 55%),
     linear-gradient(160deg, var(--h1), var(--h2));
@@ -169,34 +191,83 @@
 .pola:nth-child(5) { --x: 88%; --len: 56px;  --r: -4deg; --sd: -.5s; }
 
 .wall-desk {
-  position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(16px, 4vw, 56px);
-  padding: 36px var(--gutter) 34px; border-top: 2px solid rgba(255,255,255,.55);
-  background: linear-gradient(rgba(5,12,70,.28), rgba(5,12,70,.12));
+  position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(18px, 4vw, 64px);
+  padding: 44px var(--gutter) 46px; border-top: 2px solid rgba(255,255,255,.55);
+  background: rgba(255,255,255,.05);
 }
+/* folders: a back sheet with a rounded tab, mini polaroids peeking out, and a glossy front pocket */
 .folder {
-  position: relative; width: clamp(150px, 17vw, 220px); height: clamp(104px, 10vw, 132px); margin-top: 22px;
-  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px; padding: 14px 16px;
-  background: #fff; border: 2px solid var(--ink); box-shadow: 0 5px 0 0 var(--ink);
-  text-align: left; transition: translate .35s var(--spring), box-shadow .35s var(--spring), background .25s;
+  position: relative; width: clamp(180px, 18vw, 244px); height: clamp(136px, 12.6vw, 172px);
+  padding: 0; background: none; border: 0; text-align: left; color: #fff;
+  filter: drop-shadow(0 12px 16px rgba(5,12,70,.38)) drop-shadow(0 2px 2px rgba(5,12,70,.25));
+  transition: translate .45s var(--spring), filter .3s;
 }
-/* the folder tab */
-.folder::before {
-  content: ""; position: absolute; left: -2px; top: -22px; width: 46%; height: 22px;
-  background: var(--tab); border: 2px solid var(--ink); border-bottom: 0;
-  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+.f-back { position: absolute; inset: 26px 0 0 0; background: var(--f3); border-radius: 18px; }
+.f-back::before {                                       /* the tab */
+  content: ""; position: absolute; left: 0; top: -24px; width: 38%; height: 42px;
+  background: var(--f3); border-radius: 14px 12px 0 0;
 }
-.folder-paper {
-  position: absolute; left: 10%; right: 10%; top: -8px; height: 30px; z-index: -1;
-  background: #f5f5f3; border: 2px solid var(--ink); rotate: -2deg;
-  transition: translate .4s var(--spring);
+.f-back::after {                                        /* the tab's soft slope */
+  content: ""; position: absolute; left: calc(38% - 20px); top: -24px; width: 40px; height: 42px;
+  background: var(--f3); border-radius: 0 14px 0 0; transform: skewX(34deg); transform-origin: 0 100%;
 }
-.folder-name { font-family: var(--display); font-weight: 720; font-size: clamp(17px, 1.6vw, 22px); letter-spacing: -.02em; line-height: 1; }
-.folder-count { font-size: 11px; color: var(--g); }
-.folder:hover { translate: 0 -4px; box-shadow: 0 9px 0 0 var(--ink); }
-.folder:hover .folder-paper { translate: 0 -8px; }
-.folder.is-open { background: var(--lime); translate: 0 -10px; box-shadow: 0 14px 0 0 var(--ink); }
-.folder.is-open .folder-paper { translate: 0 -16px; }
-.folder:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.f-peek { position: absolute; inset: 0; pointer-events: none; }
+.pk {
+  position: absolute; top: 30px; width: 30%; aspect-ratio: .84; padding: 5px 5px 13px; background: #fff; border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.22); rotate: var(--pr); transition: translate .5s var(--spring), rotate .5s var(--spring);
+}
+.pk::before { content: ""; display: block; height: 100%; border-radius: 3px; background: linear-gradient(160deg, var(--a), var(--b)); }
+.pk:nth-child(1) { left: 12%; --pr: -9deg; }
+.pk:nth-child(2) { left: 36%; --pr: 3deg; top: 22px; }
+.pk:nth-child(3) { left: 60%; --pr: 10deg; }
+.f-front {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 70%; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 14px 16px;
+  border-radius: 18px; background: linear-gradient(180deg, var(--f2), var(--f1));
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -4px 0 rgba(0,0,0,.14), 0 -6px 14px rgba(0,0,0,.14);
+}
+.f-front > * { position: relative; }
+.folder-name { font-family: var(--display); font-weight: 720; font-size: clamp(18px, 1.7vw, 23px); letter-spacing: -.02em; line-height: 1; text-shadow: 0 1px 0 rgba(0,0,0,.18); }
+.folder-count { font-size: 11px; color: rgba(255,255,255,.88); }
+.f-deco { position: absolute; inset: 0; pointer-events: none; }
+/* Personal: polka dots + a taped note */
+.f-personal { background: radial-gradient(rgba(255,255,255,.22) 1.3px, transparent 1.8px) 0 0 / 13px 13px; }
+.f-note {
+  position: absolute; right: 12px; top: 11px; padding: 1px 9px 2px; rotate: -5deg;
+  font: 400 21px/1 var(--hand); color: var(--ink); background: var(--lime); border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.2);
+}
+/* Professional: the cutting-mat grid with ruler ticks */
+.f-pro {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px) 0 0 / 12px 7px repeat-x,
+    linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 18px 18px;
+}
+.f-chip {
+  position: absolute; right: 12px; top: 14px; padding: 4px 8px; border-radius: 6px;
+  font: 500 9.5px/1 var(--mono); color: #fff; background: rgba(10,16,40,.75); letter-spacing: .02em;
+}
+/* Solitude: a quiet lo-fi waveform + a little moon */
+.f-wave { position: absolute; left: 16px; right: 44px; top: 14px; height: 28px; display: flex; align-items: center; gap: 3px; }
+.f-wave i { flex: 1; height: var(--h); max-width: 3px; border-radius: 2px; background: rgba(255,255,255,.6); }
+.folder.is-open .f-wave i { animation: eq .9s ease-in-out infinite alternate; animation-delay: calc(var(--h) * -.03s); }
+.f-moon {
+  position: absolute; right: 14px; top: 12px; width: 20px; height: 20px; border-radius: 50%;
+  box-shadow: inset -6px -2px 0 0 #fff6c9; rotate: -20deg;
+}
+/* states */
+.folder:hover { translate: 0 -5px; }
+.folder:hover .pk { translate: 0 -10px; }
+.folder.is-open { translate: 0 -12px; filter: drop-shadow(0 18px 22px rgba(5,12,70,.45)) drop-shadow(0 2px 2px rgba(5,12,70,.25)); }
+.folder.is-open .pk { translate: 0 -26px; }
+.folder.is-open .pk:nth-child(1) { rotate: -14deg; } .folder.is-open .pk:nth-child(3) { rotate: 15deg; }
+.folder.is-open .f-front::after {
+  content: "● open"; position: absolute; left: 14px; top: 12px; padding: 4px 9px; border-radius: 999px;
+  font: 600 9.5px/1 var(--mono); letter-spacing: .04em; color: var(--ink); background: var(--lime);
+}
+.folder:not(.is-open) { filter: drop-shadow(0 12px 16px rgba(5,12,70,.38)) drop-shadow(0 2px 2px rgba(5,12,70,.25)) saturate(.88); }
+.folder:focus-visible { outline: 3px solid var(--lime); outline-offset: 6px; border-radius: 18px; }
 .wall-hint { position: absolute; left: 2.5%; bottom: 62px; color: var(--lime); font-size: 26px; rotate: -6deg; pointer-events: none; }
 
 /* ───────── Responsive ───────── */
@@ -223,7 +294,6 @@
   .xp-what { grid-column: 2; grid-row: 2; margin-top: 0; font-size: 14px; }
   .xp-when { grid-column: 2; grid-row: 3; text-align: left; color: var(--g); font-size: 12px; }
   .tile { min-height: 112px; font-size: 12px; }
-  .tile b { width: 46px; height: 46px; font-size: 16px; }
   .chip { height: 34px; font-size: 13px; }
   /* wall: two rows of polaroids so they stay big enough to see */
   .wall { --pw: 31vw; }
@@ -236,9 +306,15 @@
   .pola:nth-child(4) { --x: 30%; --len: 26px; --r: 4deg;  top: 262px; }
   .pola:nth-child(5) { --x: 72%; --len: 48px; --r: -5deg; top: 262px; }
   .pola figcaption { font-size: 18px; }
-  .wall-desk { gap: 10px; padding: 34px 10px 22px; }
-  .folder { width: 31%; height: 86px; padding: 10px; }
-  .folder-name { font-size: 14px; }
-  .folder-count { font-size: 10px; }
+  .wall-desk { gap: 10px; }
+  .wall-desk { padding: 40px 10px 30px; }
+  .folder { width: 31%; height: 108px; }
+  .f-front { padding: 10px; border-radius: 14px; height: 66%; }
+  .f-back, .f-back::before { border-radius: 14px 14px 14px 14px; }
+  .folder-name { font-size: 14.5px; }
+  .folder-count { font-size: 9.5px; }
+  .f-note, .f-chip, .f-moon, .f-wave { display: none; }
+  .folder.is-open .f-front::after { left: 10px; top: 8px; font-size: 8.5px; padding: 3px 7px; }
+  .tile b { width: 54px; height: 54px; font-size: 17px; outline-offset: -8px; }
 }
 @media (prefers-reduced-motion: reduce) { .pola { animation: none; } }
