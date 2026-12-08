@@ -856,3 +856,9 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   .nav a { padding: 0 11px; font-size: 13px; }
 }
 @media (max-width: 360px) { .nav a { padding: 0 8px; font-size: 12.5px; } }
+
+/* serif accent: one word per headline, Instrument Serif italic beside the grotesque */
+.serif {
+  font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
+  font-size: 1.14em; line-height: .8; letter-spacing: -.01em; padding-right: .04em;
+}
