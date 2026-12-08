@@ -13,7 +13,7 @@
 <script>
   // hold the hero back until the loader lifts (safety net if scripts fail)
   document.documentElement.classList.add("is-loading");
-  setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 9000);
+  setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 11000);
 </script>
 </head>
 <body>
@@ -24,11 +24,14 @@
     <div class="rulers" data-rulers></div>
     <span class="loader-meta tl">AC — portfolio</span>
     <span class="loader-meta tr">N° 026 · ’26</span>
-    <svg class="loader-hello" viewBox="0 0 760 220"><text x="380" y="160" text-anchor="middle">hi, i'm animesh</text></svg>
+    <div class="loader-line">
+      <p class="l1"><span style="--t:0.25">Hi,</span> <span style="--t:1.35">I</span> <span style="--t:1.6">am</span> <em style="--t:1.85">Animesh</em></p>
+      <p class="l2"><span style="--t:3.25">and</span> <span style="--t:3.45">I</span> <span style="--t:3.6">build</span> <span style="--t:3.8">products</span> <span style="--t:4.65">that</span> <span style="--t:4.85">are</span> <em style="--t:5.0">memorable</em> <span style="--t:5.95">and</span> <em style="--t:6.15">cherished.</em></p>
+    </div>
     <span class="loader-meta bl">product designer · builder</span>
     <span class="loader-meta br">gurugram, in</span>
   </div>
-  <div class="loader-tab"><span>loading <b data-load-pct>0</b>%</span></div>
+  <div class="loader-tab"><span>loading <b data-load-pct>0</b>%</span><button class="loader-vo" type="button" data-vo>&#9654; play with sound</button></div>
 </div>
 
   <!-- ───────── Header ───────── -->
@@ -249,6 +252,7 @@
 
   <script src="sound.js"></script>
 
+  <script src="vo.js"></script>
   <script src="loader.js"></script>
 
   <script src="script.js"></script>
