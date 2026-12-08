@@ -210,6 +210,20 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   transition-delay: calc(var(--t) * var(--k) * 1s);
 }
 .loader.is-drawing .loader-line i { opacity: 1; filter: blur(0); transform: none; }
+.loader.is-reset .loader-line i { transition: none; opacity: 0; filter: blur(8px); transform: translateX(-.06em); }
+/* shown only when the browser blocks sound: a tap replays the line with the voice */
+.loader-hint {
+  position: absolute; z-index: 2; left: 50%; bottom: 46px; translate: -50% 8px;
+  display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 13px; border-radius: 999px;
+  font: 500 12px/1 var(--mono); letter-spacing: .04em; color: #fff; white-space: nowrap;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity .35s ease, translate .35s ease;
+}
+.loader-hint svg { width: 16px; height: 16px; color: var(--lime); animation: hintPulse 1.4s ease-in-out infinite; }
+.loader.needs-tap { cursor: pointer; }
+.loader.needs-tap .loader-hint { opacity: 1; translate: -50% 0; }
+@keyframes hintPulse { 50% { opacity: .45; transform: scale(.9); } }
 .loader-meta { position: absolute; z-index: 1; font: 500 11px/1.4 var(--mono); color: rgba(255,255,255,.6); letter-spacing: .04em; }
 .loader-meta.tl { left: 28px; top: 28px; } .loader-meta.tr { right: 22px; top: 28px; }
 .loader-meta.bl { left: 28px; bottom: 18px; } .loader-meta.br { right: 22px; bottom: 18px; }
