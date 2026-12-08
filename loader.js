@@ -63,7 +63,8 @@
     .map((el) => parseFloat(el.style.getPropertyValue("--t")) * K)
     .filter((n) => !isNaN(n)).sort((a, b) => a - b);
   let ac = null, keyBufs = [], master = null;
-  if (!reduce && !soundOff && keyTimes.length) {
+  // typing clicks are part of the intro: they play even if the ambient-sound toggle was left off
+  if (!reduce && keyTimes.length) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       ac = new AC();
