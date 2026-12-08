@@ -85,7 +85,6 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .nav a.is-active, .nav a.is-active:hover { background: var(--brand); color: #fff; }
 
 /* ── Woven / embroidered patches (hero) ── */
-.sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .stk-wrap {
   rotate: var(--r, 0deg); scale: var(--s, 1); pointer-events: auto; cursor: grab;
   touch-action: none; user-select: none; -webkit-user-select: none;
@@ -102,8 +101,15 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   transform-origin: 50% 50%;
   transition: transform .75s var(--spring) var(--in, 0s), opacity .25s ease var(--in, 0s);
 }
-.patch .satin { fill: none; stroke-dasharray: 1.1 1.7; opacity: .55; }
-.patch .run { fill: none; stroke-dasharray: 5 4; stroke-linecap: round; }
+.pimg { position: relative; background: var(--img) center / contain no-repeat; }
+.pimg .sheen {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.5) 46%, rgba(255,255,255,.12) 52%, transparent 64%);
+  background-size: 260% 100%; background-position: var(--sx, 85%) 0;
+  mix-blend-mode: soft-light; opacity: .9; transition: background-position .5s var(--ease);
+}
+.stk-wrap:hover .sheen { opacity: 1; }
 @media (max-width: 720px) {
   .stk-wrap { scale: calc(var(--s, 1) * .8); transform-origin: 0 0; display: none; }
   .stk-wrap:hover { scale: calc(var(--s, 1) * .8); }
