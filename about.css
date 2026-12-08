@@ -147,10 +147,9 @@
   margin-inline: calc(50% - 50vw);                        /* full bleed, edge to edge like the hero */
   background: var(--mat), var(--grain) 0 0 / 160px, var(--brand);
 }
-.ab-wall { padding-bottom: 0; }
-.ab-wall + * { margin-top: 0; }
+.ab-wall { padding-top: 24px; padding-bottom: 0; }
 /* the open mat: polaroids lie scattered on it, as if tossed out of a folder */
-.wall-line { position: relative; height: clamp(440px, 38vw, 560px); }
+.wall-line { position: relative; z-index: 1; height: clamp(500px, 44vw, 640px); }
 .wall {
   --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E");
 }
@@ -162,14 +161,12 @@
 }
 /* the print: real Polaroid proportions, off-white paper, a recessed glossy photo */
 .pola-card {
-  position: relative; padding: 6% 6% 0; border-radius: 5px;
+  position: relative; padding: 6% 6% 25%; border-radius: 5px;
   background:
     linear-gradient(140deg, rgba(255,255,255,.75), rgba(255,255,255,0) 38%, rgba(60,50,30,.05) 100%),
     var(--paper) 0 0 / 120px,
     #f6f3ec;
   box-shadow:
-    inset 0 0 0 1px rgba(60,50,30,.06),
-    inset 0 -1.5px 0 rgba(60,50,30,.08),
     0 1px 1px rgba(6,12,70,.28),
     0 4px 8px -2px rgba(6,12,70,.3),
     0 18px 32px -12px rgba(6,12,70,.6);
@@ -190,30 +187,22 @@
   background: radial-gradient(70% 55% at 0% 0%, rgba(255,120,60,.32), transparent 70%), var(--grain) 0 0 / 140px;
   mix-blend-mode: soft-light; opacity: .75;
 }
-.pola-img::after {                                      /* vignette, gloss sheen, recessed edge */
+.pola-img::after {                                      /* gloss sheen */
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background:
-    linear-gradient(118deg, rgba(255,255,255,.34) 0 14%, rgba(255,255,255,.06) 30%, transparent 42%),
-    radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(10,8,5,.38) 100%);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.2), inset 0 2px 6px rgba(0,0,0,.35);
-}
-.pola figcaption {
-  display: grid; place-items: center; height: calc(var(--pw) * .23);
-  font-family: var(--hand); font-size: clamp(20px, 1.75vw, 26px); line-height: 1;
-  color: #1c2770; opacity: .88; rotate: -1.5deg; padding-bottom: 2px;
+    linear-gradient(118deg, rgba(255,255,255,.34) 0 14%, rgba(255,255,255,.06) 30%, transparent 42%);
 }
 /* pick one up */
 .pola:hover { z-index: 9; rotate: calc(var(--r) * .25); scale: 1.07; translate: 0 -8px; }
 .pola:hover .pola-card {
-  box-shadow: inset 0 0 0 1px rgba(60,50,30,.06), inset 0 -1.5px 0 rgba(60,50,30,.08),
-    0 2px 2px rgba(6,12,70,.2), 0 14px 18px -6px rgba(6,12,70,.32), 0 40px 50px -18px rgba(6,12,70,.62);
+  box-shadow: 0 2px 2px rgba(6,12,70,.2), 0 14px 18px -6px rgba(6,12,70,.32), 0 40px 50px -18px rgba(6,12,70,.62);
 }
 
 /* where each print lands: loose, overlapping, never in a line */
 .pola:nth-child(1) { --x: 15%; --y: 9%;  --r: -8deg; --z: 2; --sx: 72%; --sy: 28%; }
-.pola:nth-child(2) { --x: 32%; --y: 36%; --r: 5deg;  --z: 3; --sx: 30%; --sy: 22%; }
+.pola:nth-child(2) { --x: 32%; --y: 42%; --r: 5deg;  --z: 3; --sx: 30%; --sy: 22%; }
 .pola:nth-child(3) { --x: 50%; --y: 6%;  --r: -2deg; --z: 1; --sx: 60%; --sy: 36%; }
-.pola:nth-child(4) { --x: 68%; --y: 33%; --r: 7deg;  --z: 4; --sx: 22%; --sy: 30%; }
+.pola:nth-child(4) { --x: 68%; --y: 39%; --r: 7deg;  --z: 4; --sx: 22%; --sy: 30%; }
 .pola:nth-child(5) { --x: 85%; --y: 10%; --r: -5deg; --z: 2; --sx: 78%; --sy: 20%; }
 
 .wall-desk {
@@ -296,6 +285,60 @@
 .folder:focus-visible { outline: 3px solid var(--lime); outline-offset: 6px; border-radius: 18px; }
 .wall-hint { position: absolute; left: 2.5%; bottom: 62px; color: var(--lime); font-size: 26px; rotate: -6deg; pointer-events: none; }
 
+/* ── heading sits on the mat itself ── */
+.wall-head {
+  position: relative; z-index: 2; max-width: 1280px; margin: 0 auto;
+  padding: clamp(64px, 7vw, 96px) var(--gutter) 0;
+  display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap;
+}
+.wall-head .display { color: #fff; }
+.wall-head .muted { color: #b8c2ff; }
+.wall-head .section-note { color: rgba(255,255,255,.78); }
+
+/* ── light through a window: soft diagonal beams from the top right, deeper blue bottom left ── */
+.wall::before {
+  content: ""; position: absolute; inset: -60px; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 46%, rgba(255,255,255,.16) 52%, rgba(255,255,255,.05) 57%, transparent 60%,
+      transparent 63%, rgba(255,255,255,.11) 68%, transparent 73%,
+      transparent 77%, rgba(255,255,255,.09) 82%, rgba(255,255,255,.03) 88%, transparent 92%),
+    radial-gradient(70% 85% at 100% 0%, rgba(150,180,255,.38), transparent 62%),
+    radial-gradient(60% 70% at 0% 100%, rgba(4,10,90,.32), transparent 70%);
+  background-size: 140% 100%, 100% 100%, 100% 100%;
+  filter: blur(14px);
+  animation: wallLight 16s ease-in-out infinite alternate;
+}
+@keyframes wallLight { from { background-position: 0% 0, 0 0, 0 0; } to { background-position: 30% 0, 0 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .wall::before { animation: none; } }
+
+/* ───────── FAQ ───────── */
+.ab-faq { padding-top: clamp(72px, 8vw, 112px); }
+.faq { display: grid; gap: 14px; }
+.faq-item { background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow); transition: box-shadow .25s var(--spring), translate .25s var(--spring); }
+.faq-item:hover { translate: 0 -2px; box-shadow: 0 6px 0 0 var(--ink); }
+.faq-item[open] { box-shadow: 0 6px 0 0 var(--brand); border-color: var(--brand); }
+.faq-item summary {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+  padding: 20px 22px; cursor: pointer; list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-n { display: grid; place-items: center; height: 28px; padding: 0 9px; font-size: 12px; background: var(--p1); border: 1.5px solid var(--ink); transition: background .2s; }
+.faq-item[open] .faq-n { background: var(--lime); }
+.faq-q { font-family: var(--display); font-weight: 650; font-size: clamp(17px, 1.6vw, 21px); letter-spacing: -.01em; line-height: 1.25; }
+.faq-ico { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); transition: rotate .4s var(--spring), background .2s; }
+.faq-ico::before, .faq-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; translate: -50% -50%; background: #fff; border-radius: 2px; }
+.faq-ico::after { rotate: 90deg; }
+.faq-item[open] .faq-ico { rotate: 135deg; background: var(--brand); }
+.faq-a { padding: 0 22px 22px calc(22px + 18px + 46px); color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 760px; }
+.faq-item::details-content { block-size: 0; overflow: clip; transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; }
+:root { interpolate-size: allow-keywords; }
+@media (max-width: 720px) {
+  .faq-item summary { gap: 12px; padding: 16px; }
+  .faq-a { padding: 0 16px 18px; font-size: 15px; }
+  .faq-ico { width: 26px; height: 26px; }
+}
+
 /* ───────── Responsive ───────── */
 @media (max-width: 1240px) { .wall-hint { display: none; } }
 @media (max-width: 1000px) {
@@ -307,7 +350,7 @@
   .xp-what { grid-column: 2 / 4; grid-row: 2; margin-top: -8px; }
   .stack { grid-template-columns: 1fr; }
   .wall { --pw: 22vw; }
-  .wall-line { height: 420px; }
+  .wall-line { height: 470px; }
   .f-note { display: none; }
   .wall-hint { display: none; }
 }
@@ -325,13 +368,12 @@
   .chip { height: 34px; font-size: 13px; }
   /* phone: two loose rows with one print tossed across the middle */
   .wall { --pw: 40vw; }
-  .wall-line { height: 560px; }
+  .wall-line { height: 600px; }
   .pola:nth-child(1) { --x: 28%; --y: 3%;  --r: -7deg; }
   .pola:nth-child(2) { --x: 73%; --y: 7%;  --r: 6deg; }
   .pola:nth-child(3) { --x: 50%; --y: 34%; --r: -2deg; --z: 5; }
   .pola:nth-child(4) { --x: 27%; --y: 62%; --r: 5deg; }
   .pola:nth-child(5) { --x: 72%; --y: 65%; --r: -6deg; }
-  .pola figcaption { font-size: 19px; }
   .wall-desk { gap: 10px; }
   .wall-desk { padding: 40px 10px 30px; }
   .folder { width: 31%; height: 108px; }
