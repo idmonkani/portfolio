@@ -102,11 +102,11 @@
       { cap: "desk setup", a: "#d9f2ff", b: "#7cc4ff" },
     ],
     solitude: [
-      { cap: "long rides", a: "#ffd1dc", b: "#ff8fab" },
-      { cap: "sketchbook", a: "#fdf6e3", b: "#e8d9a8" },
-      { cap: "quiet cafés", a: "#e2d4c4", b: "#b08968" },
-      { cap: "skies", a: "#cfe7ff", b: "#6fa8ff" },
-      { cap: "film photos", a: "#e5e5e5", b: "#9a9a94" },
+      { cap: "jamming on a quiet afternoon", ph: "ph-sol-1" },
+      { cap: "festive fits", ph: "ph-sol-2" },
+      { cap: "guitar and a Marshall", ph: "ph-sol-3" },
+      { cap: "at the Beatles Ashram", ph: "ph-sol-4" },
+      { cap: "gym evenings", ph: "ph-sol-5" },
     ],
   };
   const wall = $("[data-wall]");
@@ -118,7 +118,7 @@
   function polaroid(p) {
     const f = document.createElement("figure");
     f.className = "pola";
-    const img = p.src ? '<img src="' + p.src + '" alt="' + p.cap + '" loading="lazy" draggable="false" />' : "";
+    const img = p.ph ? '<i class="pola-ph ' + p.ph + '"></i>' : p.src ? '<img src="' + p.src + '" alt="' + p.cap + '" loading="lazy" draggable="false" />' : "";
     f.innerHTML =
       '<div class="pola-card"><div class="pola-img" role="img" aria-label="' + p.cap + '" style="--h1:' + (p.a || "#eee") + ";--h2:" + (p.b || "#ccc") + '">' + img + "</div></div>";
     return f;
