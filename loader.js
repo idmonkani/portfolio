@@ -96,34 +96,74 @@
     else ac.resume().then(() => typeFrom(sinceStart())).catch(() => {});
   }
 
-  /* blocked sound: never hold the loader. Letters keep running; if the visitor
-     taps or presses a key mid-intro, voice + clicks join in at the same moment. */
-  let blocked = false;
+  /* sound pill + blocked autoplay. The loader never waits. If the browser blocks
+     sound, the pill reads "Hear me say it": tapping it replays the line from the
+     start with the voice; tapping anywhere else joins the voice in at the same
+     moment. While playing, the pill shows live bars and mutes/unmutes on tap. */
+  const btn = loader.querySelector("[data-load-sound]");
+  const btnTxt = btn && btn.querySelector("[data-load-sound-txt]");
+  let blocked = false, muted = false, lastGesture = 0;
+  function setState(s) {                                 // "blocked" | "on" | "muted"
+    loader.classList.toggle("sound-blocked", s === "blocked");
+    loader.classList.toggle("sound-on", s === "on");
+    loader.classList.toggle("sound-muted", s === "muted");
+    if (btnTxt) btnTxt.textContent = s === "blocked" ? "Hear me say it" : s === "on" ? "Sound on" : "Sound off";
+    if (btn) btn.setAttribute("aria-label", s === "blocked" ? "Play the intro with sound" : s === "on" ? "Mute the intro" : "Unmute the intro");
+  }
   const gestures = ["mousedown", "pointerup", "touchend", "keydown", "click"];
   const arm = () => gestures.forEach((ev) => addEventListener(ev, onGesture, true));
   const unarm = () => gestures.forEach((ev) => removeEventListener(ev, onGesture, true));
   function onBlocked() {
     if (blocked || finished) return;
     blocked = true;
+    setState("blocked");
     arm();
   }
-  function onGesture() {
-    if (finished) { unarm(); return; }
-    startClicks();
-    if (!voice) { unarm(); return; }
-    const at = sinceStart() * RATE;
-    if (voice.duration && at >= voice.duration - 0.25) { unarm(); return; }
-    try { voice.currentTime = at; } catch (_) {}
-    voice.playbackRate = RATE;
-    voice.play().then(unarm).catch(() => {});           // not an activating event yet: keep listening
+  function restart() {                                   // replay the line from the first letter
+    loader.classList.add("is-reset");
+    void loader.offsetWidth;
+    loader.classList.remove("is-reset");
+    t0 = Date.now(); shown = 0;
+    clearTimeout(fallback);
+    fallback = setTimeout(() => finish(), minTime + 3000);
   }
+  function onGesture(e) {
+    if (finished) { unarm(); return; }
+    lastGesture = Date.now();
+    const fromBtn = !!(btn && e && e.target && btn.contains(e.target));
+    if (ac && ac.state !== "running") ac.resume().catch(() => {});
+    let p;
+    if (voice) {
+      const at = fromBtn ? 0 : sinceStart() * RATE;
+      if (!fromBtn && voice.duration && at >= voice.duration - 0.25) { unarm(); startClicks(); return; }
+      try { voice.currentTime = at; } catch (_) {}
+      voice.playbackRate = RATE;
+      p = voice.play();
+    } else p = ac ? ac.resume() : Promise.resolve();
+    Promise.resolve(p).then(() => {
+      if (!blocked || finished) return;
+      blocked = false;
+      unarm();
+      if (fromBtn) restart();
+      startClicks();
+      setState(muted ? "muted" : "on");
+    }).catch(() => {});                                  // not an activating event yet: keep listening
+  }
+  if (btn) btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (blocked || Date.now() - lastGesture < 700) return; // this tap just turned the sound on
+    muted = !muted;
+    if (voice) voice.muted = muted;
+    if (master) master.gain.value = muted ? 0 : 0.32;
+    setState(muted ? "muted" : "on");
+  });
   const draw = () => {
     t0 = Date.now();
     loader.classList.add("is-drawing");
     if (reduce) return;
     startClicks();
-    if (voice) voice.play().catch(onBlocked);
-    else if (ac) setTimeout(() => { if (ac.state !== "running") onBlocked(); }, 150);
+    if (voice) voice.play().then(() => { if (!blocked) setState("on"); }).catch(onBlocked);
+    else if (ac) setTimeout(() => { if (ac.state !== "running") onBlocked(); else setState("on"); }, 150);
   };
   if (document.fonts && document.fonts.load) {
     Promise.race([document.fonts.load("italic 120px \"Instrument Serif\""), new Promise((r) => setTimeout(r, 700))]).then(draw);
