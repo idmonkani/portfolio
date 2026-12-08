@@ -698,7 +698,6 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .clock-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-family: var(--mono); }
 .clock-status i { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: ping 1.6s ease-out infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,.6); } 100% { box-shadow: 0 0 0 8px rgba(22,163,74,0); } }
-.back { margin-top: 40px; }
 .giant {
   font-family: var(--display); font-weight: 800; letter-spacing: -.05em; line-height: .85;
   font-size: clamp(56px, 16vw, 250px); white-space: nowrap; text-align: center;
@@ -774,3 +773,23 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   .pass-row { font-size: 9px; }
   .pass-bars { height: 22px; margin-top: 10px; }
 }
+
+/* ── Back to top: quiet floating button, bottom-right ── */
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 55;
+  display: inline-flex; align-items: center; gap: 0; height: 40px; min-width: 40px; padding: 0 13px;
+  background: rgba(255,255,255,.82); color: var(--ink);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(20,20,20,.14); box-shadow: 0 6px 18px -8px rgba(10,20,80,.35);
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  opacity: 0; translate: 0 12px; pointer-events: none;
+  transition: opacity .35s var(--ease), translate .45s var(--spring), background .2s, gap .3s var(--ease);
+}
+.to-top.is-shown { opacity: .78; translate: 0 0; pointer-events: auto; }
+.to-top:hover, .to-top:focus-visible { opacity: 1; background: #fff; gap: 8px; }
+.to-top-arrow { font-size: 15px; line-height: 1; transition: translate .3s var(--spring); }
+.to-top:hover .to-top-arrow { translate: 0 -2px; }
+.to-top-label { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .35s var(--ease); }
+.to-top:hover .to-top-label, .to-top:focus-visible .to-top-label { max-width: 110px; }
+@media (max-width: 720px) { .to-top { right: 14px; bottom: 14px; } }
+.contact-inner { padding-bottom: 76px; }
