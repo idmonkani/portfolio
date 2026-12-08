@@ -283,7 +283,7 @@ setInterval(tick, 15000);
   if (!layer) return;
   const stickers = $$(".stk-wrap", layer);
   const mq = matchMedia("(max-width: 720px)");
-  const key = () => "ac-patches-" + (mq.matches ? "m" : "d");
+  const key = () => "ac-patches2-" + (mq.matches ? "m" : "d");
   const load = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; } };
   const save = (all) => { try { localStorage.setItem(key(), JSON.stringify(all)); } catch {} };
   const place = (el, x, y) => {
