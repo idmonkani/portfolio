@@ -121,7 +121,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .s-thinking { --x: 82%; --y: 80%; }
 .s-thinker  { --x: 27%; --y: 82%; }
 /* 13–14" laptops: same set, nudged into the calm gaps around headline + card */
-@media (max-width: 1600px), (max-height: 900px) {
+@media (max-width: 1600px), (max-height: 860px) {
   .s-stanza   { --x: 5%;  --y: 12%; }
   .s-years    { --x: 40%; --y: 7%; }
   .s-consumer { --x: 3%;  --y: 77%; }
@@ -754,4 +754,23 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
   .me-arrow { stroke-dashoffset: 0; }
+}
+
+/* ── 13–14" laptops: a notch smaller headline, header, ID card + patches (15" untouched) ── */
+@media ((max-width: 1600px) or (max-height: 860px)) and (min-width: 1001px) {
+  .intro { --k: min(.88px, 100vw / 1900, 100svh / 1080); }
+  .intro .display { font-size: min(calc(var(--h1) * 1.4), 5vw, 9.4svh); }
+  .intro .sub { font-size: 15px; }
+  .cta { height: 46px; padding: 0 20px; font-size: 14px; }
+  .logo, .nav, .sound { height: 48px; }
+  .logo { font-size: 18px; }
+  .logo-dot { width: 26px; height: 26px; }
+  .nav { padding: 5px; }
+  .nav a { padding: 0 18px; font-size: 14px; }
+  .sound { font-size: 13px; }
+  .lanyard { --bw: 232px; --L: 104px; }
+  .pass-face { padding: 22px 16px 16px; }
+  .pass-name { font-size: 22px; }
+  .pass-row { font-size: 9px; }
+  .pass-bars { height: 22px; margin-top: 10px; }
 }
