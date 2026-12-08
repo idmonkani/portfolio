@@ -66,6 +66,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   pointer-events: none;
 }
 .header > * { pointer-events: auto; }
+.header .sound { margin-left: auto; }
 .logo { padding: 0 18px 0 6px; font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
 .logo-dot {
   width: 30px; height: 30px; border-radius: 50%;
