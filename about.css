@@ -140,60 +140,86 @@
 .chip-blue { background: var(--brand); color: #fff; }
 .chip-lime { background: var(--lime); }
 
-/* ───────── Photo wall: polaroids hang off the mat, folders sit on the desk ───────── */
+/* ───────── Photo wall: polaroids spread out on the mat, folders sit on the desk ───────── */
 .wall {
-  --pw: clamp(120px, 13vw, 184px);
+  --pw: clamp(140px, 14vw, 200px);
   position: relative; overflow: hidden; overflow: clip;   /* clip: never scrolls inside while polaroids fly */
   margin-inline: calc(50% - 50vw);                        /* full bleed, edge to edge like the hero */
   background: var(--mat), var(--grain) 0 0 / 160px, var(--brand);
 }
 .ab-wall { padding-bottom: 0; }
 .ab-wall + * { margin-top: 0; }
-.wall-line { position: relative; height: clamp(380px, 36vw, 470px); }
-/* the wire the strings hang from */
-.wall-line::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 30px; height: 2px;
-  background: rgba(255,255,255,.55); box-shadow: 0 2px 0 rgba(5,12,70,.25);
+/* the open mat: polaroids lie scattered on it, as if tossed out of a folder */
+.wall-line { position: relative; height: clamp(440px, 38vw, 560px); }
+.wall {
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E");
 }
 .pola {
-  position: absolute; left: var(--x); top: 30px; width: var(--pw); margin-left: calc(var(--pw) / -2);
-  transform-origin: 50% 0; rotate: var(--r);
-  animation: swing 5.5s ease-in-out var(--sd, 0s) infinite alternate;
+  position: absolute; left: var(--x); top: var(--y); z-index: var(--z, 1);
+  width: var(--pw); margin: 0 0 0 calc(var(--pw) / -2);
+  rotate: var(--r); transform-origin: 50% 55%;
+  transition: rotate .55s var(--spring), scale .55s var(--spring), translate .55s var(--spring);
 }
-.pola-string { position: absolute; left: 50%; top: 0; width: 1.5px; height: var(--len); translate: -50% 0; background: rgba(255,255,255,.75); }
-.pola-clip {
-  position: absolute; left: 50%; top: calc(var(--len) - 6px); translate: -50% 0; z-index: 2;
-  width: 14px; height: 22px; background: var(--lime); border: 2px solid var(--ink); border-radius: 4px;
-}
+/* the print: real Polaroid proportions, off-white paper, a recessed glossy photo */
 .pola-card {
-  position: relative; margin-top: calc(var(--len) + 6px); padding: 9px 9px 10px; background: #fff;
-  border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 5px 0 0 rgba(5,12,70,.55), 0 18px 30px -12px rgba(5,12,70,.6);
-  transition: scale .35s var(--spring), rotate .35s var(--spring);
-}
-.pola:hover { animation-play-state: paused; z-index: 3; }
-.pola:hover .pola-card { scale: 1.06; rotate: calc(var(--r) * -1); }
-.pola-img {
-  position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 7px;
+  position: relative; padding: 6% 6% 0; border-radius: 5px;
   background:
-    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.55), transparent 55%),
-    linear-gradient(160deg, var(--h1), var(--h2));
+    linear-gradient(140deg, rgba(255,255,255,.75), rgba(255,255,255,0) 38%, rgba(60,50,30,.05) 100%),
+    var(--paper) 0 0 / 120px,
+    #f6f3ec;
+  box-shadow:
+    inset 0 0 0 1px rgba(60,50,30,.06),
+    inset 0 -1.5px 0 rgba(60,50,30,.08),
+    0 1px 1px rgba(6,12,70,.28),
+    0 4px 8px -2px rgba(6,12,70,.3),
+    0 18px 32px -12px rgba(6,12,70,.6);
+  transition: box-shadow .55s var(--spring);
 }
-.pola-img::after { content: ""; position: absolute; inset: 0; background: var(--grain) 0 0 / 160px; mix-blend-mode: multiply; opacity: .5; }
-.pola-img span { position: relative; z-index: 1; font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(20,20,20,.6); }
-.pola figcaption { margin-top: 8px; font-family: var(--hand); font-size: 22px; line-height: .9; color: var(--ink); text-align: center; }
-@keyframes swing { from { rotate: calc(var(--r) - 1.6deg); } to { rotate: calc(var(--r) + 1.6deg); } }
+.pola-img {
+  position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 1.5px;
+  background:
+    radial-gradient(circle at var(--sx) var(--sy), rgba(255,251,235,.95) 0 4%, rgba(255,236,200,.55) 10%, transparent 30%),
+    linear-gradient(180deg, transparent 57%, rgba(20,15,10,.16) 59%, rgba(20,15,10,.34) 100%),
+    radial-gradient(55% 35% at 28% 80%, rgba(0,0,0,.16), transparent 70%),
+    linear-gradient(172deg, var(--h1), var(--h2));
+  filter: saturate(.86) contrast(1.06) sepia(.1);
+}
+.pola-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pola-img::before {                                     /* film grain + a warm light leak */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(70% 55% at 0% 0%, rgba(255,120,60,.32), transparent 70%), var(--grain) 0 0 / 140px;
+  mix-blend-mode: soft-light; opacity: .75;
+}
+.pola-img::after {                                      /* vignette, gloss sheen, recessed edge */
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(118deg, rgba(255,255,255,.34) 0 14%, rgba(255,255,255,.06) 30%, transparent 42%),
+    radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(10,8,5,.38) 100%);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.2), inset 0 2px 6px rgba(0,0,0,.35);
+}
+.pola figcaption {
+  display: grid; place-items: center; height: calc(var(--pw) * .23);
+  font-family: var(--hand); font-size: clamp(20px, 1.75vw, 26px); line-height: 1;
+  color: #1c2770; opacity: .88; rotate: -1.5deg; padding-bottom: 2px;
+}
+/* pick one up */
+.pola:hover { z-index: 9; rotate: calc(var(--r) * .25); scale: 1.07; translate: 0 -8px; }
+.pola:hover .pola-card {
+  box-shadow: inset 0 0 0 1px rgba(60,50,30,.06), inset 0 -1.5px 0 rgba(60,50,30,.08),
+    0 2px 2px rgba(6,12,70,.2), 0 14px 18px -6px rgba(6,12,70,.32), 0 40px 50px -18px rgba(6,12,70,.62);
+}
 
-/* hang points, a little uneven like the sketch */
-.pola:nth-child(1) { --x: 11%; --len: 74px;  --r: -6deg; --sd: -1s; }
-.pola:nth-child(2) { --x: 28%; --len: 132px; --r: 4deg;  --sd: -3s; }
-.pola:nth-child(3) { --x: 48%; --len: 40px;  --r: -2deg; --sd: -2s; }
-.pola:nth-child(4) { --x: 68%; --len: 104px; --r: 5deg;  --sd: -4s; }
-.pola:nth-child(5) { --x: 88%; --len: 56px;  --r: -4deg; --sd: -.5s; }
+/* where each print lands: loose, overlapping, never in a line */
+.pola:nth-child(1) { --x: 15%; --y: 9%;  --r: -8deg; --z: 2; --sx: 72%; --sy: 28%; }
+.pola:nth-child(2) { --x: 32%; --y: 36%; --r: 5deg;  --z: 3; --sx: 30%; --sy: 22%; }
+.pola:nth-child(3) { --x: 50%; --y: 6%;  --r: -2deg; --z: 1; --sx: 60%; --sy: 36%; }
+.pola:nth-child(4) { --x: 68%; --y: 33%; --r: 7deg;  --z: 4; --sx: 22%; --sy: 30%; }
+.pola:nth-child(5) { --x: 85%; --y: 10%; --r: -5deg; --z: 2; --sx: 78%; --sy: 20%; }
 
 .wall-desk {
   position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(18px, 4vw, 64px);
-  padding: 44px var(--gutter) 46px; border-top: 2px solid rgba(255,255,255,.55);
-  background: rgba(255,255,255,.05);
+  padding: 44px var(--gutter) 46px; border-top: 1px solid rgba(255,255,255,.22);
+  background: linear-gradient(180deg, rgba(4,10,80,.16), rgba(255,255,255,.04) 40%);
 }
 /* folders: a back sheet with a rounded tab, mini polaroids peeking out, and a glossy front pocket */
 .folder {
@@ -280,7 +306,9 @@
   .xp-row { grid-template-columns: 40px 1fr 140px; }
   .xp-what { grid-column: 2 / 4; grid-row: 2; margin-top: -8px; }
   .stack { grid-template-columns: 1fr; }
-  .wall { --pw: 18vw; }
+  .wall { --pw: 22vw; }
+  .wall-line { height: 420px; }
+  .f-note { display: none; }
   .wall-hint { display: none; }
 }
 @media (max-width: 720px) {
@@ -295,17 +323,15 @@
   .xp-when { grid-column: 2; grid-row: 3; text-align: left; color: var(--g); font-size: 12px; }
   .tile { min-height: 112px; font-size: 12px; }
   .chip { height: 34px; font-size: 13px; }
-  /* wall: two rows of polaroids so they stay big enough to see */
-  .wall { --pw: 31vw; }
-  .wall-line { height: 500px; }
-  /* second wire so the lower row does not hang its strings across the top row */
-  .wall-line::after { content: ""; position: absolute; left: 0; right: 0; top: 262px; height: 2px; background: rgba(255,255,255,.55); box-shadow: 0 2px 0 rgba(5,12,70,.25); }
-  .pola:nth-child(1) { --x: 19%; --len: 34px;  --r: -5deg; }
-  .pola:nth-child(2) { --x: 50%; --len: 78px;  --r: 4deg; }
-  .pola:nth-child(3) { --x: 81%; --len: 28px;  --r: -3deg; }
-  .pola:nth-child(4) { --x: 30%; --len: 26px; --r: 4deg;  top: 262px; }
-  .pola:nth-child(5) { --x: 72%; --len: 48px; --r: -5deg; top: 262px; }
-  .pola figcaption { font-size: 18px; }
+  /* phone: two loose rows with one print tossed across the middle */
+  .wall { --pw: 40vw; }
+  .wall-line { height: 560px; }
+  .pola:nth-child(1) { --x: 28%; --y: 3%;  --r: -7deg; }
+  .pola:nth-child(2) { --x: 73%; --y: 7%;  --r: 6deg; }
+  .pola:nth-child(3) { --x: 50%; --y: 34%; --r: -2deg; --z: 5; }
+  .pola:nth-child(4) { --x: 27%; --y: 62%; --r: 5deg; }
+  .pola:nth-child(5) { --x: 72%; --y: 65%; --r: -6deg; }
+  .pola figcaption { font-size: 19px; }
   .wall-desk { gap: 10px; }
   .wall-desk { padding: 40px 10px 30px; }
   .folder { width: 31%; height: 108px; }
@@ -317,4 +343,4 @@
   .folder.is-open .f-front::after { left: 10px; top: 8px; font-size: 8.5px; padding: 3px 7px; }
   .tile b { width: 54px; height: 54px; font-size: 17px; outline-offset: -8px; }
 }
-@media (prefers-reduced-motion: reduce) { .pola { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pola, .pola-card { transition: none; } }
