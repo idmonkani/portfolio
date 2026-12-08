@@ -849,3 +849,10 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   100% { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .stk-wrap.is-stuck .patch { animation: none; } }
+
+/* ── Header nav on phones: 4 short links fit, so keep it visible (left), sound button right ── */
+@media (max-width: 720px) {
+  .nav { display: flex; position: static; translate: none; height: 44px; padding: 4px; gap: 2px; }
+  .nav a { padding: 0 11px; font-size: 13px; }
+}
+@media (max-width: 360px) { .nav a { padding: 0 8px; font-size: 12.5px; } }
