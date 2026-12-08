@@ -412,7 +412,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   background: var(--grain) var(--ink); color: #fff;
 }
 .pass-slot { display: block; width: 60px; height: 10px; margin: -12px auto 14px; border-radius: 0; background: var(--brand); border: 2px solid var(--ink); }
-.pass-back .pass-slot { background: var(--lime); }
+.pass-back .pass-slot { background: var(--brand); }
 .pass-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; font-size: 10px; letter-spacing: .08em; }
 .pass-photo {
   position: relative; margin: 12px 0 14px; aspect-ratio: 1 / .92; overflow: hidden;
