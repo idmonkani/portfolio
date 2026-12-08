@@ -27,7 +27,7 @@
   try { seen = sessionStorage.getItem("ac-seen") === "1"; sessionStorage.setItem("ac-seen", "1"); } catch (_) {}
   const line = loader.querySelector(".loader-line");
   if (line && seen) line.style.setProperty("--k", ".3");
-  let minTime = reduce ? 300 : seen ? 2200 : 4400;
+  let minTime = reduce ? 300 : seen ? 2600 : 4900;
   const start = Date.now();
   let loaded = document.readyState === "complete";
   addEventListener("load", () => { loaded = true; });
