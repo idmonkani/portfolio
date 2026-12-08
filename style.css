@@ -221,7 +221,6 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .loader-tab b { font-weight: 500; color: var(--lime); font-variant-numeric: tabular-nums; }
 
 /* ── Intro choreography (after the loader lifts) ── */
-html.is-loading .intro .patch { opacity: 0; transform: translateY(-46px) scale(1.55) rotate(-12deg); }
 html.is-loading .intro .reveal { opacity: 0; transform: translateY(28px); }
 html.is-loading .lanyard { translate: 0 -115vh; }
 .lanyard { transition: translate 1.25s var(--spring) .2s; }
@@ -801,3 +800,15 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .to-top:hover .to-top-label, .to-top:focus-visible .to-top-label { max-width: 110px; }
 @media (max-width: 720px) { .to-top { right: 14px; bottom: 14px; } }
 .contact-inner { padding-bottom: 76px; }
+
+/* ── Patches stick onto the mat one by one after the loader ── */
+.intro.stick-ready .stk-wrap:not(.is-stuck) .patch { opacity: 0; transform: translateY(-16px) scale(1.42) rotate(-7deg); }
+.intro.stick-ready .stk-wrap:not(.is-stuck) { filter: none; }
+.stk-wrap.is-stuck .patch { animation: stickOn .46s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes stickOn {
+  0%   { opacity: 0; transform: translateY(-16px) scale(1.42) rotate(-7deg); }
+  45%  { opacity: 1; transform: translateY(0) scale(.93) rotate(1.5deg); }
+  70%  { transform: scale(1.035) rotate(-.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .stk-wrap.is-stuck .patch { animation: none; } }
