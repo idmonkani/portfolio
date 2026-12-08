@@ -100,35 +100,15 @@
 }
 .tile:nth-child(3n) { border-right: 0; }
 .tile:nth-last-child(-n + 3) { border-bottom: 0; }
-/* tool icons as woven / embroidered patches, like the hero stickers:
-   twill weave texture, a thick merrowed edge, a stitched inner line, layered drop shadows */
+/* tool icons: real embroidered patches, lying on the dotted mat with a soft contact shadow */
 .tile b {
-  --edge: color-mix(in srgb, var(--c, #fff) 68%, #000);
-  position: relative; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 18px;
-  color: var(--t, #fff);
-  background:
-    radial-gradient(120% 90% at 28% 18%, rgba(255,255,255,.32), transparent 58%),
-    repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(-45deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px),
-    var(--c, #fff);
-  border: 4px solid var(--edge);
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), inset 0 -3px 6px rgba(0,0,0,.18);
-  outline: 1.5px dashed color-mix(in srgb, var(--t, #fff) 60%, transparent); outline-offset: -10px;
-  filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 3px 3px rgba(0,0,0,.2)) drop-shadow(0 10px 12px rgba(5,12,70,.28));
-  font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em;
-  text-shadow: 0 1px 0 rgba(0,0,0,.35), 0 -1px 0 rgba(255,255,255,.18);
-  rotate: -5deg; transition: translate .35s var(--spring), rotate .35s var(--spring), scale .35s var(--spring);
+  display: block; width: 74px; height: 74px; background: var(--img) center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.22)) drop-shadow(0 6px 8px rgba(5,12,70,.2));
+  rotate: -5deg; transition: translate .35s var(--spring), rotate .35s var(--spring), scale .35s var(--spring), filter .35s;
 }
-/* the merrowed edge: a ring of tiny thread stitches */
-.tile b::before {
-  content: ""; position: absolute; inset: -4px; border-radius: inherit; pointer-events: none;
-  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.22) 0 2deg, transparent 2deg 5deg);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-}
-.tile:nth-child(3n + 1) b { border-radius: 50%; }          /* a few round badges, like the hero */
 .tile:nth-child(even) b { rotate: 4deg; }
-.tile:nth-child(3n) b { border-radius: 14px 26px 14px 26px; }
-.tile:hover b { translate: 0 -5px; rotate: 0deg; scale: 1.07; }
+.tile:nth-child(3n) b { rotate: -2deg; }
+.tile:hover b { translate: 0 -5px; rotate: 0deg; scale: 1.08; filter: drop-shadow(0 2px 2px rgba(0,0,0,.18)) drop-shadow(0 14px 14px rgba(5,12,70,.24)); }
 .skills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 32px; }
 .skills-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--g); margin-right: 6px; }
 .chip {
@@ -288,7 +268,7 @@
 /* ── heading sits on the mat itself ── */
 .wall-head {
   position: relative; z-index: 2; max-width: 1280px; margin: 0 auto;
-  padding: clamp(64px, 7vw, 96px) var(--gutter) 0;
+  padding: clamp(36px, 4vw, 56px) var(--gutter) clamp(28px, 3vw, 44px);
   display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap;
 }
 .wall-head .display { color: #fff; }
@@ -383,6 +363,6 @@
   .folder-count { font-size: 9.5px; }
   .f-note, .f-chip, .f-moon, .f-wave { display: none; }
   .folder.is-open .f-front::after { left: 10px; top: 8px; font-size: 8.5px; padding: 3px 7px; }
-  .tile b { width: 54px; height: 54px; font-size: 17px; outline-offset: -8px; }
+  .tile b { width: 60px; height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .pola, .pola-card { transition: none; } }
