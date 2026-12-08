@@ -68,7 +68,7 @@
 /* ───────── Experience ───────── */
 .xp { list-style: none; border-top: 2px solid var(--ink); }
 .xp-row {
-  position: relative; display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1fr) 170px;
+  position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr) minmax(0, 1fr) 170px;
   align-items: center; gap: 20px; padding: 24px 8px; border-bottom: 1px solid var(--line);
   transition: background .25s var(--ease), padding .35s var(--ease);
 }
@@ -78,8 +78,14 @@
 }
 .xp-row:hover { background: var(--p2); padding-left: 18px; }
 .xp-row:hover::before { scale: 1 1; }
-.xp-n { font-size: 12px; color: var(--g); }
-.xp-row:hover .xp-n { color: var(--brand); }
+.xp-logo {
+  display: block; width: 112px; height: 64px; background: var(--img) left center / contain no-repeat;
+  filter: drop-shadow(0 2px 1px rgba(40,30,10,.18)) drop-shadow(0 8px 10px rgba(40,30,10,.12));
+  rotate: -3deg; transition: rotate .5s var(--spring), scale .5s var(--spring);
+}
+.xp-row:nth-child(2) .xp-logo { rotate: 2deg; }
+.xp-row:nth-child(3) .xp-logo { rotate: -1deg; }
+.xp-row:hover .xp-logo { rotate: 0deg; scale: 1.08; }
 .xp-main { display: flex; flex-direction: column; gap: 4px; }
 .xp-co { font-family: var(--display); font-weight: 720; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; line-height: 1.05; }
 .xp-role { font-size: 14px; color: var(--muted); }
@@ -104,11 +110,11 @@
 }
 .edu:hover { translate: 0 -3px; box-shadow: 0 18px 40px -22px rgba(20,30,90,.35); }
 .edu-crest {
-  position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
-  background: var(--brand); color: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 7px #e6e8f2;
+  display: block; width: 84px; height: 116px; background: var(--img) center / contain no-repeat;
+  filter: drop-shadow(0 2px 1px rgba(40,30,10,.2)) drop-shadow(0 10px 12px rgba(40,30,10,.14));
+  rotate: -4deg; transition: rotate .5s var(--spring), scale .5s var(--spring);
 }
-.edu-crest::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.45); }
-.edu-crest b { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: .02em; }
+.edu:hover .edu-crest { rotate: 0deg; scale: 1.06; }
 .edu-main { display: grid; gap: 6px; }
 .edu-school { font-family: var(--display); font-weight: 720; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; line-height: 1.05; }
 .edu-deg { font-size: 16px; color: var(--ink); }
@@ -119,8 +125,7 @@
 @media (max-width: 720px) {
   .xp + .xp-cat { margin-top: 44px; }
   .edu { grid-template-columns: auto 1fr; gap: 16px 18px; padding: 22px; border-radius: 20px; }
-  .edu-crest { width: 60px; height: 60px; box-shadow: 0 0 0 4px #fff, 0 0 0 5px #e6e8f2; }
-  .edu-crest b { font-size: 16px; }
+  .edu-crest { width: 58px; height: 80px; }
   .edu-side { grid-column: 1 / -1; justify-items: start; grid-auto-flow: column; align-items: center; justify-content: space-between; }
 }
 
@@ -367,7 +372,8 @@
   .ab-intro { grid-template-columns: 1fr; }
   .ab-portrait { width: min(340px, 78vw); justify-self: center; }
   .ab-bio { max-width: none; }
-  .xp-row { grid-template-columns: 40px 1fr 140px; }
+  .xp-row { grid-template-columns: 108px 1fr 140px; }
+  .xp-logo { width: 96px; height: 56px; }
   .xp-what { grid-column: 2 / 4; grid-row: 2; margin-top: -8px; }
   .stack { grid-template-columns: 1fr; }
   .wall { --pw: 22vw; }
@@ -381,7 +387,8 @@
   .ab-me { right: -6px; bottom: -40px; font-size: 28px; }
   .ab-bio > p { font-size: 16px; }
   .ab-facts > div { grid-template-columns: 96px 1fr; }
-  .xp-row { grid-template-columns: 30px 1fr; gap: 6px 12px; padding: 18px 4px; }
+  .xp-row { grid-template-columns: 76px 1fr; gap: 6px 14px; padding: 18px 4px; align-items: start; }
+  .xp-logo { width: 72px; height: 44px; grid-row: 1 / 4; margin-top: 2px; }
   .xp-row:hover { padding-left: 12px; }
   .xp-what { grid-column: 2; grid-row: 2; margin-top: 0; font-size: 14px; }
   .xp-when { grid-column: 2; grid-row: 3; text-align: left; color: var(--g); font-size: 12px; }
