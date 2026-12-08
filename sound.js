@@ -206,5 +206,5 @@
     pass.addEventListener("click", () => { sfx.flip(); haptic(14); });
   }
 
-  window.acFx = { ...sfx, haptic };
+  window.acFx = { ...sfx, haptic, setSound, isOn: () => on };
 })();
