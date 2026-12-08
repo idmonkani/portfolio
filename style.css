@@ -211,19 +211,42 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 }
 .loader.is-drawing .loader-line i { opacity: 1; filter: blur(0); transform: none; }
 .loader.is-reset .loader-line i { transition: none; opacity: 0; filter: blur(8px); transform: translateX(-.06em); }
-/* shown only when the browser blocks sound: a tap replays the line with the voice */
-.loader-hint {
-  position: absolute; z-index: 2; left: 50%; bottom: 46px; translate: -50% 8px;
-  display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 13px; border-radius: 999px;
-  font: 500 12px/1 var(--mono); letter-spacing: .04em; color: #fff; white-space: nowrap;
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  opacity: 0; pointer-events: none; transition: opacity .35s ease, translate .35s ease;
+/* loader sound pill: "Hear me say it" when the browser blocked autoplay (tap replays the
+   line with the voice), live eq bars while it plays (tap to mute), "Sound off" when muted */
+.loader-sound {
+  position: absolute; z-index: 2; left: 50%; bottom: 44px; translate: -50% 10px;
+  display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px 0 12px; border-radius: 999px;
+  font: 500 11.5px/1 var(--mono); letter-spacing: .06em; color: rgba(255,255,255,.88); white-space: nowrap; cursor: pointer;
+  background: rgba(7,11,46,.28); border: 1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  opacity: 0; pointer-events: none;
+  transition: opacity .5s ease, translate .5s cubic-bezier(.2,.7,.1,1), background .25s ease, border-color .25s ease, color .25s ease;
 }
-.loader-hint svg { width: 16px; height: 16px; color: var(--lime); animation: hintPulse 1.4s ease-in-out infinite; }
-.loader.needs-tap { cursor: pointer; }
-.loader.needs-tap .loader-hint { opacity: 1; translate: -50% 0; }
-@keyframes hintPulse { 50% { opacity: .45; transform: scale(.9); } }
+.loader.is-drawing .loader-sound { opacity: 1; translate: -50% 0; pointer-events: auto; transition-delay: .5s, .5s, 0s, 0s, 0s; }
+.loader-sound:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.38); color: #fff; }
+.loader-sound:active { scale: .97; }
+.loader-sound:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.loader-sound .ls-ico { position: relative; display: grid; place-items: center; width: 18px; height: 18px; color: var(--lime); }
+.loader-sound .ls-ico svg { width: 18px; height: 18px; }
+.loader-sound .ls-x { display: none; }
+.loader-sound .ls-eq { display: none; align-items: flex-end; gap: 2px; height: 12px; }
+.loader-sound .ls-eq i { width: 2px; height: 4px; border-radius: 1px; background: var(--lime); animation: eq .6s ease-in-out infinite alternate; }
+.loader-sound .ls-eq i:nth-child(2) { animation-delay: -.2s; } .loader-sound .ls-eq i:nth-child(3) { animation-delay: -.45s; } .loader-sound .ls-eq i:nth-child(4) { animation-delay: -.1s; }
+/* blocked: a soft lime ring breathes around the icon to invite the tap */
+.loader.sound-blocked .loader-sound .ls-ico::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--lime);
+  animation: lsRing 1.8s cubic-bezier(.2,.7,.1,1) infinite;
+}
+@keyframes lsRing { 0% { opacity: .9; scale: .6; } 100% { opacity: 0; scale: 1.5; } }
+/* playing: speaker + bouncing bars */
+.loader.sound-on .loader-sound .ls-waves { display: none; }
+.loader.sound-on .loader-sound .ls-eq { display: inline-flex; }
+/* muted */
+.loader.sound-muted .loader-sound .ls-waves { display: none; }
+.loader.sound-muted .loader-sound .ls-x { display: inline; }
+.loader.sound-muted .loader-sound .ls-ico { color: rgba(255,255,255,.7); }
+@media (max-width: 720px) { .loader-sound { bottom: 40px; height: 36px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .loader-sound { display: none; } }
 .loader-meta { position: absolute; z-index: 1; font: 500 11px/1.4 var(--mono); color: rgba(255,255,255,.6); letter-spacing: .04em; }
 .loader-meta.tl { left: 28px; top: 28px; } .loader-meta.tr { right: 22px; top: 28px; }
 .loader-meta.bl { left: 28px; bottom: 18px; } .loader-meta.br { right: 22px; bottom: 18px; }
