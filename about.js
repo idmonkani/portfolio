@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────
    About page: shared bits (links, reveal, clock, footer name, back to top)
-   + the photo wall (folders → polaroids on strings).
+   + the photo wall (folders → polaroids dealt onto the mat).
    ───────────────────────────────────────────── */
 (() => {
   const CONFIG = {
@@ -115,27 +115,29 @@
   if (!wall || !line) return;
   wall.addEventListener("scroll", () => { wall.scrollTop = 0; wall.scrollLeft = 0; }); // older browsers without overflow: clip
 
-  function polaroid(p, i) {
+  function polaroid(p) {
     const f = document.createElement("figure");
     f.className = "pola";
-    const img = p.src
-      ? '<img src="' + p.src + '" alt="' + p.cap + '" loading="lazy" style="width:100%;height:100%;object-fit:cover" />'
-      : "<span>photo " + String(i + 1).padStart(2, "0") + "</span>";
+    const img = p.src ? '<img src="' + p.src + '" alt="' + p.cap + '" loading="lazy" draggable="false" />' : "";
     f.innerHTML =
-      '<i class="pola-string"></i><span class="pola-clip"></span>' +
-      '<div class="pola-card"><div class="pola-img" style="--h1:' + (p.a || "#eee") + ";--h2:" + (p.b || "#ccc") + '">' + img + "</div>" +
+      '<div class="pola-card"><div class="pola-img" role="img" aria-label="' + p.cap + '" style="--h1:' + (p.a || "#eee") + ";--h2:" + (p.b || "#ccc") + '">' + img + "</div>" +
       "<figcaption>" + p.cap + "</figcaption></div>";
     return f;
   }
-  // vector from an element's centre to the folder's centre (for fly-in / fly-out)
+  // vector from an element's resting centre to the folder's centre
   function toFolder(el, folder) {
     const a = el.getBoundingClientRect(), b = folder.getBoundingClientRect();
-    return [b.left + b.width / 2 - (a.left + a.width / 2), b.top + b.height / 2 - (a.top + a.height / 2)];
+    return [b.left + b.width / 2 - (a.left + a.width / 2), b.top + b.height * 0.45 - (a.top + a.height / 2)];
   }
+  const deg = (el) => parseFloat(getComputedStyle(el).rotate) || 0;
+  const AIR = "drop-shadow(0 34px 22px rgba(4,8,60,.34))", FLAT = "drop-shadow(0 0 0 rgba(4,8,60,0))";
+  const bump = (folder, delay) =>
+    folder.animate([{ scale: 1 }, { scale: 1.07, offset: 0.4 }, { scale: 1 }], { duration: 420, delay, easing: "cubic-bezier(.3,1.4,.5,1)" });
 
-  let current = null, busy = false;
+  let current = null, busy = false, queued = null;
   function open(name, instant) {
-    if (busy || name === current || !SETS[name]) return;
+    if (busy) { queued = name; return; }
+    if (name === current || !SETS[name]) return;
     const folder = folders.find((f) => f.dataset.folder === name);
     folders.forEach((f) => {
       const on = f === folder;
@@ -143,41 +145,67 @@
       f.setAttribute("aria-selected", String(on));
     });
     const old = $$(".pola", line);
+    const prev = folders.find((f) => f.dataset.folder === current);
     const fresh = SETS[name].map(polaroid);
     current = name;
     if (instant || reduce) { old.forEach((o) => o.remove()); fresh.forEach((n) => line.appendChild(n)); return; }
 
     busy = true;
-    // old set: tucked back into the folder it came from
-    const prev = folders.find((f) => f.dataset.folder === old[0]?.dataset.from) || folder;
+    // 1 · the spread gathers up and slides back into the folder it came from
     const outs = old.map((o, i) => {
-      const [dx, dy] = toFolder(o, prev);
+      const [dx, dy] = toFolder(o, prev || folder), r = deg(o);
       return o.animate(
-        [{ translate: "0 0", scale: 1, opacity: 1 }, { translate: dx + "px " + dy + "px", scale: 0.2, opacity: 0 }],
-        { duration: 380, delay: i * 35, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" }
+        [
+          { translate: "0 0", rotate: r + "deg", scale: 1, opacity: 1, filter: FLAT, easing: "cubic-bezier(.3,0,.3,1)" },
+          { offset: 0.3, translate: "0 -16px", rotate: r * 0.4 + "deg", scale: 1.04, filter: AIR, easing: "cubic-bezier(.55,0,.8,.3)" },
+          { offset: 0.85, opacity: 1 },
+          { translate: dx + "px " + dy + "px", rotate: "0deg", scale: 0.22, opacity: 0, filter: FLAT },
+        ],
+        { duration: 560, delay: (old.length - 1 - i) * 45, fill: "forwards" }
       ).finished;
     });
+    if (prev && old.length) bump(prev, 380);
     Promise.all(outs).then(() => {
       old.forEach((o) => o.remove());
-      fresh.forEach((n) => { n.dataset.from = name; line.appendChild(n); });
-      // new set: flies out of the folder and clips onto its string
-      fresh.forEach((n, i) => {
-        const [dx, dy] = toFolder(n, folder);
+      fresh.forEach((n) => line.appendChild(n));
+      bump(folder, 0);
+      // 2 · a deck rises out of the folder, fans open, then each print is dealt along an arc
+      //     onto its spot, turning in the air and settling as its shadow meets the mat
+      const order = fresh.slice().sort((a, b) => (+getComputedStyle(a).zIndex || 0) - (+getComputedStyle(b).zIndex || 0));
+      const lift = Math.min(170, line.offsetHeight * 0.32);
+      let end = 0;
+      order.forEach((n, k) => {
+        const [dx, dy] = toFolder(n, folder), r = deg(n);
+        const fan = (fresh.indexOf(n) - 2) * 9, s = r >= 0 ? 1 : -1;
+        const delay = 120 + k * 130, dur = 1250;
+        end = Math.max(end, delay + dur);
         n.animate(
           [
-            { translate: dx + "px " + dy + "px", scale: 0.2, opacity: 0 },
-            { opacity: 1, offset: 0.25 },
-            { translate: "0 0", scale: 1, opacity: 1 },
+            { translate: dx + "px " + dy + "px", rotate: "0deg", scale: 0.3, opacity: 0, filter: FLAT, easing: "cubic-bezier(.3,0,.25,1)" },
+            { offset: 0.1, opacity: 1 },
+            { offset: 0.3, translate: dx * 0.94 + "px " + (dy - lift) + "px", rotate: fan + "deg", scale: 0.62, filter: AIR, easing: "cubic-bezier(.25,.75,.35,1)" },
+            { offset: 0.76, translate: "0 -20px", rotate: r + s * 7 + "deg", scale: 1.08, filter: AIR, easing: "cubic-bezier(.5,0,.6,1)" },
+            { offset: 0.88, translate: "0 2px", rotate: r - s * 1.5 + "deg", scale: 0.985, filter: FLAT, easing: "ease-out" },
+            { translate: "0 0", rotate: r + "deg", scale: 1, opacity: 1, filter: FLAT },
           ],
-          { duration: 720, delay: i * 75, easing: "cubic-bezier(.3,1.35,.5,1)", fill: "backwards" }
+          { duration: dur, delay, fill: "backwards" }
         );
+        setTimeout(() => window.acFx?.tick?.(), delay + dur * 0.86);
       });
-      window.acFx?.thud?.();
-      setTimeout(() => { busy = false; }, 720 + fresh.length * 75);
+      setTimeout(() => {
+        busy = false;
+        if (queued) { const q = queued; queued = null; open(q); }
+      }, end);
     });
     window.acFx?.tick?.();
   }
   folders.forEach((f) => f.addEventListener("click", () => open(f.dataset.folder)));
-  open("personal", true);
-  $$(".pola", line).forEach((n) => (n.dataset.from = "personal"));
+  // first visit: deal the Personal set the moment the mat comes into view
+  if (reduce || !("IntersectionObserver" in window)) open("personal", true);
+  else {
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => open("personal"), 250); }
+    }, { threshold: 0.35 });
+    io.observe(line);
+  }
 })();
