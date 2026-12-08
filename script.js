@@ -361,3 +361,19 @@ setInterval(tick, 15000);
   };
   addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
 })();
+
+/* ── Back to top: show after the hero, smooth scroll up ── */
+(() => {
+  const btn = document.querySelector("[data-to-top]");
+  if (!btn) return;
+  let ticking = false;
+  const update = () => { ticking = false; btn.classList.toggle("is-shown", scrollY > innerHeight * 0.9); };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    window.acFx?.pop?.();
+  });
+})();
