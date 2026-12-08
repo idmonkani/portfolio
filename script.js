@@ -283,7 +283,7 @@ setInterval(tick, 15000);
   if (!layer) return;
   const stickers = $$(".stk-wrap", layer);
   const mq = matchMedia("(max-width: 720px)");
-  const key = () => "ac-stickers-" + (mq.matches ? "m" : "d");
+  const key = () => "ac-patches-" + (mq.matches ? "m" : "d");
   const load = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; } };
   const save = (all) => { try { localStorage.setItem(key(), JSON.stringify(all)); } catch {} };
   const place = (el, x, y) => {
@@ -311,6 +311,8 @@ setInterval(tick, 15000);
       el.setPointerCapture(e.pointerId);
       el.classList.add("is-dragging");
       el.style.zIndex = ++top;
+      window.acFx?.pop();
+      window.acFx?.haptic(10);
       const move = (ev) => {
         const nx = Math.min(Math.max(ox + ev.clientX - sx, -w * 0.4), W - w * 0.6);
         const ny = Math.min(Math.max(oy + ev.clientY - sy, -h * 0.2), H - h * 0.6);
@@ -323,7 +325,11 @@ setInterval(tick, 15000);
         el.removeEventListener("pointermove", move);
         el.removeEventListener("pointerup", up);
         el.removeEventListener("pointercancel", up);
-        if (moved) { const all = load(); all[i] = [x, y]; save(all); }
+        if (moved) {
+          const all = load(); all[i] = [x, y]; save(all);
+          window.acFx?.thud();
+          window.acFx?.haptic(18);
+        }
       };
       el.addEventListener("pointermove", move);
       el.addEventListener("pointerup", up);
