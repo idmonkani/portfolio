@@ -36,34 +36,26 @@
   if (!loader) { root.classList.remove("is-loading"); stickPatches(150); return; }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seen = false;
-  try { seen = sessionStorage.getItem("ac-seen") === "1"; sessionStorage.setItem("ac-seen", "1"); } catch (_) {}
-  const line = loader.querySelector(".loader-line");
-  if (line && seen) line.style.setProperty("--k", ".4");
-  // 4s on first visit: voice (5.1s of speech at 1.28x) and letters end together
+  // same full intro on every load: voice (5.1s of speech at 1.28x) and letters end together
   const RATE = 1.28;
-  const minTime = reduce ? 300 : seen ? 2300 : 4300;
-  const start = Date.now();
+  const minTime = reduce ? 300 : 4300;
   let loaded = document.readyState === "complete";
   addEventListener("load", () => { loaded = true; });
   let shown = 0, finished = false;
-  const fallback = setTimeout(() => finish(), 7000);
+  let fallback = setTimeout(() => finish(), 7000);
 
-  /* voiceover starts with the letters. Browsers may block sound until the
-     visitor interacts: then it starts on their first tap/key, seeking to the
-     same moment the letters have reached, so the two stay in sync. */
-  let soundOff = false;
-  try { soundOff = localStorage.getItem("ac-sound") === "off"; } catch (_) {}
-  const voice = !seen && !reduce && !soundOff && window.AC_VO ? new Audio(window.AC_VO) : null;
+  /* voiceover + typewriter play on every load. If the browser blocks sound
+     until the visitor interacts, a small "tap for sound" hint appears and the
+     loader waits a moment; a tap replays the line from the start with sound. */
+  const voice = !reduce && window.AC_VO ? new Audio(window.AC_VO) : null;
   let t0 = 0;
   if (voice) { voice.preload = "auto"; voice.playbackRate = RATE; voice.preservesPitch = true; }
   /* typewriter: one soft key click per letter, at the exact moment its blur-in starts */
-  const K = seen ? 0.4 : 1 / RATE;                        // same factor as the CSS --k
+  const K = 1 / RATE;                                     // same factor as the CSS --k
   const keyTimes = [...loader.querySelectorAll(".loader-line i")]
     .map((el) => parseFloat(el.style.getPropertyValue("--t")) * K)
     .filter((n) => !isNaN(n)).sort((a, b) => a - b);
-  let ac = null, keyBufs = [], master = null;
-  // typing clicks are part of the intro: they play even if the ambient-sound toggle was left off
+  let ac = null, keyBufs = [], master = null, keySrcs = [];
   if (!reduce && keyTimes.length) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -83,10 +75,10 @@
       }
     } catch (_) { ac = null; }
   }
-  let typed = false;
-  function typeFrom(elapsed) {                           // schedule every key not yet reached
-    if (!ac || typed || ac.state !== "running") return;
-    typed = true;
+  function typeFrom(elapsed) {                           // (re)schedule every key not yet reached
+    if (!ac || ac.state !== "running" || finished) return;
+    keySrcs.forEach((s) => { try { s.stop(); } catch (_) {} });
+    keySrcs = [];
     const now = ac.currentTime + 0.02;
     keyTimes.forEach((kt, i) => {
       if (kt < elapsed - 0.01) return;
@@ -96,33 +88,57 @@
       g.gain.value = 0.65 + Math.random() * 0.35;
       s.connect(g); g.connect(master);
       s.start(now + Math.max(0, kt - elapsed));
+      keySrcs.push(s);
     });
   }
+  const sinceStart = () => (Date.now() - t0) / 1000;
+  function startClicks() {
+    if (!ac) return;
+    if (ac.state === "running") typeFrom(sinceStart());
+    else ac.resume().then(() => typeFrom(sinceStart())).catch(() => {});
+  }
 
-  const gestures = ["pointerdown", "keydown", "touchstart"];
+  /* blocked sound: show the hint, hold the loader, replay on the first tap */
+  let blocked = false;
+  const gestures = ["mousedown", "pointerup", "touchend", "keydown", "click"];
   const arm = () => gestures.forEach((ev) => addEventListener(ev, onGesture, true));
   const unarm = () => gestures.forEach((ev) => removeEventListener(ev, onGesture, true));
-  let voiceBlocked = false;
+  function onBlocked() {
+    if (blocked || finished) return;
+    blocked = true;
+    loader.classList.add("needs-tap");
+    arm();
+    clearTimeout(fallback);
+    fallback = setTimeout(() => finish(), Math.max(0, 8500 - (Date.now() - t0)));
+  }
+  function restart() {                                   // replay the line from the first letter
+    loader.classList.add("is-reset");
+    void loader.offsetWidth;
+    loader.classList.remove("is-reset");
+    t0 = Date.now(); shown = 0;
+    clearTimeout(fallback);
+    fallback = setTimeout(() => finish(), minTime + 3000);
+  }
   function onGesture() {
-    unarm();
-    if (finished) return;
-    const el = (Date.now() - t0) / 1000;
-    if (ac && !typed) ac.resume().then(() => typeFrom((Date.now() - t0) / 1000)).catch(() => {});
-    if (!voice || !voiceBlocked) return;
-    const at = el * RATE;
-    if (at >= voice.duration - 0.25) return;
-    try { voice.currentTime = at; } catch (_) {}
-    voice.playbackRate = RATE;
-    voice.play().catch(() => {});
+    if (finished) { unarm(); return; }
+    if (ac && ac.state !== "running") ac.resume().catch(() => {});
+    const go = voice ? (voice.pause(), voice.currentTime = 0, voice.playbackRate = RATE, voice.play()) : (ac ? ac.resume() : Promise.resolve());
+    Promise.resolve(go).then(() => {
+      if (!blocked || finished) return;
+      unarm();
+      blocked = false;
+      loader.classList.remove("needs-tap");
+      restart();
+      startClicks();
+    }).catch(() => {});                                  // not an activating event yet: keep waiting
   }
   const draw = () => {
     t0 = Date.now();
     loader.classList.add("is-drawing");
-    if (ac) {
-      if (ac.state === "running") typeFrom(0);
-      else { ac.resume().then(() => typeFrom((Date.now() - t0) / 1000)).catch(() => {}); setTimeout(() => { if (!typed) arm(); }, 120); }
-    }
-    if (voice) voice.play().then(() => { if (!ac || typed) unarm(); }).catch(() => { voiceBlocked = true; arm(); });
+    if (reduce) return;
+    startClicks();
+    if (voice) voice.play().catch(onBlocked);
+    else if (ac) setTimeout(() => { if (ac.state !== "running") onBlocked(); }, 150);
   };
   if (document.fonts && document.fonts.load) {
     Promise.race([document.fonts.load("italic 120px \"Instrument Serif\""), new Promise((r) => setTimeout(r, 700))]).then(draw);
@@ -133,13 +149,14 @@
     const target = loaded ? Math.round(t * 100) : Math.min(92, Math.round(t * 100));
     shown = Math.max(shown, target);
     if (pct) pct.textContent = shown;
-    if (shown >= 100) finish();
+    if (shown >= 100 && !blocked) finish();
   }, 40);
 
   function finish() {
     if (finished) return;
     finished = true;
     clearInterval(tick); clearTimeout(fallback); unarm();
+    loader.classList.remove("needs-tap");
     if (pct) pct.textContent = 100;
     setTimeout(() => {
       loader.classList.add("is-done");
