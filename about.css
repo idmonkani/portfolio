@@ -46,6 +46,7 @@
   background: var(--mat), var(--grain) 0 0 / 160px, var(--brand);
 }
 .ab-portrait-img { aspect-ratio: 4 / 5; }
+.ab-portrait-img.ph-me { background: var(--ph) 50% 30% / cover no-repeat, #efe6d8; }
 .ph-label {
   font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.72);
   padding: 6px 10px; border: 1px dashed rgba(255,255,255,.4);
