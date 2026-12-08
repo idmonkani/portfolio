@@ -110,12 +110,50 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   mix-blend-mode: soft-light; opacity: .9; transition: background-position .5s var(--ease);
 }
 .stk-wrap:hover .sheen { opacity: 1; }
+/* sticker size scales with the viewport: 1 at ~1700×960 (15"), smaller on 13"/tablet/phone */
+.intro { --k: min(1px, 100vw / 1700, 100svh / 960); }
+.pimg[style*="--w"] { width: calc(var(--w) * var(--k)); }
+.s-stanza   { --x: 6%;  --y: 13%; }
+.s-consumer { --x: 4%;  --y: 72%; }
+.s-years    { --x: 43%; --y: 8%; }
+.s-hygge    { --x: 40%; --y: 60%; }
+.s-sustech  { --x: 57%; --y: 68%; }
+.s-thinking { --x: 82%; --y: 80%; }
+.s-thinker  { --x: 27%; --y: 82%; }
+/* 13–14" laptops: same set, nudged into the calm gaps around headline + card */
+@media (max-width: 1600px), (max-height: 900px) {
+  .s-stanza   { --x: 5%;  --y: 12%; }
+  .s-years    { --x: 40%; --y: 7%; }
+  .s-consumer { --x: 3%;  --y: 77%; }
+  .s-thinker  { --x: 23%; --y: 79%; }
+  .s-hygge    { --x: 43%; --y: 67%; }
+  .s-sustech  { --x: 57%; --y: 55%; }
+  .s-thinking { --x: 81%; --y: 77%; }
+}
+/* small laptops / iPad landscape: card takes more of the width, so keep its left edge clear */
+@media (max-width: 1300px) and (min-width: 1001px) {
+  .s-sustech  { --x: 56%; --y: 80%; }
+  .s-hygge    { --x: 41%; --y: 70%; }
+}
+/* tablet: ID card sits centred on top, so patches frame it on both sides */
+@media (max-width: 1000px) {
+  .intro { --k: min(1px, 100vw / 1000); }
+  .s-stanza   { --x: 4%;  --y: 10%; }
+  .s-years    { --x: 72%; --y: 9%; }
+  .s-consumer { --x: 3%;  --y: 29%; }
+  .s-thinking { --x: 76%; --y: 30%; }
+  .s-hygge    { --x: 14%; --y: 50%; }
+  .s-sustech  { --x: 60%; --y: 51%; }
+  .s-thinker  { display: none; }
+}
+/* phone: just four small patches tucked beside the card */
 @media (max-width: 720px) {
-  .stk-wrap { scale: calc(var(--s, 1) * .8); transform-origin: 0 0; display: none; }
-  .stk-wrap:hover { scale: calc(var(--s, 1) * .8); }
-  .stk-wrap.is-dragging { scale: calc(var(--s, 1) * .88); }
-  .stk-wrap:nth-child(1) { display: block; --x: 3% !important; --y: 45% !important; }
-  .stk-badge { display: block; --x: 56% !important; --y: 42% !important; }
+  .intro { --k: min(1px, 100vw / 900); }
+  .stk-wrap:hover { scale: var(--s, 1); }
+  .s-stanza   { --x: 5%;  --y: 46%; }
+  .s-thinking { --x: 41%; --y: 49%; }
+  .s-years    { --x: 70%; --y: 45%; }
+  .s-consumer, .s-hygge, .s-sustech, .s-thinker { display: none; }
 }
 
 /* ── Blue cutting-mat texture (hero + loader) ── */
@@ -446,6 +484,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .about-lead { font-family: var(--display); font-weight: 720; font-size: clamp(20px, 2.4vw, 28px); color: var(--g); }
 .tag { height: 36px; padding: 0 14px; font-size: .85em; color: var(--ink); vertical-align: middle; margin: 0 2px; box-shadow: 0 3px 0 0 var(--ink); }
 .about-lines { margin-top: 28px; font-family: var(--display); font-weight: 720; font-size: clamp(28px, 4vw, 52px); line-height: 1.25; letter-spacing: -.02em; }
+@media (max-width: 720px) { .about { padding: 88px var(--gutter); } .about-lines { font-size: clamp(24px, 6.6vw, 30px); line-height: 1.32; text-wrap: balance; } }
 .about-lines .line { display: block; color: #d6d6d1; transition: color .5s var(--ease); }
 .about-lines .line.lit { color: var(--ink); }
 .word-pill {
@@ -459,6 +498,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .section { padding: 96px var(--gutter); max-width: 1280px; margin: 0 auto; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
 .section-note { max-width: 300px; color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) { .section { padding-block: 64px; } .section-head { margin-bottom: 28px; } }
 
 /* Process */
 .steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 40px 0 24px; }
@@ -494,6 +534,11 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .note.blue small { color: rgba(255,255,255,.7); }
 .note.ink { background: var(--ink); color: #fff; }
 .note.lime { background: var(--lime); border-color: #a6d23c; }
+/* phone: notes become a tidy two-column pinboard instead of overlapping */
+@media (max-width: 720px) {
+  .board-body { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; padding: 18px 14px 22px; align-items: start; }
+  .board-body .note { position: relative; left: auto; top: auto; width: auto; font-size: 12.5px; padding: 10px 12px; rotate: calc(var(--r) * .5); }
+}
 @keyframes notePop { from { opacity: 0; scale: .7; translate: 0 20px; } }
 .board-caption { text-align: center; margin-top: 18px; color: var(--muted); font-size: 14px; min-height: 21px; }
 .board-caption b { color: var(--ink); }
@@ -610,6 +655,19 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   transition: rotate .4s var(--spring), scale .3s var(--spring), box-shadow .2s, left .7s var(--spring), top .7s var(--spring);
 }
 .sticker:hover { rotate: 0deg; }
+/* phone: hand-placed so the chips don't pile on top of each other */
+@media (max-width: 720px) {
+  .playground { height: 460px; }
+  .sticker:nth-child(1) { left: 5%;  top: 6%; }
+  .sticker:nth-child(7) { left: 60%; top: 8%; }
+  .sticker:nth-child(3) { left: 8%;  top: 27%; }
+  .sticker:nth-child(2) { left: 64%; top: 29%; }
+  .sticker:nth-child(8) { left: 24%; top: 48%; }
+  .sticker:nth-child(5) { left: 4%;  top: 68%; }
+  .sticker:nth-child(4) { left: 52%; top: 66%; }
+  .sticker:nth-child(6) { left: 8%;  top: 85%; }
+  .scribble-play { right: 5%; bottom: 5%; }
+}
 .sticker.dragging { cursor: grabbing; scale: 1.08; rotate: 0deg; box-shadow: 0 12px 0 0 var(--ink); z-index: 5; transition: scale .3s var(--spring), box-shadow .2s; }
 .sticker--blue { background: var(--brand); color: #fff; }
 .scribble-play { position: absolute; right: 6%; bottom: 8%; rotate: -4deg; }
