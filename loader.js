@@ -57,12 +57,58 @@
   const voice = !seen && !reduce && !soundOff && window.AC_VO ? new Audio(window.AC_VO) : null;
   let t0 = 0;
   if (voice) { voice.preload = "auto"; voice.playbackRate = RATE; voice.preservesPitch = true; }
+  /* typewriter: one soft key click per letter, at the exact moment its blur-in starts */
+  const K = seen ? 0.4 : 1 / RATE;                        // same factor as the CSS --k
+  const keyTimes = [...loader.querySelectorAll(".loader-line i")]
+    .map((el) => parseFloat(el.style.getPropertyValue("--t")) * K)
+    .filter((n) => !isNaN(n)).sort((a, b) => a - b);
+  let ac = null, keyBufs = [], master = null;
+  if (!reduce && !soundOff && keyTimes.length) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ac = new AC();
+      master = ac.createGain(); master.gain.value = 0.32; master.connect(ac.destination);
+      const sr = ac.sampleRate;
+      for (let v = 0; v < 4; v++) {                       // 4 slightly different keys
+        const len = Math.floor(sr * 0.06), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+        const tone = 1500 + v * 260, body = 120 + v * 18;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          d[i] = (Math.random() * 2 - 1) * Math.exp(-t / 0.0035) * 0.55   // strike
+               + Math.sin(2 * Math.PI * tone * t) * Math.exp(-t / 0.005) * 0.22  // metal tick
+               + Math.sin(2 * Math.PI * body * t) * Math.exp(-t / 0.018) * 0.4;  // key bottoming out
+        }
+        keyBufs.push(b);
+      }
+    } catch (_) { ac = null; }
+  }
+  let typed = false;
+  function typeFrom(elapsed) {                           // schedule every key not yet reached
+    if (!ac || typed || ac.state !== "running") return;
+    typed = true;
+    const now = ac.currentTime + 0.02;
+    keyTimes.forEach((kt, i) => {
+      if (kt < elapsed - 0.01) return;
+      const s = ac.createBufferSource(), g = ac.createGain();
+      s.buffer = keyBufs[i % keyBufs.length];
+      s.playbackRate.value = 0.92 + Math.random() * 0.16;
+      g.gain.value = 0.65 + Math.random() * 0.35;
+      s.connect(g); g.connect(master);
+      s.start(now + Math.max(0, kt - elapsed));
+    });
+  }
+
   const gestures = ["pointerdown", "keydown", "touchstart"];
+  const arm = () => gestures.forEach((ev) => addEventListener(ev, onGesture, true));
   const unarm = () => gestures.forEach((ev) => removeEventListener(ev, onGesture, true));
+  let voiceBlocked = false;
   function onGesture() {
     unarm();
-    if (!voice || finished) return;
-    const at = ((Date.now() - t0) / 1000) * RATE;
+    if (finished) return;
+    const el = (Date.now() - t0) / 1000;
+    if (ac && !typed) ac.resume().then(() => typeFrom((Date.now() - t0) / 1000)).catch(() => {});
+    if (!voice || !voiceBlocked) return;
+    const at = el * RATE;
     if (at >= voice.duration - 0.25) return;
     try { voice.currentTime = at; } catch (_) {}
     voice.playbackRate = RATE;
@@ -71,7 +117,11 @@
   const draw = () => {
     t0 = Date.now();
     loader.classList.add("is-drawing");
-    if (voice) voice.play().then(unarm).catch(() => gestures.forEach((ev) => addEventListener(ev, onGesture, true)));
+    if (ac) {
+      if (ac.state === "running") typeFrom(0);
+      else { ac.resume().then(() => typeFrom((Date.now() - t0) / 1000)).catch(() => {}); setTimeout(() => { if (!typed) arm(); }, 120); }
+    }
+    if (voice) voice.play().then(() => { if (!ac || typed) unarm(); }).catch(() => { voiceBlocked = true; arm(); });
   };
   if (document.fonts && document.fonts.load) {
     Promise.race([document.fonts.load("italic 120px \"Instrument Serif\""), new Promise((r) => setTimeout(r, 700))]).then(draw);
@@ -94,7 +144,7 @@
       loader.classList.add("is-done");
       root.classList.remove("is-loading");
       stickPatches(620);
-      setTimeout(() => loader.remove(), 1200);
+      setTimeout(() => { loader.remove(); if (ac) setTimeout(() => ac.close().catch(() => {}), 2000); }, 1200);
     }, 180);
   }
 })();
