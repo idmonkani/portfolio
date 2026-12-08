@@ -383,7 +383,7 @@ html.is-loading .lanyard { translate: 0 -115vh; }
 .swap-word.is-in { transform: translateY(40%); opacity: 0; transition: none; }
 .intro .display { color: #fff; font-size: calc(var(--h1) * 1.4); }
 .intro .muted { color: #b8c2ff; }
-.intro .sub { color: rgba(255,255,255,.8); }
+.intro .sub { color: rgba(255,255,255,.8); max-width: 34em; line-height: 1.55; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .cta { height: 50px; padding: 0 22px; gap: 10px; font-size: 15px; font-weight: 600; }
 .cta svg { width: 18px; height: 18px; }
@@ -422,7 +422,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .lanyard-rig::before {
   content: ""; position: absolute; left: 50%; translate: -50% 0; z-index: 2;
   top: calc(var(--L) + var(--stretch, 0px) - 8px);
-  width: 24px; height: 24px; border-radius: 0; background: var(--ink);
+  width: 24px; height: 24px; border-radius: 7px; background: var(--ink);
   box-shadow: inset 0 -3px 0 rgba(255,255,255,.15);
 }
 .pass {
@@ -440,7 +440,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .pass.is-flipped { --flip: 180deg; }
 .pass-face {
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
-  padding: 26px 18px 18px; border-radius: 0;
+  padding: 26px 18px 18px; border-radius: 22px;
   border: 2px solid var(--ink); box-shadow: 0 8px 0 0 var(--ink);
   background: var(--grain-soft) #f6f3ea; color: var(--ink);
 }
@@ -448,23 +448,23 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   position: absolute; inset: 0; transform: rotateY(180deg);
   background: var(--grain) var(--ink); color: #fff;
 }
-.pass-slot { display: block; width: 60px; height: 10px; margin: -12px auto 14px; border-radius: 0; background: var(--brand); border: 2px solid var(--ink); }
+.pass-slot { display: block; width: 60px; height: 10px; margin: -12px auto 14px; border-radius: 999px; background: var(--brand); border: 2px solid var(--ink); }
 .pass-back .pass-slot { background: var(--brand); }
 .pass-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; font-size: 10px; letter-spacing: .08em; }
 .pass-photo {
   position: relative; margin: 12px 0 14px; aspect-ratio: 1 / .92; overflow: hidden;
-  border-radius: 0; border: 2px solid var(--ink); background: #dde3ff;
+  border-radius: 14px; border: 2px solid var(--ink); background: #dde3ff;
 }
 .pass-photo canvas, .pass-img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pass-img { object-fit: cover; object-position: 50% 20%; display: block; -webkit-user-drag: none; user-select: none; pointer-events: none; }
 .pass-tag {
   position: absolute; right: 10px; top: 10px; rotate: 6deg;
-  padding: 3px 10px; border-radius: 0; border: 2px solid var(--ink);
+  padding: 3px 10px; border-radius: 8px; border: 2px solid var(--ink);
   background: var(--lime); font-size: 11px; font-weight: 500;
 }
 .pass-name { font-family: var(--display); font-weight: 720; font-size: 25px; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 4px; }
 .pass-bars { display: flex; gap: 3px; height: 26px; margin-top: 12px; }
-.pass-bars i { flex: 1; background: var(--ink); border-radius: 0; }
+.pass-bars i { flex: 1; background: var(--ink); border-radius: 2px; }
 .pass-bars i:nth-child(3n) { flex: .35; }
 .pass-bars i:nth-child(4n+1) { flex: .7; }
 .pass-hello { font-family: var(--display); font-weight: 720; font-size: 48px; letter-spacing: -.02em; color: var(--lime); margin: 22px 0 14px; }
@@ -768,7 +768,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   .intro .hero-copy { margin-top: 560px; }
   .intro .swap { display: block; width: fit-content; }
   .intro .swap + br { display: none; }
-  .pass-face { padding: 22px 14px 14px; border-radius: 0; }
+  .pass-face { padding: 22px 14px 14px; border-radius: 18px; }
   .pass-name { font-size: 22px; }
   .pass-row { font-size: 9px; }
   .pass-bars { height: 22px; margin-top: 10px; }
