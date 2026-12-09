@@ -7,11 +7,12 @@
   <meta name="description" content="Case study: a smart pill dispenser that helps people who take many medicines a day." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <style>
-    html, body { height: 100%; overflow: hidden; }
-    body { display: flex; flex-direction: column; background: #fff; }
+    body { background: #fff; }
+    /* the case study fills one screen; scrolling past its end carries on into the footer */
+    .case-wrap { height: 100vh; height: 100svh; display: flex; flex-direction: column; }
     .case-bar {
       flex: none; position: relative; z-index: 2;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -39,7 +40,8 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
+  <div class="case-wrap">
   <header class="case-bar">
     <div class="left">
       <a href="/work" class="pill case-back" data-back aria-label="Back to work"><span class="arr">←</span> Back</a>
@@ -52,6 +54,37 @@
     <div class="case-load">Loading case study…</div>
     <iframe src="https://idmonk.framer.website/old-case-studies/pill-dispenser-done" title="Pill Dispenser case study" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </main>
+  </div>
+
+  <!-- ───────── Contact ───────── -->
+  <footer id="contact" class="contact">
+    <div class="contact-inner">
+      <div class="contact-top">
+        <div>
+          <h2 class="contact-title">Let's build <span class="serif">something.</span><br /><span class="soft">Open to freelance, full&#8209;time &amp; side projects.</span></h2>
+          <div class="contact-links">
+            <a class="pill pill-white" href="https://wa.me/917992202687" target="_blank" rel="noopener" aria-label="WhatsApp +91 79922 02687">WhatsApp ↗</a>
+            <a class="pill pill-white" href="#" target="_blank" rel="noopener" data-linkedin>LinkedIn ↗</a>
+            <a class="pill pill-white" href="#" target="_blank" rel="noopener" data-resume>Résumé ↗</a>
+            <a class="pill pill-white" href="#" data-mailto>Email ↗</a>
+          </div>
+        </div>
+        <div class="clock-card">
+          <span class="clock-badge">local time</span>
+          <span class="clock-city" data-city>Gurugram, India</span>
+          <span class="clock-time mono" data-clock>--:--</span>
+          <span class="clock-status"><i></i><span data-status>online</span></span>
+        </div>
+      </div>
+      <p class="giant" aria-hidden="true">Animesh C</p>
+      <div class="contact-foot">
+        <span>© <span data-year></span> <span data-footer-name>Animesh C</span></span>
+        <span class="mono">designed &amp; coded by hand</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" data-to-top aria-label="Back to top"><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-label">Back to top</span></a>
   <script>
     var f = document.querySelector(".case-frame");
     f.querySelector("iframe").addEventListener("load", function () { f.classList.add("ready"); });
@@ -65,6 +98,7 @@
       } catch (_) {}
     });
   </script>
+  <script src="/about.js" defer></script>
   <script type="speculationrules">
   {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/#*"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}],
    "prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
