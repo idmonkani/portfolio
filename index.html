@@ -12,7 +12,10 @@
   <link rel="stylesheet" href="patches.css" />
 <script>
   // hold the hero back until the loader lifts (safety net if scripts fail)
-  document.documentElement.classList.add("is-loading");
+  // the intro plays once per browser session; later visits to Home skip it
+  var seen = false; try { seen = sessionStorage.getItem("ac-intro") === "1"; } catch (e) {}
+  if (seen) document.documentElement.classList.add("intro-seen");
+  else document.documentElement.classList.add("is-loading");
   setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 11000);
 </script>
 </head>
