@@ -14,6 +14,8 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
+  /* you've already met the site: Home skips its intro after any page here */
+  try { sessionStorage.setItem("ac-intro", "1"); } catch (_) {}
 
   /* links */
   $$("[data-mailto]").forEach((el) => (el.href = "mailto:" + CONFIG.email));
