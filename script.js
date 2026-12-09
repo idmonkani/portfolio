@@ -60,7 +60,7 @@ const sectionIO = new IntersectionObserver(
   (entries) =>
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
-      navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+      navLinks.forEach((a) => a.classList.toggle("is-active", (a.dataset.section ? "#" + a.dataset.section : a.getAttribute("href")) === "#" + e.target.id));
     }),
   { rootMargin: "-45% 0px -50% 0px" }
 );
