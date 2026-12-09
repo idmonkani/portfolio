@@ -943,3 +943,25 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .pill, .btn-blue, .calc, .clock-card { box-shadow: 0 4px 0 0 var(--ink); }
 .to-top { border-radius: 999px; }
 .intro-seen .loader { display: none; }
+
+/* ───────── Custom cursor: lime arrow + trailing "YOU ✦" tag ───────── */
+.cur, .cur-tag { position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }
+.cur-on .cur, .cur-on .cur-tag { opacity: 1; }
+.cur svg { display: block; width: 30px; height: 32px; margin: -3px 0 0 -3px; overflow: visible;
+  transform-origin: 3px 3px; transition: scale .25s var(--spring), rotate .25s var(--spring);
+  filter: drop-shadow(0 3px 0 rgba(20,20,20,.9)); }
+.cur path { fill: var(--lime); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.cur-hot .cur svg { rotate: -12deg; scale: 1.08; }
+.cur-down .cur svg { scale: .82; }
+.cur-tag { display: flex; margin: 28px 0 0 24px; align-items: center; gap: 10px; height: 36px; padding: 0 12px 0 15px; border-radius: 12px;
+  background: var(--lime); color: var(--ink); border: 2px solid var(--ink); box-shadow: 0 3px 0 0 var(--ink);
+  font: 600 14px/1 var(--mono); letter-spacing: .12em; white-space: nowrap;
+  transition: opacity .2s, background-color .25s, color .25s, scale .25s var(--spring); }
+.cur-tag i { font-style: normal; font-size: 13px; letter-spacing: 0; display: inline-block; animation: cur-spark 3.2s linear infinite; }
+@keyframes cur-spark { to { rotate: 360deg; } }
+.cur-hot .cur-tag { background: var(--brand); color: #fff; }
+.cur-down .cur-tag { scale: .94; }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor input, .has-cursor textarea, .has-cursor [contenteditable="true"] { cursor: text !important; }
+.cur-text .cur, .cur-text .cur-tag { opacity: 0 !important; }
+@media (prefers-reduced-motion: reduce) { .cur-tag i { animation: none; } }
