@@ -431,4 +431,12 @@
 .ab-portrait-img { border-radius: 12px; }
 .chip { border-radius: 999px; }
 .wall-desk { border-radius: 28px; }
-.faq-item { border-radius: 20px; }
+
+/* ───────── FAQ: crisper, sleeker cards ───────── */
+.faq { gap: 12px; }
+.faq-item { border-width: 1.5px; border-radius: 16px; box-shadow: 0 3px 0 0 var(--ink); }
+.faq-item:hover { translate: 0 -1px; box-shadow: 0 4px 0 0 var(--ink); }
+.faq-item[open] { box-shadow: 0 4px 0 0 var(--brand); }
+.faq-n { --ow: 1.1px; font-weight: 750; }
+.faq-item[open] .faq-n { text-shadow: none; }   /* solid number when open: no outline ring to blur its edges */
+@media (max-width: 720px) { .faq-n { --ow: 1px; } }
