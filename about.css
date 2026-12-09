@@ -348,11 +348,18 @@
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-n {
-  width: 52px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; letter-spacing: -.04em;
-  color: transparent; -webkit-text-stroke: 1.5px var(--g); font-variant-numeric: tabular-nums; transition: color .3s, -webkit-text-stroke-color .3s;
+  /* outlined number drawn with a ring of shadows, not text-stroke: the display font's
+     glyphs are built from overlapping shapes, so a stroke traced lines through them */
+  --oc: var(--g); --ow: 1.5px;
+  width: 52px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; letter-spacing: 0;
+  color: #fff; font-variant-numeric: tabular-nums; transition: color .3s;
+  text-shadow:
+    var(--ow) 0 0 var(--oc), calc(var(--ow) * -1) 0 0 var(--oc), 0 var(--ow) 0 var(--oc), 0 calc(var(--ow) * -1) 0 var(--oc),
+    calc(var(--ow) * .7) calc(var(--ow) * .7) 0 var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * .7) 0 var(--oc),
+    calc(var(--ow) * .7) calc(var(--ow) * -.7) 0 var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * -.7) 0 var(--oc);
 }
-.faq-item:hover .faq-n { -webkit-text-stroke-color: var(--ink); }
-.faq-item[open] .faq-n { color: var(--brand); -webkit-text-stroke-color: var(--brand); }
+.faq-item:hover .faq-n { --oc: var(--ink); }
+.faq-item[open] .faq-n { color: var(--brand); --oc: var(--brand); }
 .faq-q { font-family: var(--display); font-weight: 650; font-size: clamp(17px, 1.6vw, 21px); letter-spacing: -.01em; line-height: 1.25; }
 .faq-ico { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); transition: rotate .4s var(--spring), background .2s; }
 .faq-ico::before, .faq-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; translate: -50% -50%; background: #fff; border-radius: 2px; }
@@ -364,7 +371,7 @@
 :root { interpolate-size: allow-keywords; }
 @media (max-width: 720px) {
   .faq-item summary { gap: 12px; padding: 16px; }
-  .faq-n { width: 38px; font-size: 24px; -webkit-text-stroke-width: 1.2px; }
+  .faq-n { width: 38px; font-size: 24px; --ow: 1.2px; }
   .faq-a { padding: 0 16px 18px; font-size: 15px; }
   .faq-ico { width: 26px; height: 26px; }
 }
