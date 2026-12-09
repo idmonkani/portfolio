@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="preload" href="patches.css" as="style" />
-  <link rel="stylesheet" href="patches.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="patches.css" /></noscript>
+  <link rel="preload" href="patches.css?v=1" as="style" />
+  <link rel="stylesheet" href="patches.css?v=1" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="patches.css?v=1" /></noscript>
 <script>
   // hold the hero back until the loader lifts (safety net if scripts fail)
   // the intro plays once per browser session; later visits to Home skip it
@@ -253,5 +253,9 @@
 
   <script src="script.js"></script>
   <script src="lanyard.js"></script>
+  <script type="speculationrules">
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/#*"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}],
+   "prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+  </script>
 </body>
 </html>
