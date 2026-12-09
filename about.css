@@ -88,7 +88,7 @@
 .tl-row.is-edu .tl-dot { border-color: #b9e35a; }
 .tl-row:hover .tl-dot { border-color: var(--brand); scale: 1.2; }
 .tl-card {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 28px; padding: 24px 28px; border-radius: 26px; background: #f6f7fb;
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 14px 24px; padding: 22px 28px 22px 22px; border-radius: 26px; background: #f6f7fb;
   transition: translate .45s var(--spring), box-shadow .45s var(--ease);
 }
 .tl-row.is-now .tl-card { background: radial-gradient(70% 160% at 100% 0%, rgba(200,245,96,.32), transparent 55%), #f6f7fb; }
@@ -97,7 +97,7 @@
 .tl-co { font: 720 clamp(24px, 2.4vw, 32px)/1.05 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 .tl-role { margin-top: 6px; font-size: 14px; color: var(--muted); }
 .tl-logo {
-  grid-row: 1; grid-column: 2; display: block; width: 110px; height: 64px; background: var(--img) center / contain no-repeat;
+  grid-row: 1; grid-column: 1; justify-self: center; display: block; width: 110px; height: 64px; background: var(--img) center / contain no-repeat;
   filter: drop-shadow(0 2px 1px rgba(40,30,10,.16)) drop-shadow(0 10px 12px rgba(40,30,10,.12));
   rotate: -4deg; transition: rotate .5s var(--spring), scale .5s var(--spring);
 }
@@ -116,11 +116,12 @@
   .tl-sep span { grid-column: 2; }
   .tl-sep i { grid-column: 1; }
   .tl-row { grid-template-columns: 44px minmax(0, 1fr); padding: 10px 0; }
-  .tl-yr { grid-column: 2; text-align: left; padding-top: 0; margin-bottom: 12px; }
-  .tl-yr .serif { font-size: 40px; }
-  .tl-dot { grid-row: 1; grid-column: 1; margin-top: 12px; }
-  .tl-card { grid-column: 2; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 18px 18px 18px 20px; border-radius: 22px; }
-  .tl-logo { grid-row: 1; grid-column: 2; width: 68px; height: 42px; }
+  .tl-yr { grid-column: 2; display: flex; align-items: baseline; gap: 10px; text-align: left; padding-top: 0; margin-bottom: 10px; }
+  .tl-yr small { margin-top: 0; }
+  .tl-yr .serif { font-size: 30px; }
+  .tl-dot { grid-row: 1; grid-column: 1; margin-top: 7px; }
+  .tl-card { grid-column: 2; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 18px 18px 18px 14px; border-radius: 22px; }
+  .tl-logo { grid-row: 1; grid-column: 1; width: 68px; height: 42px; }
   .tl-logo.lg-nid { width: 38px; height: 52px; margin: 0; }
   .tl-co { font-size: 21px; }
   .tl-role { font-size: 13px; }
