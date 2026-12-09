@@ -1,0 +1,40 @@
+/* ─────────────────────────────────────────────
+   Work page: every case study as a card (same cards as Home's Selected work)
+   ───────────────────────────────────────────── */
+.wk-hero { padding-bottom: clamp(24px, 4vw, 48px); }
+.wk-list { position: relative; padding-top: clamp(40px, 6vw, 72px); }
+.wk-group { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid rgba(20,20,20,.1); }
+.wk-group:not(:first-child) { margin-top: clamp(48px, 7vw, 88px); }
+.wk-n { font-size: 12px; color: var(--brand); letter-spacing: .06em; }
+.wk-h { margin: 0; font-family: var(--display); font-weight: 720; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; }
+.wk-c { margin-left: auto; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.wk .cs-list { margin-bottom: 0; }
+
+/* covers for the earlier projects: each sits on its own tint */
+.cs-card.cs-pet    { --acc: #3d2bd6; } .cs-pet .cs-media    { background: #eceafd; }
+.cs-card.cs-swap   { --acc: #3a9e4f; } .cs-swap .cs-media   { background: #e9f5eb; }
+.cs-card.cs-pill   { --acc: #3fae96; } .cs-pill .cs-media   { background: #eef1f2; }
+.cs-card.cs-scoot  { --acc: #e4572e; } .cs-scoot .cs-media  { background: #1d1d1d; }
+.cs-card.cs-health { --acc: #c88a2c; } .cs-health .cs-media { background: #f3efe9; }
+.cs-card.cs-chowk  { --acc: #b4532a; } .cs-chowk .cs-media  { background: #e9e2d8; }
+.cs-pet .cs-cover    { object-position: 100% 50%; }
+.cs-swap .cs-cover   { object-position: 100% 50%; }
+.cs-pill .cs-cover   { object-position: 92% 50%; }
+.cs-scoot .cs-cover  { object-position: 72% 50%; }
+.cs-health .cs-cover { object-position: 78% 50%; }
+.cs-chowk .cs-cover  { object-position: 8% 50%; }
+
+@media (max-width: 720px) {
+  .wk-group { flex-wrap: wrap; gap: 6px 12px; }
+  .wk-c { margin-left: 0; width: 100%; }
+}
+/* zoom past the slide titles baked into some covers */
+.cs-pill .cs-cover   { transform: scale(1.28); transform-origin: 100% 55%; }
+.cs-scoot .cs-cover  { object-position: 82% 50%; }
+.cs-chowk .cs-cover  { object-position: 0% 0%; transform: scale(1.5); transform-origin: 22% 0%; }
+.cs-pet .cs-cover, .cs-swap .cs-cover { transform: scale(1.16); transform-origin: 100% 50%; }
+@media (max-width: 900px) {
+  .cs-pill .cs-cover  { transform: scale(1.5); transform-origin: 100% 60%; }
+  .cs-scoot .cs-cover { object-position: 70% 75%; }
+  .cs-health .cs-cover { object-position: 70% 60%; }
+}
