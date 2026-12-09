@@ -84,10 +84,17 @@ const hero = $("[data-intro]");
 const card = $("[data-tilt]") || document.createElement("div");
 if (!reduce && matchMedia("(pointer: fine)").matches) {
   const floats = $$(".tokens > *");
+  // one layout read + style write per frame, not per mouse event
+  let hx = 0, hy = 0, hraf = 0;
   hero.addEventListener("pointermove", (e) => {
+    hx = e.clientX; hy = e.clientY;
+    if (!hraf) hraf = requestAnimationFrame(parallax);
+  }, { passive: true });
+  function parallax() {
+    hraf = 0;
     const r = hero.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width - 0.5;
-    const ny = (e.clientY - r.top) / r.height - 0.5;
+    const nx = (hx - r.left) / r.width - 0.5;
+    const ny = (hy - r.top) / r.height - 0.5;
     floats.forEach((el) => {
       if (el.classList.contains("is-dragging")) return;
       const d = +el.dataset.depth || 10;
@@ -96,8 +103,9 @@ if (!reduce && matchMedia("(pointer: fine)").matches) {
     });
     card.style.setProperty("--ry", (nx * 16).toFixed(2) + "deg");
     card.style.setProperty("--rx", (-ny * 12).toFixed(2) + "deg");
-  });
+  }
   hero.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(hraf); hraf = 0;
     floats.forEach((el) => { el.style.setProperty("--px", 0); el.style.setProperty("--py", 0); });
     card.style.setProperty("--ry", "0deg");
     card.style.setProperty("--rx", "0deg");
@@ -120,7 +128,8 @@ function lightLines() {
   const mid = innerHeight * 0.62;
   lines.forEach((l) => l.classList.toggle("lit", l.getBoundingClientRect().top < mid));
 }
-addEventListener("scroll", lightLines, { passive: true });
+let llRaf = 0;
+addEventListener("scroll", () => { if (!llRaf) llRaf = requestAnimationFrame(() => { llRaf = 0; lightLines(); }); }, { passive: true });
 lightLines();
 
 /* ── Process board ── */
