@@ -48,3 +48,7 @@
 /* header: two crisp lines */
 .wk-title { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; }
 @media (min-width: 900px) { .wk-title .muted { white-space: nowrap; } }
+
+/* no white strip above the footer: the grid runs under the footer's rounded corners */
+.page-work .contact { margin-top: -40px; position: relative; z-index: 2; }
+.page-work .wk-list { padding-bottom: calc(clamp(56px, 7vw, 96px) + 40px); }
