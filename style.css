@@ -965,3 +965,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .has-cursor input, .has-cursor textarea, .has-cursor [contenteditable="true"] { cursor: text !important; }
 .cur-text .cur, .cur-text .cur-tag { opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) { .cur-tag i { animation: none; } }
+.cs-more { display: flex; justify-content: center; margin: 4px 0 36px; }
+.cs-all { gap: 10px; padding: 0 22px; font-weight: 600; }
+.cs-all .arr { display: inline-block; transition: transform .3s var(--spring); }
+.cs-all:hover .arr { transform: translateX(4px); }
