@@ -99,8 +99,8 @@
 
 /* education: one calm, softly tinted card */
 .edu {
-  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px;
-  padding: 30px 34px; border-radius: 24px;
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px;
+  padding: 18px 26px; border-radius: 22px;
   background:
     radial-gradient(90% 140% at 100% 0%, rgba(200,245,96,.28), transparent 55%),
     radial-gradient(80% 120% at 0% 100%, rgba(31,61,255,.07), transparent 60%),
@@ -110,22 +110,21 @@
 }
 .edu:hover { translate: 0 -3px; box-shadow: 0 18px 40px -22px rgba(20,30,90,.35); }
 .edu-crest {
-  display: block; width: 84px; height: 116px; background: var(--img) center / contain no-repeat;
+  display: block; width: 64px; height: 88px; background: var(--img) center / contain no-repeat;
   filter: drop-shadow(0 2px 1px rgba(40,30,10,.2)) drop-shadow(0 10px 12px rgba(40,30,10,.14));
   rotate: -4deg; transition: rotate .5s var(--spring), scale .5s var(--spring);
 }
 .edu:hover .edu-crest { rotate: 0deg; scale: 1.06; }
-.edu-main { display: grid; gap: 6px; }
+.edu-main { display: grid; gap: 4px; }
 .edu-school { font-family: var(--display); font-weight: 720; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; line-height: 1.05; }
 .edu-deg { font-size: 16px; color: var(--ink); }
 .edu-where { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--g); }
 .edu-side { display: grid; justify-items: end; gap: 10px; }
 .edu-when { padding: 7px 12px; border-radius: 999px; background: #fff; border: 1px solid #e6e8f2; font-size: 12px; }
-.edu-note { font-size: 24px; rotate: -4deg; color: var(--brand); }
 @media (max-width: 720px) {
   .xp + .xp-cat { margin-top: 44px; }
-  .edu { grid-template-columns: auto 1fr; gap: 16px 18px; padding: 22px; border-radius: 20px; }
-  .edu-crest { width: 58px; height: 80px; }
+  .edu { grid-template-columns: auto 1fr; gap: 12px 16px; padding: 16px 18px; border-radius: 18px; }
+  .edu-crest { width: 48px; height: 66px; }
   .edu-side { grid-column: 1 / -1; justify-items: start; grid-auto-flow: column; align-items: center; justify-content: space-between; }
 }
 
