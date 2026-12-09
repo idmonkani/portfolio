@@ -292,7 +292,7 @@ setInterval(tick, 15000);
   if (!layer) return;
   const stickers = $$(".stk-wrap", layer);
   const mq = matchMedia("(max-width: 720px)");
-  const key = () => "ac-patches2-" + (mq.matches ? "m" : "d");
+  const key = () => "ac-patches3-" + (mq.matches ? "m" : "d");
   const load = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; } };
   const save = (all) => { try { localStorage.setItem(key(), JSON.stringify(all)); } catch {} };
   const place = (el, x, y) => {
@@ -334,6 +334,8 @@ setInterval(tick, 15000);
         el.removeEventListener("pointermove", move);
         el.removeEventListener("pointerup", up);
         el.removeEventListener("pointercancel", up);
+        el.classList.toggle("was-dragged", moved);
+        setTimeout(() => el.classList.remove("was-dragged"), 0);
         if (moved) {
           const all = load(); all[i] = [x, y]; save(all);
           window.acFx?.thud();
@@ -344,12 +346,23 @@ setInterval(tick, 15000);
       el.addEventListener("pointerup", up);
       el.addEventListener("pointercancel", up);
     });
-    // double-click sends a sticker back to where it started
-    el.addEventListener("dblclick", () => {
+    // double-click (or double-tap on touch) sends a sticker back to its default spot
+    const reset = () => {
       const all = load();
       all[i] = null;
       save(all);
       goHome(el, i);
+      window.acFx?.pop();
+    };
+    el.addEventListener("dblclick", reset);
+    let lastTap = 0;
+    el.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "mouse") return;
+      setTimeout(() => {   // runs after the drag handler has marked whether this was a drag
+        if (el.classList.contains("was-dragged")) { lastTap = 0; return; }
+        const now = Date.now();
+        if (now - lastTap < 350) { reset(); lastTap = 0; } else lastTap = now;
+      }, 0);
     });
   });
 })();
