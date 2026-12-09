@@ -214,7 +214,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 /* loader sound pill: "Hear me say it" when the browser blocked autoplay (tap replays the
    line with the voice), live eq bars while it plays (tap to mute), "Sound off" when muted */
 .loader-sound {
-  position: absolute; z-index: 2; left: 50%; bottom: 44px; translate: -50% 10px;
+  position: absolute; z-index: 2; left: 50%; bottom: 66px; translate: -50% 10px;
   display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px 0 12px; border-radius: 999px;
   font: 500 11.5px/1 var(--mono); letter-spacing: .06em; color: rgba(255,255,255,.88); white-space: nowrap; cursor: pointer;
   background: rgba(7,11,46,.28); border: 1px solid rgba(255,255,255,.2);
@@ -245,14 +245,17 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .loader.sound-muted .loader-sound .ls-waves { display: none; }
 .loader.sound-muted .loader-sound .ls-x { display: inline; }
 .loader.sound-muted .loader-sound .ls-ico { color: rgba(255,255,255,.7); }
-@media (max-width: 720px) { .loader-sound { bottom: 40px; height: 36px; font-size: 11px; } }
+@media (max-width: 720px) { .loader-tab { width: 240px; } .loader-meta.bl { display: none; } .loader-sound { bottom: 60px; height: 36px; font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .loader-sound { display: none; } }
 .loader-meta { position: absolute; z-index: 1; font: 500 11px/1.4 var(--mono); color: rgba(255,255,255,.6); letter-spacing: .04em; }
 .loader-meta.tl { left: 28px; top: 28px; } .loader-meta.tr { right: 22px; top: 28px; }
 .loader-meta.bl { left: 28px; bottom: 18px; } .loader-meta.br { right: 22px; bottom: 18px; }
 .loader-tab {
-  position: absolute; left: 50%; bottom: 0; translate: -50% 0;
-  min-width: 260px; height: 66px; padding: 14px 28px 0; background: #070b2e;
+  position: absolute; left: 50%; bottom: 53px; translate: -50% 0;
+  width: 300px; height: 44px; padding: 2px 0 0; background: #070b2e;
+  /* tab with soft sloped shoulders rising out of the bottom strip into the mat */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44C18 44 24 40 30 32L46 10C51 3 56 0 66 0H234C244 0 249 3 254 10L270 32C276 40 282 44 300 44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44C18 44 24 40 30 32L46 10C51 3 56 0 66 0H234C244 0 249 3 254 10L270 32C276 40 282 44 300 44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   display: flex; align-items: center; justify-content: center; gap: 4px; font: 500 13px/1 var(--mono); color: #fff; letter-spacing: .03em;
 }
 .loader-tab b { font-weight: 500; color: var(--lime); font-variant-numeric: tabular-nums; }
