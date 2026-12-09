@@ -969,3 +969,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .cs-all { gap: 10px; padding: 0 22px; font-weight: 600; }
 .cs-all .arr { display: inline-block; transition: transform .3s var(--spring); }
 .cs-all:hover .arr { transform: translateX(4px); }
+/* more breathing room between case study cards (Home + Work page) */
+.cs-list { gap: clamp(40px, 5vw, 64px); margin-bottom: clamp(40px, 5vw, 56px); }
+.cs-more { margin: 0 0 clamp(48px, 6vw, 72px); }
+@media (max-width: 720px) { .cs-list { gap: 32px; } }
