@@ -337,12 +337,12 @@
 /* ───────── FAQ ───────── */
 .ab-faq { padding-top: clamp(72px, 8vw, 112px); }
 .faq { display: grid; gap: clamp(20px, 2.2vw, 28px); }
-.faq-item { background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow); transition: box-shadow .25s var(--spring), translate .25s var(--spring); }
+.faq-item { --fx: clamp(14px, 1.5vw, 20px); background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow); transition: box-shadow .25s var(--spring), translate .25s var(--spring); }
 .faq-item:hover { translate: 0 -2px; box-shadow: 0 6px 0 0 var(--ink); }
 .faq-item[open] { box-shadow: 0 6px 0 0 var(--brand); border-color: var(--brand); }
 .faq-item summary {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
-  padding: clamp(10px, 1vw, 13px) clamp(20px, 2.4vw, 30px); cursor: pointer; list-style: none;
+  padding: clamp(10px, 1vw, 13px) var(--fx); cursor: pointer; list-style: none;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-n {
@@ -363,14 +363,14 @@
 .faq-ico::before, .faq-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; translate: -50% -50%; background: #fff; border-radius: 2px; }
 .faq-ico::after { rotate: 90deg; }
 .faq-item[open] .faq-ico { rotate: 135deg; background: var(--brand); }
-.faq-a { padding: 0 22px 22px calc(22px + 18px + 52px); color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 760px; }
+.faq-a { padding: 0 var(--fx) 22px calc(var(--fx) + 18px + 52px); color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 760px; }
 .faq-item::details-content { block-size: 0; overflow: clip; transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
 .faq-item[open]::details-content { block-size: auto; }
 :root { interpolate-size: allow-keywords; }
 @media (max-width: 720px) {
-  .faq-item summary { gap: 12px; padding: 9px 16px; }
+  .faq-item summary { gap: 12px; padding: 9px 12px; }
   .faq-n { width: 38px; font-size: 24px; --ow: 1.2px; }
-  .faq-a { padding: 0 16px 18px; font-size: 15px; }
+  .faq-a { padding: 0 12px 18px; font-size: 15px; }
   .faq-ico { width: 26px; height: 26px; }
 }
 
