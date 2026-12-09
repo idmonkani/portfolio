@@ -24,9 +24,10 @@
   /* reveal on scroll */
   const io = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
-    { threshold: 0.15 }
+    { threshold: 0.05, rootMargin: "0px 0px 8% 0px" }
   );
-  $$(".reveal").forEach((el) => io.observe(el));
+  // anything already on screen shows at once; the rest fades in as you scroll
+  $$(".reveal").forEach((el) => (el.getBoundingClientRect().top < innerHeight ? el.classList.add("in") : io.observe(el)));
 
   /* giant footer name: letters that hop, scaled to fit one line */
   const giant = $(".giant");
