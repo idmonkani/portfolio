@@ -65,5 +65,9 @@
       } catch (_) {}
     });
   </script>
+  <script type="speculationrules">
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/#*"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}],
+   "prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+  </script>
 </body>
 </html>
