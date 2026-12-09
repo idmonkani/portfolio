@@ -974,3 +974,38 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .cs-more { margin: 0 0 clamp(48px, 6vw, 72px); }
 @media (max-width: 720px) { .cs-list { gap: 32px; } }
 #work .cs-more { margin-bottom: 0; }
+
+/* ───────── Phone polish ───────── */
+@media (max-width: 720px) {
+  /* hero: smaller ID card so the headline shows on the first screen */
+  .lanyard { --bw: 184px; --L: 56px; }
+  .pass-face { padding: 18px 12px 12px; border-radius: 16px; }
+  .pass-name { font-size: 19px; }
+  .pass-bars { height: 18px; margin-top: 8px; }
+  .lanyard-hint { margin-top: 14px; font-size: 10px; }
+  .intro .hero-copy { margin-top: 470px; }
+  .intro { padding-bottom: 36px; min-height: max(100svh, 640px); }
+  .s-stanza   { --x: 3%;  --y: 50%; }
+  .s-thinking { --x: 40%; --y: 52%; }
+  .s-years    { --x: 71%; --y: 48%; }
+
+  /* case-study cards: lead tile full width, the other two side by side */
+  .cs-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cs-stat.hl { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 16px; }
+  .cs-stat.hl span { margin-top: 0; font-size: 13px; }
+  .cs-stat { padding: 14px 14px 13px; }
+  .cs-stat b { font-size: 24px; }
+  .cs-stat span { font-size: 12px; }
+  .cs-foot { margin-top: 24px; padding-top: 18px; gap: 12px; }
+  .cs-tags span { height: 26px; padding: 0 10px; font-size: 12px; }
+  .cs-go { flex: none; }
+  .cs-title { font-size: 25px; }
+
+  /* less dead space before the footer */
+  .contact { margin-top: 24px; }
+  #play { padding-bottom: 56px; }
+}
+@media (max-width: 720px) {
+  .s-stanza   { --y: 42%; } .s-thinking { --y: 43.5%; } .s-years { --y: 40.5%; }
+  .pass-name { font-size: 17px; white-space: nowrap; }
+}
