@@ -942,3 +942,4 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 /* soften the hard ink shadows a touch so edges feel smoother */
 .pill, .btn-blue, .calc, .clock-card { box-shadow: 0 4px 0 0 var(--ink); }
 .to-top { border-radius: 999px; }
+.intro-seen .loader { display: none; }
