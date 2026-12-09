@@ -978,12 +978,9 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 /* ───────── Phone polish ───────── */
 @media (max-width: 720px) {
   /* hero: smaller ID card so the headline shows on the first screen */
-  .lanyard { --bw: 184px; --L: 56px; }
-  .pass-face { padding: 18px 12px 12px; border-radius: 16px; }
-  .pass-name { font-size: 19px; }
-  .pass-bars { height: 18px; margin-top: 8px; }
-  .lanyard-hint { margin-top: 14px; font-size: 10px; }
-  .intro .hero-copy { margin-top: 470px; }
+  .lanyard { --bw: 224px; --L: 78px; }
+  .lanyard-hint { margin-top: 16px; font-size: 10px; }
+  .intro .hero-copy { margin-top: var(--hero-gap, 560px); }
   .intro { padding-bottom: 36px; min-height: max(100svh, 640px); }
   .s-stanza   { --x: 3%;  --y: 50%; }
   .s-thinking { --x: 40%; --y: 52%; }
@@ -1006,6 +1003,20 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   #play { padding-bottom: 56px; }
 }
 @media (max-width: 720px) {
-  .s-stanza   { --y: 42%; } .s-thinking { --y: 43.5%; } .s-years { --y: 40.5%; }
-  .pass-name { font-size: 17px; white-space: nowrap; }
+  .s-stanza   { --y: 492px; } .s-thinking { --y: 498px; } .s-years { --y: 482px; }
+  .intro { --hero-gap: 500px; }
+
 }
+
+/* hero headline on phones/tablets: "I design <word>" / "that feel ○ obvious." — two lines, never one word per line */
+@media (max-width: 1000px) {
+  .intro .swap { display: inline-block; width: auto; }
+  .intro .swap + br { display: inline; }
+  .intro .display { font-size: min(calc((100vw - 2 * var(--gutter, 16px) - 4px) / 9.05), 76px); line-height: 1.08; }
+}
+
+/* even line breaks at every size: no lonely last words in headings, nicer rag in paragraphs */
+h1, h2, h3, .display, .display-sm, .cs-title, .contact-title, .about-lines { text-wrap: balance; }
+p, li, .sub, .section-note { text-wrap: pretty; }
+#process .display .muted { display: inline-block; text-wrap: balance; }
+.contact-title .soft { display: inline-block; text-wrap: balance; }
