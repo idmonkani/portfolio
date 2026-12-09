@@ -188,7 +188,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 /* ── Loader ── */
 .loader {
   position: fixed; inset: 0; z-index: 100; background: #070b2e;
-  clip-path: inset(0 0 0 0); transition: clip-path .95s cubic-bezier(.75, 0, .2, 1);
+  clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.75, 0, .2, 1);
 }
 .loader.is-done { clip-path: inset(0 0 100% 0); pointer-events: none; }
 .loader-mat {
@@ -198,7 +198,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 }
 /* cinematic line: letters type on left to right out of a soft blur, each word
    timed to the moment it is spoken in the voiceover (--t = seconds) */
-.loader-line { position: relative; z-index: 1; text-align: center; padding: 0 6vw; color: #fff; --k: .78125; } /* 1 / 1.28 playback rate */
+.loader-line { position: relative; z-index: 1; text-align: center; padding: 0 6vw; color: #fff; --k: .46948; } /* 1 / 2.13 playback rate */
 .loader-line p { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
 .loader-line .l1 { font-size: clamp(46px, 8.4vw, 128px); line-height: 1; }
 .loader-line .l2 { font-size: clamp(22px, 3.3vw, 48px); line-height: 1.15; margin-top: .55em; color: rgba(255,255,255,.82); }
@@ -206,7 +206,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .loader-line .w { display: inline-block; white-space: nowrap; }
 .loader-line i {
   font-style: inherit; display: inline-block; opacity: 0; filter: blur(8px); transform: translateX(-.06em);
-  transition: opacity .32s ease, filter .4s ease, transform .4s cubic-bezier(.2, .7, .1, 1);
+  transition: opacity .22s ease, filter .28s ease, transform .28s cubic-bezier(.2, .7, .1, 1);
   transition-delay: calc(var(--t) * var(--k) * 1s);
 }
 .loader.is-drawing .loader-line i { opacity: 1; filter: blur(0); transform: none; }
