@@ -6,7 +6,10 @@
    ───────────────────────────────────────────── */
 (() => {
   const root = document.documentElement;
-  const loader = document.querySelector("[data-loader]");
+  let loader = document.querySelector("[data-loader]");
+  // already played this session: drop the loader and go straight to the hero
+  if (loader && root.classList.contains("intro-seen")) { loader.remove(); loader = null; }
+  else { try { sessionStorage.setItem("ac-intro", "1"); } catch (_) {} }
   const pct = loader && loader.querySelector("[data-load-pct]");
 
   // ruler numbers along the top and left edge of every mat
