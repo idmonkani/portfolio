@@ -908,3 +908,34 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
   .cs-stats { padding-top: 26px; gap: 6px; }
   .cs-stat { padding: 14px 10px 12px; } .cs-stat b { font-size: 21px; } .cs-stat span { font-size: 11.5px; }
 }
+
+/* ───────── Rounded corners across the site ───────── */
+:root { --r-xs: 8px; --r-sm: 12px; --r-md: 18px; --r-lg: 28px; --r-xl: 40px; }
+
+/* buttons, pills, nav */
+.pill, .btn-blue, .word-pill, .step, .obj-chip, .case-tag, .board-badge, .clock-badge, .toast, .me-hint, .obj-cursor b, .mini-btn, .sticker { border-radius: 999px; }
+.nav { padding: 4px; gap: 2px; }
+.nav a { border-radius: 999px; }
+.sound { border-radius: 14px; }
+.corner { border-radius: 50%; }
+
+/* cards and surfaces */
+.work-visual { border-radius: var(--r-lg); }
+.board { border-radius: 22px; }
+.note { border-radius: var(--r-md); }
+.calc { border-radius: 22px; }
+.calc-screen { border-radius: var(--r-sm); }
+.calc-keys i { border-radius: 10px; }
+.mini-ui { border-radius: 20px; }
+.mini-line { border-radius: 999px; }
+.mini-chart i { border-radius: 6px 6px 2px 2px; }
+.cx-shot { border-radius: var(--r-sm); }
+.obj-keys { border-radius: var(--r-xs); }
+.obj-keys i { border-radius: 4px; }
+.playground { border-radius: var(--r-xl); }
+.clock-card { border-radius: 24px; }
+.contact { border-radius: var(--r-xl) var(--r-xl) 0 0; }
+
+/* soften the hard ink shadows a touch so edges feel smoother */
+.pill, .btn-blue, .calc, .clock-card { box-shadow: 0 4px 0 0 var(--ink); }
+.to-top { border-radius: 999px; }
