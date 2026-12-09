@@ -889,7 +889,6 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .cs-card:hover .cs-shot { translate: 0 -8px; }
 .cs-text { display: flex; flex-direction: column; padding: clamp(28px, 3.4vw, 48px); }
 .cs-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13px; color: var(--muted); }
-.cs-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 15%, transparent); }
 .cs-title { margin: 20px 0 0; font-family: var(--display); font-weight: 720; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 .cs-title em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -.01em; }
 .cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto; padding-top: 36px; }
