@@ -973,3 +973,4 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .cs-list { gap: clamp(40px, 5vw, 64px); margin-bottom: clamp(40px, 5vw, 56px); }
 .cs-more { margin: 0 0 clamp(48px, 6vw, 72px); }
 @media (max-width: 720px) { .cs-list { gap: 32px; } }
+#work .cs-more { margin-bottom: 0; }
