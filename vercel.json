@@ -39,6 +39,16 @@
       "source": "/health-easy.html",
       "destination": "/work",
       "permanent": false
+    },
+    {
+      "source": "/swap",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/swap.html",
+      "destination": "/work",
+      "permanent": false
     }
   ]
 }

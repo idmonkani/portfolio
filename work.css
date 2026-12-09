@@ -12,12 +12,10 @@
 
 /* covers for the earlier projects: each sits on its own tint */
 .cs-card.cs-pet    { --acc: #3d2bd6; } .cs-pet .cs-media    { background: #eceafd; }
-.cs-card.cs-swap   { --acc: #3a9e4f; } .cs-swap .cs-media   { background: #e9f5eb; }
 .cs-card.cs-pill   { --acc: #3fae96; } .cs-pill .cs-media   { background: #eef1f2; }
 .cs-card.cs-scoot  { --acc: #e4572e; } .cs-scoot .cs-media  { background: #1d1d1d; }
 .cs-card.cs-chowk  { --acc: #a67f45; } .cs-chowk .cs-media  { background: #fff; }   /* gold from the Chowk Bazaar logo */
 .cs-pet .cs-cover    { object-position: 100% 50%; }
-.cs-swap .cs-cover   { object-position: 100% 50%; }
 .cs-pill .cs-cover   { object-position: 92% 50%; }
 .cs-scoot .cs-cover  { object-position: 72% 50%; }
 .cs-chowk .cs-cover  { object-position: 50% 50%; }   /* logo cover: keep it centred, uncropped */
@@ -33,7 +31,7 @@
 /* zoom past the slide titles baked into some covers */
 .cs-pill .cs-cover   { transform: scale(1.28); transform-origin: 100% 55%; }
 .cs-scoot .cs-cover  { object-position: 82% 50%; }
-.cs-pet .cs-cover, .cs-swap .cs-cover { transform: scale(1.16); transform-origin: 100% 50%; }
+.cs-pet .cs-cover { transform: scale(1.16); transform-origin: 100% 50%; }
 @media (max-width: 900px) {
   .cs-pill .cs-cover  { transform: scale(1.5); transform-origin: 100% 60%; }
   .cs-scoot .cs-cover { object-position: 70% 75%; }
