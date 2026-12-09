@@ -337,13 +337,13 @@
 
 /* ───────── FAQ ───────── */
 .ab-faq { padding-top: clamp(72px, 8vw, 112px); }
-.faq { display: grid; gap: 14px; }
+.faq { display: grid; gap: clamp(20px, 2.2vw, 28px); }
 .faq-item { background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow); transition: box-shadow .25s var(--spring), translate .25s var(--spring); }
 .faq-item:hover { translate: 0 -2px; box-shadow: 0 6px 0 0 var(--ink); }
 .faq-item[open] { box-shadow: 0 6px 0 0 var(--brand); border-color: var(--brand); }
 .faq-item summary {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
-  padding: 20px 22px; cursor: pointer; list-style: none;
+  padding: clamp(24px, 2.4vw, 30px) clamp(20px, 2.4vw, 30px); cursor: pointer; list-style: none;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-n {
