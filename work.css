@@ -23,6 +23,10 @@
 .cs-scoot .cs-cover  { object-position: 72% 50%; }
 .cs-health .cs-cover { object-position: 78% 50%; }
 .cs-chowk .cs-cover  { object-position: 50% 50%; }   /* logo cover: keep it centred, uncropped */
+.cs-chowk .cs-media::after {   /* light grey edge so the white cover doesn't melt into the card */
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px #eeeef1;
+}
 
 @media (max-width: 720px) {
   .wk-group { flex-wrap: wrap; gap: 6px 12px; }
