@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="about.css" />
-  <link rel="stylesheet" href="work.css" />
+  <link rel="stylesheet" href="/style.css?v=3" />
+  <link rel="stylesheet" href="/about.css?v=3" />
+  <link rel="stylesheet" href="/work.css?v=3" />
 </head>
 <body class="page-about page-work">
 
@@ -192,12 +192,11 @@
 
   <a class="to-top" href="#top" data-to-top aria-label="Back to top"><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-label">Back to top</span></a>
 
-  <script src="cursor.js"></script>
-  <script src="sound.js"></script>
-  <script src="about.js"></script>
+  <script src="/cursor.js?v=3"></script>
+  <script src="/sound.js?v=3"></script>
+  <script src="/about.js?v=3"></script>
   <script type="speculationrules">
-  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/#*"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}],
-   "prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+  {"prerender": [{"source": "list", "urls": ["/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
   </script>
 </body>
 </html>
