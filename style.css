@@ -1036,3 +1036,7 @@ p, li, .sub, .section-note { text-wrap: pretty; }
   .s-thinking { --x: 86.5%; --y: 71%; }
   .s-thinker  { --y: 77%; }
 }
+
+/* footer: crisp two-tier headline — bold line, then a quieter one-liner */
+.contact-title .soft { display: block; margin-top: 10px; font-size: .56em; font-weight: 560; line-height: 1.3; letter-spacing: -.01em; color: rgba(255,255,255,.62); }
+.contact-title br { display: none; }
