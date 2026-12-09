@@ -59,7 +59,7 @@
     document.querySelector("[data-back]").addEventListener("click", function (e) {
       try {
         var r = document.referrer && new URL(document.referrer);
-        if (r && r.origin === location.origin && (r.pathname === "/" || r.pathname === "/index.html") && history.length > 1) {
+        if (r && r.origin === location.origin && (r.pathname === "/" || r.pathname === "/index.html" || r.pathname === "/work" || r.pathname === "/work.html") && history.length > 1) {
           e.preventDefault(); history.back();
         }
       } catch (_) {}
