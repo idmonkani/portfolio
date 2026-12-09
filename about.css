@@ -427,9 +427,19 @@
 .faq-item { border-width: 1.5px; border-radius: 16px; box-shadow: 0 3px 0 0 var(--ink); }
 .faq-item:hover { translate: 0 -1px; box-shadow: 0 4px 0 0 var(--ink); }
 .faq-item[open] { box-shadow: 0 4px 0 0 var(--brand); }
-.faq-n { --ow: 1.1px; font-weight: 750; }
-.faq-item[open] .faq-n { text-shadow: none; }   /* solid number when open: no outline ring to blur its edges */
+/* crisp outline, same method as the Good at numbers: a real stroke under a white fill */
+.faq-n {
+  --ow: 1.1px; font-weight: 750; text-shadow: none;
+  -webkit-text-stroke: calc(var(--ow) * 2) var(--oc); paint-order: stroke fill;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  transition: color .3s, -webkit-text-stroke-color .3s;
+}
 @media (max-width: 720px) { .faq-n { --ow: 1px; } }
+/* Firefox ignores paint-order on HTML text: keep the shadow ring there */
+@supports (-moz-appearance: none) {
+  .faq-n { -webkit-text-stroke: 0; text-shadow: var(--ow) 0 var(--oc), calc(var(--ow) * -1) 0 var(--oc), 0 var(--ow) var(--oc), 0 calc(var(--ow) * -1) var(--oc), calc(var(--ow) * .7) calc(var(--ow) * .7) var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * .7) var(--oc), calc(var(--ow) * .7) calc(var(--ow) * -.7) var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * -.7) var(--oc); }
+  .faq-item[open] .faq-n { text-shadow: none; }
+}
 
 /* crisp header: smaller, tighter, two lines on desktop */
 .ab-title { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; }
