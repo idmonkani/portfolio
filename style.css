@@ -377,7 +377,7 @@ html.is-loading .lanyard { translate: 0 -115vh; }
   background: var(--mat), var(--grain) 0 0 / 160px, var(--brand); color: #fff;
 }
 .intro .hero-copy { position: relative; z-index: 3; max-width: 920px; text-align: left; }
-.swap { display: inline-block; vertical-align: bottom; overflow: clip; overflow-clip-margin: 0; padding: 0 .12em .16em 0; margin: 0 -.12em -.16em 0; }
+.swap { display: inline-block; vertical-align: bottom; overflow: clip; overflow-clip-margin: 0; padding: .12em .16em .36em .04em; margin: -.12em -.16em -.36em -.04em; }
 .swap-word { display: inline-block; font-family: "Instrument Serif", "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: 1.3em; line-height: .8; letter-spacing: -.015em; transition: transform .45s cubic-bezier(.7, 0, .2, 1), opacity .45s; }
 .swap-word.is-out { transform: translateY(-40%); opacity: 0; }
 .swap-word.is-in { transform: translateY(40%); opacity: 0; transition: none; }
