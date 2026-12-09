@@ -110,7 +110,7 @@
     loader.classList.toggle("sound-blocked", s === "blocked");
     loader.classList.toggle("sound-on", s === "on");
     loader.classList.toggle("sound-muted", s === "muted");
-    if (btnTxt) btnTxt.textContent = s === "blocked" ? "Hear me say it" : s === "on" ? "Sound on" : "Sound off";
+    if (btnTxt) btnTxt.textContent = s === "blocked" ? (voice ? "Hear me say it" : "Tap for sound") : s === "on" ? "Sound on" : "Sound off";
     if (btn) btn.setAttribute("aria-label", s === "blocked" ? "Play the intro with sound" : s === "on" ? "Mute the intro" : "Unmute the intro");
   }
   const gestures = ["mousedown", "pointerup", "touchend", "keydown", "click"];
