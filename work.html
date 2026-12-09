@@ -194,5 +194,9 @@
   <script src="cursor.js"></script>
   <script src="sound.js"></script>
   <script src="about.js"></script>
+  <script type="speculationrules">
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/#*"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}],
+   "prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
+  </script>
 </body>
 </html>
