@@ -28,8 +28,8 @@
     .next:hover .arr { transform: translateX(4px); }
     .case-wrap { position: relative; overflow: hidden; }
     /* at the top the case study sits below the bar; once you scroll it takes the full screen */
-    .case-frame { flex: 1; position: relative; background: var(--p1); transform: translateY(var(--bar-h, 72px)); transition: transform .4s var(--ease); }
-    .case-wrap.is-scrolled .case-frame { transform: none; }
+    .case-frame { flex: 1; min-height: 0; position: relative; background: var(--p1); margin-top: var(--bar-h, 72px); transition: margin-top .4s var(--ease); }
+    .case-wrap.is-scrolled .case-frame { margin-top: 0; }
     /* while the footer is in view, the page (not the case study) takes the scroll, so scrolling up returns past the footer */
     .case-frame.is-parked iframe { pointer-events: none; }
     .case-wrap ~ .contact { margin-top: 0; }   /* footer sits right where the case study ends: no gap */
