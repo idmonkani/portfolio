@@ -51,7 +51,6 @@
   font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.72);
   padding: 6px 10px; border: 1px dashed rgba(255,255,255,.4);
 }
-.ab-portrait figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; font-size: 11px; letter-spacing: .04em; }
 .ab-me { position: absolute; right: -18px; bottom: -44px; rotate: -6deg; font-size: 32px; }
 
 .ab-bio { max-width: 640px; padding-top: 8px; }
@@ -475,3 +474,4 @@
   .sk-chips { gap: 6px; }
 }
 .ab-title, .ab-lead, .faq-q, .wk-h, .edu-school { text-wrap: balance; }
+.ab-portrait { padding-bottom: 30px; }
