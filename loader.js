@@ -34,18 +34,18 @@
     setTimeout(() => intro.querySelectorAll(".stk-wrap").forEach((w) => w.classList.add("is-stuck")), delay + wraps.length * 110 + 200);
   }
   if (intro) intro.classList.add("stick-ready");
-  setTimeout(() => stickPatches(0), 12000); // safety net
+  setTimeout(() => stickPatches(0), 7500); // safety net
 
   if (!loader) { root.classList.remove("is-loading"); stickPatches(150); return; }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // same full intro on every load: voice (5.1s of speech at 1.28x) and letters end together
-  const RATE = 1.28;
-  const minTime = reduce ? 300 : 4300;
+  // voice (5.1s of speech at 2.13x) and letters end together, ~2.6s in all
+  const RATE = 2.13;                                       // 40% shorter intro: voice + letters both run faster
+  const minTime = reduce ? 300 : 2600;
   let loaded = document.readyState === "complete";
   addEventListener("load", () => { loaded = true; });
   let shown = 0, finished = false;
-  let fallback = setTimeout(() => finish(), 7000);
+  let fallback = setTimeout(() => finish(), 4200);
 
   /* voiceover + typewriter start by themselves on every load, in sync with the letters */
   const voice = !reduce && window.AC_VO ? new Audio(window.AC_VO) : null;
@@ -128,7 +128,7 @@
     loader.classList.remove("is-reset");
     t0 = Date.now(); shown = 0;
     clearTimeout(fallback);
-    fallback = setTimeout(() => finish(), minTime + 3000);
+    fallback = setTimeout(() => finish(), minTime + 1800);
   }
   function onGesture(e) {
     if (finished) { unarm(); return; }
@@ -169,7 +169,7 @@
     else if (ac) setTimeout(() => { if (ac.state !== "running") onBlocked(); else setState("on"); }, 150);
   };
   if (document.fonts && document.fonts.load) {
-    Promise.race([document.fonts.load("italic 120px \"Instrument Serif\""), new Promise((r) => setTimeout(r, 700))]).then(draw);
+    Promise.race([document.fonts.load("italic 120px \"Instrument Serif\""), new Promise((r) => setTimeout(r, 400))]).then(draw);
   } else draw();
 
   const tick = setInterval(() => {
@@ -188,8 +188,8 @@
     setTimeout(() => {
       loader.classList.add("is-done");
       root.classList.remove("is-loading");
-      stickPatches(620);
-      setTimeout(() => { loader.remove(); if (ac) setTimeout(() => ac.close().catch(() => {}), 2000); }, 1200);
-    }, 180);
+      stickPatches(380);
+      setTimeout(() => { loader.remove(); if (ac) setTimeout(() => ac.close().catch(() => {}), 2000); }, 900);
+    }, 100);
   }
 })();
