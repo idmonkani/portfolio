@@ -28,5 +28,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/health-easy",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/health-easy.html",
+      "destination": "/work",
+      "permanent": false
+    }
   ]
 }
