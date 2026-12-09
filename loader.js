@@ -39,6 +39,8 @@
   if (!loader) { root.classList.remove("is-loading"); stickPatches(150); return; }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // phones and touch screens: no voice, no key clicks, no AudioContext at all
+  const quiet = reduce || !matchMedia("(hover: hover) and (pointer: fine) and (min-width: 721px)").matches;
   // voice (5.1s of speech at 2.13x) and letters end together, ~2.6s in all
   const RATE = 2.13;                                       // 40% shorter intro: voice + letters both run faster
   const minTime = reduce ? 300 : 2600;
@@ -48,7 +50,7 @@
   let fallback = setTimeout(() => finish(), 4200);
 
   /* voiceover + typewriter start by themselves on every load, in sync with the letters */
-  const voice = !reduce && window.AC_VO ? new Audio(window.AC_VO) : null;
+  const voice = !quiet && window.AC_VO ? new Audio(window.AC_VO) : null;
   let t0 = 0;
   if (voice) { voice.preload = "auto"; voice.playbackRate = RATE; voice.preservesPitch = true; }
   /* typewriter: one soft key click per letter, at the exact moment its blur-in starts */
@@ -57,7 +59,7 @@
     .map((el) => parseFloat(el.style.getPropertyValue("--t")) * K)
     .filter((n) => !isNaN(n)).sort((a, b) => a - b);
   let ac = null, keyBufs = [], master = null, keySrcs = [];
-  if (!reduce && keyTimes.length) {
+  if (!quiet && keyTimes.length) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       ac = new AC();

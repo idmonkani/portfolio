@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(patches|tools|logos|photos).css",
+      "source": "/(patches|patches-sm|tools|logos|photos).css",
       "headers": [
         {
           "key": "Cache-Control",

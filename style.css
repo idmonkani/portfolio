@@ -1046,3 +1046,8 @@ p, li, .sub, .section-note { text-wrap: pretty; }
 .header .nav, .case-bar .nav { view-transition-name: site-nav; }   /* the nav pill stays put while the page fades */
 ::view-transition-group(site-nav) { animation-duration: .3s; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* no sound on phones and touch screens: sound.js isn't even loaded there */
+@media (max-width: 720px), (hover: none), (pointer: coarse) {
+  .sound, .loader-sound { display: none !important; }
+}
