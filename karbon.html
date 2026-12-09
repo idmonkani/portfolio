@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css?v=5" />
+  <link rel="stylesheet" href="/style.css?v=6" />
   <style>
     body { background: #fff; }
     /* the case study fills one screen; scrolling past its end carries on into the footer */
@@ -61,6 +61,16 @@
     .nav.one .nx:hover .arr { transform: translateX(3px); }
     @media ((max-width: 1600px) or (max-height: 860px)) and (min-width: 1001px) { .case-bar { min-height: 78px; } }
     @media (max-width: 720px) { .case-bar .nav.one { position: static; translate: none; } .nav.one .nx .label, .nav.one a[href="/"] { display: none; } .nav.one .sep { margin: 0 2px; } }
+    /* phones: the walkthrough is a 16:9 video, so size the frame to it instead of a full black screen */
+    .case-intro { display: none; }
+    @media (max-width: 720px) {
+      .case-wrap { height: auto; }
+      .case-intro { display: block; padding: calc(var(--bar-h, 72px) + 8px) var(--gutter) 20px; }
+      .case-intro .mono { font-size: 12px; color: var(--g); letter-spacing: .06em; }
+      .case-intro h1 { font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: -.03em; line-height: 1.05; margin: 8px 0 10px; }
+      .case-intro p:last-child { font-size: 15px; color: var(--g); line-height: 1.5; }
+      .case-frame { flex: none; aspect-ratio: 16 / 9; margin: 0 var(--gutter); border-radius: 16px; overflow: hidden; background: #111; }
+    }
   </style>
 </head>
 <body id="top">
@@ -77,6 +87,11 @@
       <a href="/cng" class="nx" aria-label="Next: CNG Refuelling"><span class="label">Next: CNG Refuelling</span> <span class="arr">→</span></a>
     </nav>
   </header>
+  <div class="case-intro">
+    <p class="mono">PLANET SUSTECH · B2B SAAS</p>
+    <h1>Karbon</h1>
+    <p>An emission-management SaaS for enterprise sustainability teams. Watch the walkthrough.</p>
+  </div>
   <main class="case-frame">
     <div class="case-load">Loading walkthrough…</div>
     <iframe src="https://www.loom.com/embed/55eea1a9ccc349dc8973e413dcfba309" title="Karbon B2B SaaS walkthrough" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>

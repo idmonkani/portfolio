@@ -249,8 +249,14 @@ stickers.forEach((s) => {
     s.addEventListener("pointerup", up);
   });
 });
-play.addEventListener("dblclick", () => {
-  stickers.forEach((s, i) => { s.style.left = home[i][0]; s.style.top = home[i][1]; });
+const tidy = () => stickers.forEach((s, i) => { s.style.left = home[i][0]; s.style.top = home[i][1]; });
+play.addEventListener("dblclick", tidy);
+/* touch: two quick taps on the empty mat tidy up too (phones don't always send dblclick) */
+let lastMatTap = 0;
+play.addEventListener("pointerup", (e) => {
+  if (e.pointerType === "mouse" || e.target !== play) return;
+  const now = Date.now();
+  if (now - lastMatTap < 320) { tidy(); lastMatTap = 0; } else lastMatTap = now;
 });
 
 /* ── Live clock ── */

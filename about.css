@@ -409,9 +409,9 @@
   .f-front { padding: 10px; border-radius: 14px; height: 66%; }
   .f-back, .f-back::before { border-radius: 14px 14px 14px 14px; }
   .folder-name { font-size: 14.5px; }
-  .folder-count { font-size: 9.5px; }
+  .folder-count { font-size: 10.5px; }
   .f-note, .f-chip, .f-moon, .f-wave { display: none; }
-  .folder.is-open .f-front::after { left: 10px; top: 8px; font-size: 8.5px; padding: 3px 7px; }
+  .folder.is-open .f-front::after { left: 10px; top: 8px; font-size: 9.5px; padding: 3px 7px; }
   .tile b { width: 60px; height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .pola, .pola-card { transition: none; } }

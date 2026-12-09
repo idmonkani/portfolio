@@ -1051,3 +1051,21 @@ p, li, .sub, .section-note { text-wrap: pretty; }
 @media (max-width: 720px), (hover: none), (pointer: coarse) {
   .sound, .loader-sound { display: none !important; }
 }
+
+/* ── phone polish ── */
+@media (max-width: 720px) {
+  /* sound button is gone on phones: centre the nav and give each tab a 40px tap area */
+  .header { justify-content: center; }
+  .nav { height: 48px; }
+  .nav a { padding: 0 14px; font-size: 14px; }
+  /* case study bar: same 40px tabs */
+  .case-bar .nav.one { height: 48px; }
+  /* small print a touch bigger so it reads on a phone */
+  .pass-row { font-size: 10px; }
+  .pass-link small, .pass-foot { font-size: 10.5px; }
+  .note small { font-size: 11px; }
+}
+@media (max-width: 360px) { .nav a { padding: 0 10px; font-size: 13px; } }
+/* "Double-click" on a mouse, "Double-tap" on touch */
+.t-touch { display: none; }
+@media (hover: none), (pointer: coarse) { .t-mouse { display: none; } .t-touch { display: inline; } }
