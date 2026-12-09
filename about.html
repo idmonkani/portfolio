@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css?v=4" />
-  <link rel="stylesheet" href="/about.css?v=4" />
+  <link rel="stylesheet" href="/about.css?v=5" />
   <link rel="stylesheet" href="tools.css?v=2" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="logos.css?v=2" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="photos.css?v=2" media="print" onload="this.media='all'" />
@@ -68,25 +68,36 @@
       </div>
       <p class="xp-cat reveal"><span class="mono">Work experience</span><i></i><span class="mono xp-count">03</span></p>
       <ol class="xp">
-        <li class="xp-row reveal">
-          <span class="xp-logo lg-stanza" aria-hidden="true"></span>
-          <span class="xp-main"><span class="xp-co">Stanza Living</span><span class="xp-role">Product Designer · Gurugram</span></span>
-          <span class="xp-what">Home-discovery app (+166% leads, 2× revenue) · resident app · in-house CRM · B2B modules</span>
-          <span class="xp-when mono">Sep 2024 — Present</span>
+        <li class="xp-row is-now reveal">
+          <span class="xp-badge"><span class="xp-logo lg-stanza" aria-hidden="true"></span></span>
+          <span class="xp-main"><span class="xp-co">Stanza Living</span><span class="xp-role">Product Designer <i>·</i> Gurugram</span></span>
+          <span class="xp-what"><span class="xp-desc">Home-discovery app, resident app, in-house CRM and B2B modules</span><span class="xp-wins"><span class="xp-win"><b>+166%</b> leads</span><span class="xp-win"><b>2×</b> revenue</span></span></span>
+          <span class="xp-when"><span class="xp-date mono"><i class="xp-live" aria-hidden="true"></i>Sep 2024 — Present</span><span class="xp-dur mono" data-from="2024-09"></span></span>
         </li>
         <li class="xp-row reveal" style="--delay:.06s">
-          <span class="xp-logo lg-sustech" aria-hidden="true"></span>
-          <span class="xp-main"><span class="xp-co">Planet Sustech</span><span class="xp-role">Product Designer · Mumbai</span></span>
-          <span class="xp-what">Emission-management SaaS for enterprise sustainability teams</span>
-          <span class="xp-when mono">Feb 2024 — May 2024</span>
+          <span class="xp-badge"><span class="xp-logo lg-sustech" aria-hidden="true"></span></span>
+          <span class="xp-main"><span class="xp-co">Planet Sustech</span><span class="xp-role">Product Designer <i>·</i> Mumbai</span></span>
+          <span class="xp-what"><span class="xp-desc">Emission-management SaaS for enterprise sustainability teams</span></span>
+          <span class="xp-when"><span class="xp-date mono">Feb 2024 — May 2024</span><span class="xp-dur mono" data-from="2024-02" data-to="2024-05"></span></span>
         </li>
         <li class="xp-row reveal" style="--delay:.12s">
-          <span class="xp-logo lg-hygge" aria-hidden="true"></span>
-          <span class="xp-main"><span class="xp-co">Hygge Energy</span><span class="xp-role">Product Designer · Canada</span></span>
-          <span class="xp-what">End-to-end design of a CNG refuelling app with Think Gas · 70+ screen design system</span>
-          <span class="xp-when mono">Feb 2023 — Dec 2023</span>
+          <span class="xp-badge"><span class="xp-logo lg-hygge" aria-hidden="true"></span></span>
+          <span class="xp-main"><span class="xp-co">Hygge Energy</span><span class="xp-role">Product Designer <i>·</i> Canada</span></span>
+          <span class="xp-what"><span class="xp-desc">End-to-end design of a CNG refuelling app with Think Gas</span><span class="xp-wins"><span class="xp-win"><b>70+</b> screen design system</span></span></span>
+          <span class="xp-when"><span class="xp-date mono">Feb 2023 — Dec 2023</span><span class="xp-dur mono" data-from="2023-02" data-to="2023-12"></span></span>
         </li>
       </ol>
+      <script>
+        /* time in each role, counted inclusively by month ("Present" keeps counting) */
+        document.querySelectorAll('.xp-dur').forEach(function (el) {
+          var f = el.dataset.from.split('-'), t = el.dataset.to ? el.dataset.to.split('-') : null, now = new Date();
+          var m = (t ? +t[0] : now.getFullYear()) * 12 + (t ? +t[1] : now.getMonth() + 1) - (+f[0] * 12 + +f[1]) + 1;
+          var y = Math.floor(m / 12), r = m % 12, p = [];
+          if (y) p.push(y + (y > 1 ? ' yrs' : ' yr'));
+          if (r) p.push(r + (r > 1 ? ' mos' : ' mo'));
+          el.textContent = p.join(' ');
+        });
+      </script>
       
       <p class="xp-cat reveal"><span class="mono">Education</span><i></i><span class="mono xp-count">01</span></p>
       <article class="edu reveal">
