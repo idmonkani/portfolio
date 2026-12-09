@@ -68,16 +68,16 @@
 /* ───────── Experience: one career path, big serif years on a soft rail ───────── */
 .tl { position: relative; list-style: none; }
 .tl::before {
-  content: ""; position: absolute; left: 212px; top: 30px; bottom: 60px; width: 2px; border-radius: 2px;
+  content: ""; position: absolute; left: 157px; top: 30px; bottom: 60px; width: 2px; border-radius: 2px;
   background: linear-gradient(var(--brand), #c8f560 62%, #e6e8f1);
 }
-.tl-sep { display: grid; grid-template-columns: 180px 64px 1fr; align-items: center; padding: 18px 0 4px; }
+.tl-sep { display: grid; grid-template-columns: 130px 56px 1fr; align-items: center; padding: 18px 0 4px; }
 .tl-sep:first-child { padding-top: 0; }
 .tl-sep span { grid-column: 3; display: flex; gap: 10px; font: 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--g); }
 .tl-sep b { font-weight: 400; color: var(--brand); }
 .tl-sep i { grid-column: 2; grid-row: 1; justify-self: center; width: 8px; height: 8px; border-radius: 50%; background: #e3e6f0; position: relative; z-index: 1; box-shadow: 0 0 0 6px #fff; }
-.tl-row { display: grid; grid-template-columns: 180px 64px minmax(0, 1fr); align-items: start; padding: 14px 0; }
-.tl-yr { text-align: right; line-height: .9; padding-top: 10px; }
+.tl-row { display: grid; grid-template-columns: 130px 56px minmax(0, 1fr); align-items: start; padding: 14px 0; }
+.tl-yr { text-align: left; line-height: .9; padding-top: 10px; }
 .tl-yr .serif { display: block; font-size: 54px; letter-spacing: -.02em; color: var(--ink); }
 .tl-yr small { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font: 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--g); }
 .tl-now { color: #2fbf5b; display: inline-flex; align-items: center; gap: 6px; }
@@ -106,8 +106,8 @@
 .tl-row:hover .tl-logo { rotate: 0deg; scale: 1.08; }
 @media (prefers-reduced-motion: reduce) { .tl-now::before { animation: none; } }
 @media (max-width: 1000px) {
-  .tl::before { left: 148px; }
-  .tl-sep, .tl-row { grid-template-columns: 120px 56px minmax(0, 1fr); }
+  .tl::before { left: 133px; }
+  .tl-sep, .tl-row { grid-template-columns: 110px 48px minmax(0, 1fr); }
   .tl-yr .serif { font-size: 44px; }
 }
 @media (max-width: 720px) {
