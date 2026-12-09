@@ -440,3 +440,24 @@
 .faq-n { --ow: 1.1px; font-weight: 750; }
 .faq-item[open] .faq-n { text-shadow: none; }   /* solid number when open: no outline ring to blur its edges */
 @media (max-width: 720px) { .faq-n { --ow: 1px; } }
+
+/* crisp header: smaller, tighter, two lines on desktop */
+.ab-title { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; }
+@media (min-width: 900px) { .ab-title .muted { white-space: nowrap; } }
+.ab-lead .serif { font-weight: 400; }
+.ab-bio > p:not(.ab-lead) { font-size: 16px; line-height: 1.6; }
+.ab-bio > p b { color: var(--ink); font-weight: 600; }
+
+/* Good at: three soft groups instead of one row of outlined chips */
+.skills { display: block; margin-top: 40px; padding: clamp(20px, 2.6vw, 32px); background: var(--p1, #f5f5f3); border-radius: 28px; }
+.skills-label { display: block; margin: 0 0 18px; }
+.sk-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 12px; }
+.sk-col { background: #fff; border-radius: 20px; padding: 20px 20px 22px; box-shadow: 0 1px 2px rgba(20,20,20,.04), 0 8px 24px -12px rgba(20,20,20,.12); }
+.sk-h { margin: 0 0 14px; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 8px; }
+.sk-h .mono { font-size: 11px; font-weight: 500; color: var(--brand); letter-spacing: .06em; }
+.sk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.skills .chip { height: 34px; padding: 0 14px; border: 0; box-shadow: none; background: #f1f1ee; font-size: 13.5px; font-weight: 550; border-radius: 999px; transition: background .2s, color .2s, translate .25s var(--spring); }
+.skills .chip:hover { translate: 0 -1px; box-shadow: none; background: #e8ebff; color: var(--brand); }
+.skills .chip-blue, .skills .chip-blue:hover { background: var(--brand); color: #fff; }
+.skills .chip-lime, .skills .chip-lime:hover { background: var(--lime); color: var(--ink); }
+@media (max-width: 900px) { .sk-grid { grid-template-columns: 1fr; } }
