@@ -453,7 +453,18 @@
 .sk-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 12px; }
 .sk-col { background: #fff; border-radius: 20px; padding: 20px 20px 22px; box-shadow: 0 1px 2px rgba(20,20,20,.04), 0 8px 24px -12px rgba(20,20,20,.12); }
 .sk-h { margin: 0 0 14px; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 8px; }
-.sk-h .mono { font-size: 11px; font-weight: 500; color: var(--brand); letter-spacing: .06em; }
+.sk-h { align-items: center; gap: 12px; }
+/* outlined number, same look as the FAQ numbers: grey outline, solid blue when you hover the card */
+.sk-n {
+  --oc: var(--g); --ow: 1.3px;
+  font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: 0;
+  color: #fff; font-variant-numeric: tabular-nums; transition: color .3s;
+  text-shadow:
+    var(--ow) 0 0 var(--oc), calc(var(--ow) * -1) 0 0 var(--oc), 0 var(--ow) 0 var(--oc), 0 calc(var(--ow) * -1) 0 var(--oc),
+    calc(var(--ow) * .7) calc(var(--ow) * .7) 0 var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * .7) 0 var(--oc),
+    calc(var(--ow) * .7) calc(var(--ow) * -.7) 0 var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * -.7) 0 var(--oc);
+}
+.sk-col:hover .sk-n { color: var(--brand); --oc: var(--brand); }
 .sk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .skills .chip { height: 34px; padding: 0 14px; border: 0; box-shadow: none; background: #f1f1ee; font-size: 13.5px; font-weight: 550; border-radius: 999px; transition: background .2s, color .2s, translate .25s var(--spring); }
 .skills .chip:hover { translate: 0 -1px; box-shadow: none; background: #e8ebff; color: var(--brand); }
