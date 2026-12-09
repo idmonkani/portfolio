@@ -461,3 +461,16 @@
 .skills .chip-blue, .skills .chip-blue:hover { background: var(--brand); color: #fff; }
 .skills .chip-lime, .skills .chip-lime:hover { background: var(--lime); color: var(--ink); }
 @media (max-width: 900px) { .sk-grid { grid-template-columns: 1fr; } }
+
+/* ───────── Phone polish ───────── */
+@media (max-width: 720px) {
+  .ab-title { font-size: 31px; }
+  .ab-portrait { max-width: 300px; margin-inline: auto; }
+  .skills { padding: 16px; border-radius: 22px; margin-top: 28px; }
+  .skills-label { margin-bottom: 12px; }
+  .sk-grid { gap: 10px; }
+  .sk-col { padding: 16px 16px 18px; border-radius: 16px; }
+  .sk-h { font-size: 16px; margin-bottom: 10px; }
+  .skills .chip { height: 30px; padding: 0 12px; font-size: 12.5px; }
+  .sk-chips { gap: 6px; }
+}
