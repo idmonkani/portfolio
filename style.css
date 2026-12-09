@@ -1069,3 +1069,12 @@ p, li, .sub, .section-note { text-wrap: pretty; }
 /* "Double-click" on a mouse, "Double-tap" on touch */
 .t-touch { display: none; }
 @media (hover: none), (pointer: coarse) { .t-mouse { display: none; } .t-touch { display: inline; } }
+
+/* small phones: the case study nav (back, 3 links, next) must fit and stay centred */
+@media (max-width: 380px) {
+  .case-bar { padding-inline: 8px; }
+  .case-bar .nav.one a { padding: 0 10px; font-size: 13px; }
+  .case-bar .nav.one .ic { width: 38px; }
+  .case-bar .nav.one .nx { padding: 0 10px; }
+  .case-bar .nav.one .sep { margin: 0 1px; }
+}
