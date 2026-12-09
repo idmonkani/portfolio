@@ -343,7 +343,7 @@
 .faq-item[open] { box-shadow: 0 6px 0 0 var(--brand); border-color: var(--brand); }
 .faq-item summary {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
-  padding: clamp(14px, 1.3vw, 18px) clamp(20px, 2.4vw, 30px); cursor: pointer; list-style: none;
+  padding: clamp(10px, 1vw, 13px) clamp(20px, 2.4vw, 30px); cursor: pointer; list-style: none;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-n {
@@ -369,7 +369,7 @@
 .faq-item[open]::details-content { block-size: auto; }
 :root { interpolate-size: allow-keywords; }
 @media (max-width: 720px) {
-  .faq-item summary { gap: 12px; padding: 12px 16px; }
+  .faq-item summary { gap: 12px; padding: 9px 16px; }
   .faq-n { width: 38px; font-size: 24px; --ow: 1.2px; }
   .faq-a { padding: 0 16px 18px; font-size: 15px; }
   .faq-ico { width: 26px; height: 26px; }
@@ -432,7 +432,7 @@
 .wall-desk { border-radius: 28px; }
 
 /* ───────── FAQ: crisper, sleeker cards ───────── */
-.faq { gap: clamp(24px, 2.6vw, 36px); }
+.faq { gap: clamp(16px, 1.8vw, 24px); }
 .faq-item { border-width: 1.5px; border-radius: 16px; box-shadow: 0 3px 0 0 var(--ink); }
 .faq-item:hover { translate: 0 -1px; box-shadow: 0 4px 0 0 var(--ink); }
 .faq-item[open] { box-shadow: 0 4px 0 0 var(--brand); }
