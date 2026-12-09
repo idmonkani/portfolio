@@ -38,3 +38,13 @@
   .cs-scoot .cs-cover { object-position: 70% 75%; }
   .cs-health .cs-cover { object-position: 70% 60%; }
 }
+
+/* previous companies */
+.cs-card.cs-karbon { --acc: #e0735a; } .cs-karbon .cs-media { background: #2a2730; }
+.cs-karbon .cs-cover { object-position: 88% 50%; }
+.cs-card.cs-cng { --acc: #4caf50; } .cs-cng .cs-media { background: #f8f1f0; }
+.cs-cng .cs-cover { object-position: 30% 50%; }
+
+/* header: two crisp lines */
+.wk-title { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; }
+@media (min-width: 900px) { .wk-title .muted { white-space: nowrap; } }
