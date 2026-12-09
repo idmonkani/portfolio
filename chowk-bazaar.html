@@ -14,7 +14,8 @@
     /* the case study fills one screen; scrolling past its end carries on into the footer */
     .case-wrap { height: 100vh; height: 100svh; display: flex; flex-direction: column; }
     .case-bar {
-      flex: none; position: relative; z-index: 2;
+      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+      transition: transform .4s var(--ease); will-change: transform;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px var(--gutter) 16px; background: #fff; border-bottom: 2px solid var(--ink);
     }
@@ -25,7 +26,12 @@
     .next { font-weight: 600; }
     .next .arr { display: inline-block; transition: transform .3s var(--spring); }
     .next:hover .arr { transform: translateX(4px); }
-    .case-frame { flex: 1; position: relative; background: var(--p1); }
+    .case-wrap { position: relative; overflow: hidden; }
+    /* at the top the case study sits below the bar; once you scroll it takes the full screen */
+    .case-frame { flex: 1; position: relative; background: var(--p1); transform: translateY(var(--bar-h, 72px)); transition: transform .4s var(--ease); }
+    .case-wrap.is-scrolled .case-frame { transform: none; }
+    .case-wrap.bar-hidden .case-bar { transform: translateY(-102%); }
+    @media (prefers-reduced-motion: reduce) { .case-bar, .case-frame { transition: none; } }
     .case-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
     .case-load {
       position: absolute; inset: 0; display: grid; place-items: center;
@@ -97,6 +103,28 @@
         }
       } catch (_) {}
     });
+  </script>
+  <script>
+    /* Back/Next bar: shown at the top, slides away while you read down, slides back when you scroll up.
+       The case study lives in a Framer iframe, which reports its scroll position with postMessage. */
+    (function () {
+      var w = document.querySelector(".case-wrap"), bar = w.querySelector(".case-bar"), last = 0;
+      function setH() { w.style.setProperty("--bar-h", bar.offsetHeight + "px"); }
+      setH(); addEventListener("resize", setH);
+      addEventListener("message", function (e) {
+        if (e.origin !== "https://idmonk.framer.website") return;
+        var y = e.data && e.data.acScroll;
+        if (typeof y !== "number") return;
+        var d = y - last;
+        if (y < 8) w.classList.remove("is-scrolled", "bar-hidden");
+        else {
+          w.classList.add("is-scrolled");
+          if (d > 4) w.classList.add("bar-hidden");
+          else if (d < -4) w.classList.remove("bar-hidden");
+        }
+        last = y;
+      });
+    })();
   </script>
   <script src="/about.js" defer></script>
   <script type="speculationrules">
