@@ -418,3 +418,11 @@
   .tile b { width: 60px; height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .pola, .pola-card { transition: none; } }
+
+/* ───────── Rounded corners (matches the site-wide rounded style) ───────── */
+.ab-portrait { border-radius: 18px; }
+.ab-portrait-img { border-radius: 12px; }
+.chip { border-radius: 999px; }
+.wall { border-radius: 40px; }
+.wall-desk { border-radius: 28px; }
+.faq-item { border-radius: 20px; }
