@@ -5,12 +5,14 @@
    the visitor gets /404.html (kept in this cache) in the matching state:
    offline · slow · server. That page retries and reloads by itself.
    ───────────────────────────────────────────── */
-const CACHE = "ac-error-v1";
+const CACHE = "ac-error-v2";
 const PAGE = "/404.html";
 const SLOW_MS = 15000;
 const ASSETS = [
   PAGE,
   "/img/card-dbe595f4.webp",
+  "/favicon.ico",
+  "/favicon-32.png",
   "/fonts/bricolagegrotesque-0a5ff3ae.woff2",
   "/fonts/instrumentserif-bd51d639.woff2",
   "/fonts/jetbrainsmono-340e696a.woff2",
