@@ -17,6 +17,13 @@
   /* you've already met the site: Home skips its intro after any page here */
   try { sessionStorage.setItem("ac-intro", "1"); } catch (_) {}
 
+  /* Contact button: glide down to this page's own footer */
+  $$("[data-contact]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    history.replaceState(null, "", "#contact");
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: reduce ? "instant" : "smooth" });
+  }));
+
   /* links */
   $$("[data-mailto]").forEach((el) => (el.href = "mailto:" + CONFIG.email));
   $$("[data-linkedin]").forEach((el) => (el.href = CONFIG.linkedin));

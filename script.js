@@ -57,12 +57,13 @@ $$(".reveal").forEach((el) => io.observe(el));
 /* ── Active nav link: Home stays selected; Contact only once the footer is reached ── */
 const navLinks = $$(".nav a");
 const navHome = navLinks.find((a) => a.classList.contains("is-active")) || navLinks[0];
-const navContact = navLinks.find((a) => a.getAttribute("href") === "#contact");
+const navContact = navLinks.find((a) => a.getAttribute("href") === "#contact"); // none now: Contact is a plain button outside the nav
 const navFooter = $("footer#contact");
 function setNav() {
   const atFooter = navFooter && navFooter.getBoundingClientRect().top < innerHeight * 0.6;
   const on = atFooter && navContact ? navContact : navHome;
   navLinks.forEach((a) => a.classList.toggle("is-active", a === on));
+  if (navContact) navContact.classList.toggle("is-active", on === navContact);
 }
 addEventListener("scroll", setNav, { passive: true });
 addEventListener("resize", setNav);

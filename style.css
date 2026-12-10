@@ -1514,10 +1514,48 @@ p, li, .sub, .section-note { text-wrap: pretty; }
 }
 @media (prefers-reduced-motion: reduce) { .web-card, .web-shot img, .web-go, .web-bar i { transition: none; } }
 
-/* 5-tab nav on small phones */
-@media (max-width: 430px) { .nav a { padding: 0 9px; font-size: 13px; } }
-@media (max-width: 360px) { .nav a { padding: 0 7px; font-size: 12.5px; } }
 
 
 /* ID card photo: soft case-study ring instead of the dark border */
 .pass-photo { border: 0; box-shadow: 0 0 0 1px rgba(47,91,234,.08), 0 1px 2px rgba(20,40,90,.04), 0 12px 24px -16px rgba(20,40,90,.22); }
+
+.case-bar .nav.one a { white-space: nowrap; }
+
+/* ── Contact: a plain, quiet button on the right (like the sound button, not the poppy nav) ── */
+.contact-btn {
+  pointer-events: auto; flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px;
+  background: rgba(255,255,255,.72); color: var(--ink); text-decoration: none;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(20,20,20,.12); border-radius: 14px; box-shadow: 0 6px 18px -10px rgba(10,20,80,.35);
+  font: 500 14px/1 var(--body); transition: background .2s, border-color .2s;
+}
+.contact-btn:hover { background: #fff; border-color: rgba(20,20,20,.22); }
+.contact-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.header .contact-btn { margin-left: auto; }
+.header .contact-btn + .sound { margin-left: 0; }
+.case-bar .contact-btn { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; }
+@media (max-width: 720px) {
+  .header .contact-btn { margin-left: 0; height: 40px; padding: 0 12px; font-size: 13px; }
+  .header { gap: 8px; }
+  .case-bar .contact-btn { position: static; translate: none; height: 40px; padding: 0 12px; font-size: 13px; margin-left: 8px; }
+}
+
+/* header: Contact + sound sit on the navbar's centre line; round sound, pill Contact */
+@media (min-width: 721px) { .header .nav { top: 50%; translate: -50% -50%; } }
+.sound { border-radius: 50%; }
+.contact-btn { border-radius: 999px; }
+
+/* Contact: text on wide screens, a round mail icon where space is tight */
+.contact-btn svg { display: none; width: 18px; height: 18px; }
+@media (max-width: 480px) {
+  .header .contact-btn { width: 40px; padding: 0; justify-content: center; }
+  .header .contact-btn svg { display: block; }
+  .header .contact-btn span { display: none; }
+  .header .nav a { padding: 0 10px; }
+}
+@media (max-width: 360px) { .header .nav a { padding: 0 7px; font-size: 12.5px; } }
+@media (max-width: 1000px) {
+  .case-bar .contact-btn { width: 40px; padding: 0; justify-content: center; }
+  .case-bar .contact-btn svg { display: block; }
+  .case-bar .contact-btn span { display: none; }
+}

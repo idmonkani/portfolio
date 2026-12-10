@@ -7,7 +7,7 @@
   <meta name="description" content="Case studies by Animesh Chandra: CX Operations and the Alfred app at Stanza Living, plus product, service and UX projects from NID." />
   <link rel="preconnect" href="https://idmonk.framer.website" />
   <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
-  <link rel="stylesheet" href="/style.css?v=27" />
+  <link rel="stylesheet" href="/style.css?v=39" />
   <link rel="stylesheet" href="/about.css?v=22" />
   <link rel="stylesheet" href="/work.css?v=7" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -23,8 +23,8 @@
       <a href="/about">About</a>
       <a href="/work" class="is-active" aria-current="page">Work</a>
       <a href="/websites">Websites</a>
-      <a href="/#contact">Contact</a>
     </nav>
+    <a class="contact-btn" href="#contact" data-contact aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Contact</span></a>
     <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Sound off — turn on" title="Sound">
       <svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.6L11.6 5v14l-4.5-4.2H3.5z" fill="currentColor"/><path class="spk-x" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">Sound off</span>
@@ -47,9 +47,9 @@
           </div>
           <div class="cs-text">
             <p class="cs-eyebrow">Stanza Living · CX Operations</p>
-            <h3 class="cs-title">A ticket log, rebuilt into a <em>CX operating</em> system.</h3>
-            <div class="cs-stats"><div class="cs-stat hl"><b>61%</b><span>less agent intervention time</span></div><div class="cs-stat"><b>4</b><span>role-based workspaces</span></div><div class="cs-stat"><b>90 min</b><span>of manual routing gone each morning</span></div></div>
-            <div class="cs-foot"><div class="cs-tags"><span>B2B</span><span>Internal tool</span><span>Research</span></div><span class="cs-go" aria-label="Read case study">→</span></div>
+            <h3 class="cs-title">A ticket log, rebuilt into an <em>AI-assisted</em> CX system.</h3>
+            <div class="cs-stats"><div class="cs-stat hl"><b>61%</b><span>faster on urgent tickets, 18h → 7h</span></div><div class="cs-stat"><b>63%</b><span>less pre-call prep with AI transcripts</span></div><div class="cs-stat"><b>4</b><span>role-based workspaces</span></div></div>
+            <div class="cs-foot"><div class="cs-tags"><span>B2B</span><span>Internal tool</span><span>AI</span></div><span class="cs-go" aria-label="Read case study">→</span></div>
           </div>
         </a>
         <a class="cs-card cs-alf reveal" style="--delay:0.08s" href="/alfred">
@@ -59,7 +59,7 @@
           <div class="cs-text">
             <p class="cs-eyebrow">Stanza Living · Alfred app</p>
             <h3 class="cs-title">A residents-only app, now a <em>home-hunting</em> journey.</h3>
-            <div class="cs-stats"><div class="cs-stat hl"><b>+166%</b><span>leads, 584 → 1,555</span></div><div class="cs-stat"><b>2×</b><span>revenue, ₹0.93 Cr → ₹1.98 Cr</span></div><div class="cs-stat"><b>3 mo</b><span>to get there after launch</span></div></div>
+            <div class="cs-stats"><div class="cs-stat hl"><b>76K+</b><span>leads generated</span></div><div class="cs-stat"><b>₹58.5 Cr+</b><span>revenue added</span></div><div class="cs-stat"><b>2,175</b><span>bookings</span></div></div>
             <div class="cs-foot"><div class="cs-tags"><span>Consumer</span><span>Native app</span><span>2025</span></div><span class="cs-go" aria-label="Read case study">→</span></div>
           </div>
         </a>
@@ -174,7 +174,7 @@
 
   <!-- sound + custom cursor: desktop with a mouse only; phones and tablets skip both downloads -->
   <script>if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches) ["/cursor.js?v=3", "/sound.js?v=3"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); });</script>
-  <script src="/about.js?v=8" defer></script>
+  <script src="/about.js?v=9" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>

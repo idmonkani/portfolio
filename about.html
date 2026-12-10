@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About · Animesh Chandra</title>
   <meta name="description" content="About Animesh Chandra: product designer and builder in Gurugram, India. Where I've worked, the tools I use, and a peek behind the pixels." />
-  <link rel="stylesheet" href="/style.css?v=27" />
+  <link rel="stylesheet" href="/style.css?v=39" />
   <link rel="stylesheet" href="/about.css?v=22" />
   <link rel="stylesheet" href="tools.css?v=2" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="logos.css?v=2" media="print" onload="this.media='all'" />
@@ -24,8 +24,8 @@
       <a href="/about" class="is-active" aria-current="page">About</a>
       <a href="/work">Work</a>
       <a href="/websites">Websites</a>
-      <a href="/#contact">Contact</a>
     </nav>
+    <a class="contact-btn" href="#contact" data-contact aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Contact</span></a>
     <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Sound off — turn on" title="Sound">
       <svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.6L11.6 5v14l-4.5-4.2H3.5z" fill="currentColor"/><path class="spk-x" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">Sound off</span>
@@ -45,7 +45,7 @@
 
         <div class="ab-bio">
           <p class="ab-lead reveal">Product designer, 3+ years, Gurugram. Zero to one as a founding designer, then <span class="serif">one to 100</span> at Stanza Living.</p>
-          <p class="reveal"><b>At Stanza Living.</b> A discovery redesign that lifted leads 166% and doubled revenue in three months. An in-house CRM that cut third-party tools by 60%. 100+ screens across 10+ B2B modules, zero rollbacks.</p>
+          <p class="reveal"><b>At Stanza Living.</b> Alfred, our home-hunting app, has brought in 76K+ leads, 2,175 bookings and ₹58.5 Cr+ in revenue. An AI-assisted CX platform cut agent time on urgent tickets by 61% (18h → 7h). An in-house CRM that cut third-party tools by 60%. 100+ screens across 10+ B2B modules, zero rollbacks.</p>
           <p class="reveal"><b>Before.</b> Emission SaaS at Planet Sustech. A CNG app and 70+ screen design system at Hygge Energy. Industrial &amp; Product Design at NID. Off the clock: stories, art, illustration.</p>
 
           <dl class="ab-facts reveal">
@@ -271,7 +271,7 @@
 
   <!-- sound + custom cursor: desktop with a mouse only; phones and tablets skip both downloads -->
   <script>if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches) ["/cursor.js?v=3", "/sound.js?v=3"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); });</script>
-  <script src="/about.js?v=8" defer></script>
+  <script src="/about.js?v=9" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>
