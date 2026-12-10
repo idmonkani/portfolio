@@ -1434,7 +1434,7 @@ p, li, .sub, .section-note { text-wrap: pretty; }
 .faq-ico::before, .faq-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; translate: -50% -50%; background: #fff; border-radius: 2px; }
 .faq-ico::after { rotate: 90deg; }
 .faq-item[open] .faq-ico { rotate: 135deg; background: var(--brand); }
-.faq-a { padding: 0 var(--fx) 22px calc(var(--fx) + 18px + 52px); color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 760px; }
+.faq-a { padding: 0 var(--fx) 22px calc(var(--fx) + 18px + 52px); color: var(--muted); font-size: 16px; line-height: 1.6; max-width: none; }
 .faq-item::details-content { block-size: 0; overflow: clip; transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
 .faq-item[open]::details-content { block-size: auto; }
 :root { interpolate-size: allow-keywords; }
