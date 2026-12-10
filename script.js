@@ -407,3 +407,22 @@ setInterval(tick, 15000);
     window.acFx?.pop?.();
   });
 })();
+
+/* ── arriving with /#contact (the Contact tab on any page): land on the footer ── */
+(() => {
+  // on Home itself: the Contact tab glides down to the footer (it sits behind the page, so a plain #anchor can't reach it)
+  document.querySelectorAll('a[href="#contact"], a[href="/#contact"]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    history.replaceState(null, "", "#contact");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduce ? "instant" : "smooth" });
+  }));
+  if (location.hash !== "#contact") return;
+  let moved = false;   // never yank someone who already started scrolling
+  ["wheel", "touchstart", "keydown"].forEach((t) => addEventListener(t, () => (moved = true), { once: true, passive: true }));
+  const toFooter = () => { if (moved) return; window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); setNav(); };
+  requestAnimationFrame(() => setTimeout(toFooter, 30));
+  addEventListener("load", () => setTimeout(toFooter, 60), { once: true });
+  // late images can grow the page: settle once more
+  setTimeout(toFooter, 900);
+})();
