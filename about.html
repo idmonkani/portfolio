@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About · Animesh Chandra</title>
   <meta name="description" content="About Animesh Chandra: product designer and builder in Gurugram, India. Where I've worked, the tools I use, and a peek behind the pixels." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,720;12..96,800&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css?v=8" />
+  <link rel="stylesheet" href="/style.css?v=9" />
   <link rel="stylesheet" href="/about.css?v=14" />
   <link rel="stylesheet" href="tools.css?v=2" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="logos.css?v=2" media="print" onload="this.media='all'" />
@@ -22,7 +19,7 @@
     <nav class="pill nav" aria-label="Main">
       <a href="/">Home</a>
       <a href="/work">Work</a>
-      <a href="about.html" class="is-active" aria-current="page">About</a>
+      <a href="/about" class="is-active" aria-current="page">About</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Sound off — turn on" title="Sound">
@@ -260,9 +257,9 @@
 
   <!-- sound + custom cursor: desktop with a mouse only; phones and tablets skip both downloads -->
   <script>if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches) ["/cursor.js?v=3", "/sound.js?v=3"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); });</script>
-  <script src="/about.js?v=4"></script>
+  <script src="/about.js?v=4" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+  {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>
 </body>
 </html>
