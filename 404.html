@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-state="404">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1f3dff" />
+  <title>Lost signal · Animesh Chandra</title>
+  <!-- one self-contained page for every error: 404, offline, slow network, server error.
+       sw.js serves it from cache with data-state swapped when the network fails. -->
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; font-weight: 500 800; font-display: swap; src: url(/fonts/bricolagegrotesque-0a5ff3ae.woff2) format("woff2"); }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/instrumentserif-bd51d639.woff2) format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400 500; font-display: swap; src: url(/fonts/jetbrainsmono-340e696a.woff2) format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url(/fonts/poppins-7e48d54b.woff2) format("woff2"); }
+    @font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url(/fonts/poppins-bba020c0.woff2) format("woff2"); }
+
+    :root {
+      --brand: #1f3dff; --ink: #141414; --lime: #c8f560; --pink: #ff4fa3; --muted: #6b6b66;
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --body: "Poppins", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --serif: "Instrument Serif", Georgia, serif;
+      --spring: cubic-bezier(.3, 1.5, .5, 1);
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      min-height: 100svh; overflow-x: hidden; color: #fff; font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+      /* the blue cutting mat from the hero */
+      background:
+        linear-gradient(rgba(255,255,255,.085) 1px, transparent 1px) 0 0 / 96px 96px,
+        linear-gradient(90deg, rgba(255,255,255,.085) 1px, transparent 1px) 0 0 / 96px 96px,
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--brand);
+    }
+    a { color: inherit; text-decoration: none; }
+    .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+    .mono { font-family: var(--mono); }
+
+    /* rulers along the top and left edge */
+    .rulers { position: fixed; inset: 0; pointer-events: none; }
+    .rulers::before, .rulers::after { content: ""; position: absolute; }
+    .rulers::before { left: 0; right: 0; top: 0; height: 12px;
+      background: linear-gradient(90deg, rgba(255,255,255,.45) 1px, transparent 1px) 0 0 / 96px 12px repeat-x,
+                  linear-gradient(90deg, rgba(255,255,255,.25) 1px, transparent 1px) 0 0 / 24px 6px repeat-x; }
+    .rulers::after { top: 0; bottom: 0; left: 0; width: 12px;
+      background: linear-gradient(rgba(255,255,255,.45) 1px, transparent 1px) 0 0 / 12px 96px repeat-y,
+                  linear-gradient(rgba(255,255,255,.25) 1px, transparent 1px) 0 0 / 6px 24px repeat-y; }
+
+    /* top bar: logo pill + status */
+    .bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 28px clamp(20px, 4vw, 48px) 0; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 8px; background: #fff; color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 999px; box-shadow: 0 4px 0 0 var(--ink); font: 800 17px/1 var(--display); letter-spacing: -.02em;
+      transition: transform .25s var(--spring), box-shadow .25s var(--spring); }
+    .logo:hover { transform: translateY(-2px); box-shadow: 0 6px 0 0 var(--ink); }
+    .logo i { width: 32px; height: 32px; border-radius: 50%; background: var(--brand); display: grid; place-items: center; color: var(--lime); font: 700 13px/1 var(--mono); font-style: normal; }
+    .status { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font: 500 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; backdrop-filter: blur(6px); }
+    .status b { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 0 rgba(255,79,163,.6); animation: ping 1.6s infinite; }
+    @keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(255,79,163,0); } 100% { box-shadow: 0 0 0 0 rgba(255,79,163,0); } }
+
+    /* stage */
+    main { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(32px, 5vw, 80px);
+      max-width: 1280px; margin: 0 auto; min-height: calc(100svh - 76px); padding: 24px clamp(20px, 4vw, 48px) 72px; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--lime); }
+    h1 { margin-top: 22px; font: 800 clamp(44px, 6.6vw, 104px)/.95 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+    h1 .serif { font-size: 1.08em; color: var(--lime); }
+    .sub { margin-top: 22px; max-width: 520px; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; color: rgba(255,255,255,.82); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border: 2px solid var(--ink); border-radius: 999px;
+      font: 500 15px/1 var(--body); color: var(--ink); background: #fff; box-shadow: 0 4px 0 0 var(--ink); cursor: pointer;
+      transition: transform .25s var(--spring), box-shadow .25s var(--spring); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 0 var(--ink); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 0 var(--ink); }
+    .btn.lime { background: var(--lime); }
+    .btn .ic { display: inline-block; transition: transform .5s var(--spring); }
+    .btn:hover .ic { transform: rotate(-180deg); }
+    .btn:hover .arr { transform: translateX(3px); }
+    .btn .arr { display: inline-block; transition: transform .25s var(--spring); }
+    .btn:focus-visible, .logo:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+    /* terminal ticker */
+    .log { margin-top: 34px; max-width: 520px; padding: 14px 16px; border-radius: 16px; background: rgba(7,11,46,.42); border: 1px solid rgba(255,255,255,.14);
+      font: 400 12.5px/1.75 var(--mono); color: rgba(255,255,255,.72); min-height: 98px; }
+    .log p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log .ok { color: var(--lime); }
+    .log .bad { color: #ff8cc4; }
+    .log .cur::after { content: "▍"; margin-left: 2px; animation: blink 1s steps(1) infinite; color: var(--lime); }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── the snapped lanyard + ID card ── */
+    .hang { position: relative; height: min(620px, 78svh); display: flex; justify-content: center; }
+    .strap { position: absolute; top: -120px; left: 50%; width: 30px; translate: -50% 0; height: 170px;
+      background: var(--lime); border: 2px solid var(--ink); border-top: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 86%, 78% 100%, 58% 90%, 38% 100%, 18% 91%, 0 98%); }
+    .strap::after { content: "ANIMESH CHANDRA · ANIMESH CHANDRA"; position: absolute; left: 50%; top: 8px; writing-mode: vertical-rl; translate: -50% 0;
+      font: 500 9px/1 var(--mono); letter-spacing: .3em; color: var(--ink); white-space: nowrap; }
+    .stub { position: absolute; left: 50%; top: -58px; width: 26px; height: 40px; translate: -50% 0; transform-origin: 50% 100%; rotate: -10deg; z-index: -1;
+      background: var(--lime); border: 2px solid var(--ink); border-bottom: 0;
+      clip-path: polygon(0 8%, 20% 0, 42% 10%, 62% 1%, 82% 9%, 100% 2%, 100% 100%, 0 100%); }
+    .card-wrap { position: absolute; top: 200px; left: 50%; translate: -50% 0; transform-origin: 50% -6px; animation: swing 4.2s var(--ease) infinite alternate; }
+    .card-wrap.drop { animation: drop 1.1s var(--spring) both, swing 4.2s var(--ease) 1.1s infinite alternate; }
+    @keyframes drop { from { transform: translateY(-120vh) rotate(-20deg); } to { transform: translateY(0) rotate(7deg); } }
+    @keyframes swing { from { transform: rotate(7deg); } to { transform: rotate(-4deg); } }
+    .clip { position: absolute; left: 50%; top: -22px; translate: -50% 0; width: 46px; height: 30px; border-radius: 10px; background: #2a2a2a; border: 2px solid var(--ink); }
+    .clip::after { content: ""; position: absolute; left: 50%; top: -14px; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; border: 4px solid #2a2a2a; border-bottom-color: transparent; }
+    .card { position: relative; width: clamp(240px, 22vw, 292px); padding: 18px 18px 16px; border-radius: 22px; background: #fff; color: var(--ink);
+      border: 2px solid var(--ink); box-shadow: 0 6px 0 0 var(--ink), 0 40px 60px -24px rgba(7,11,46,.6); cursor: grab; user-select: none; }
+    .card:active { cursor: grabbing; }
+    .slot { width: 58px; height: 10px; margin: 0 auto 14px; border-radius: 99px; background: var(--brand); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25); }
+    .photo { position: relative; aspect-ratio: 1 / .94; border-radius: 14px; overflow: hidden; background: #dde3ff;
+      box-shadow: 0 0 0 1px rgba(47,91,234,.08), 0 1px 2px rgba(20,40,90,.04), 0 12px 24px -16px rgba(20,40,90,.22); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
+    /* "no signal" static + rolling scanline over the photo */
+    .photo::before { content: ""; position: absolute; inset: 0; z-index: 1; mix-blend-mode: multiply; opacity: .55;
+      background: repeating-linear-gradient(0deg, rgba(31,61,255,.0) 0 2px, rgba(31,61,255,.22) 2px 3px); }
+    .photo::after { content: ""; position: absolute; left: 0; right: 0; height: 26%; z-index: 2; top: -30%;
+      background: linear-gradient(transparent, rgba(200,245,96,.35), transparent); animation: scan 2.6s linear infinite; }
+    @keyframes scan { to { top: 110%; } }
+    .code { position: absolute; z-index: 3; left: 10px; bottom: 10px; padding: 6px 10px 5px; border-radius: 10px; background: var(--lime); color: var(--ink);
+      border: 2px solid var(--ink); font: 800 30px/1 var(--display); letter-spacing: -.04em; rotate: -4deg; box-shadow: 0 3px 0 0 var(--ink); }
+    .name { margin-top: 14px; font: 720 22px/1.05 var(--display); letter-spacing: -.03em; }
+    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 8px; font: 500 9.5px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .row span:first-child { color: var(--brand); }
+    .barcode { margin-top: 12px; height: 26px; border-radius: 3px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px); }
+    .pull { position: absolute; left: 50%; bottom: 6px; translate: -50% 0; font: 500 11px/1 var(--mono); letter-spacing: .14em; color: rgba(255,255,255,.6); white-space: nowrap; }
+
+    /* stickers stuck on the mat */
+    .stk { position: absolute; z-index: 1; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 999px;
+      box-shadow: 0 4px 0 0 var(--ink); font: 800 16px/1 var(--display); letter-spacing: -.02em; color: var(--ink); pointer-events: none; }
+    .stk.a { background: var(--lime); right: 6%; bottom: 13%; rotate: 8deg; }
+    .stk.b { background: var(--pink); color: #fff; left: 58%; top: 16%; rotate: -10deg; font: 500 12px/1 var(--mono); letter-spacing: .08em; height: 32px; }
+    .stk.c { background: #fff; left: 4%; bottom: 6%; rotate: -5deg; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 20px; }
+
+    /* states: only the matching copy shows */
+    [data-for] { display: none; }
+    html[data-state="404"] [data-for~="404"], html[data-state="offline"] [data-for~="offline"],
+    html[data-state="slow"] [data-for~="slow"], html[data-state="server"] [data-for~="server"] { display: revert; }
+    .actions [data-for] { display: none; }
+    html[data-state="404"] .actions [data-for~="404"], html[data-state="offline"] .actions [data-for~="offline"],
+    html[data-state="slow"] .actions [data-for~="slow"], html[data-state="server"] .actions [data-for~="server"] { display: inline-flex; }
+
+    /* entrance */
+    .in { opacity: 0; translate: 0 18px; animation: rise .8s var(--ease) forwards; }
+    .in:nth-child(2) { animation-delay: .08s; } .in:nth-child(3) { animation-delay: .16s; } .in:nth-child(4) { animation-delay: .24s; } .in:nth-child(5) { animation-delay: .32s; }
+    @keyframes rise { to { opacity: 1; translate: 0 0; } }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; padding-top: 0; gap: 4px; min-height: 0; }
+      .hang { order: -1; height: 470px; }
+      .strap { display: none; }
+      .card-wrap { top: 78px; }
+      .card { width: 230px; }
+      .pull { display: none; }
+      .stk.b { left: auto; right: 6%; top: 112px; }
+      .stk.a { bottom: auto; top: 430px; right: 5%; }
+      .stk.c { display: none; }
+      .log { min-height: 0; }
+    }
+    @media (max-width: 480px) {
+      .bar { padding-top: 18px; }
+      .status { font-size: 10px; padding: 0 10px; }
+      .hang { height: 420px; }
+      .card { width: 208px; }
+      .card-wrap { top: 70px; left: 46%; }
+      .stk.b { top: 96px; right: 4%; }
+      .stk.a { display: none; }
+      .btn { height: 48px; padding: 0 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .in { opacity: 1; translate: none; }
+      .card-wrap { transform: rotate(5deg); }
+    }
+  </style>
+  <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
+</head>
+<body>
+  <div class="rulers" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="logo" href="/" aria-label="Animesh Chandra, home"><i>AC</i>Animesh C</a>
+    <span class="status" role="status">
+      <b aria-hidden="true"></b>
+      <span data-for="404">error 404</span>
+      <span data-for="offline">offline</span>
+      <span data-for="slow">slow network</span>
+      <span data-for="server">error 500</span>
+    </span>
+  </header>
+
+  <span class="stk b" aria-hidden="true"><span data-for="404">lost &amp; found</span><span data-for="offline">no bars</span><span data-for="slow">loading…</span><span data-for="server">oops</span></span>
+  <span class="stk a" aria-hidden="true">brb ✦</span>
+  <span class="stk c" aria-hidden="true">still designing</span>
+
+  <main>
+    <section>
+      <p class="eyebrow in">
+        <span data-for="404">page not found</span>
+        <span data-for="offline">no connection</span>
+        <span data-for="slow">taking longer than usual</span>
+        <span data-for="server">something broke</span>
+      </p>
+      <h1 class="in">
+        <span data-for="404">This page <span class="serif">wandered off.</span></span>
+        <span data-for="offline">You're offline. <span class="serif">I'm still here.</span></span>
+        <span data-for="slow">Still loading. <span class="serif">Hang tight.</span></span>
+        <span data-for="server">Something snapped <span class="serif">on my side.</span></span>
+      </h1>
+      <p class="sub in">
+        <span data-for="404">The link may be old, or the page moved. Everything else is right where you left it.</span>
+        <span data-for="offline">Your connection dropped somewhere along the way. This page reloads by itself the moment you're back online.</span>
+        <span data-for="slow">The network is crawling today. I'm retrying in the background, so you don't have to.</span>
+        <span data-for="server">It's not you, it's the server. Give it a few seconds and try again.</span>
+      </p>
+      <div class="actions in">
+        <a class="btn lime" href="/" data-for="404">Back to home <span class="arr">→</span></a>
+        <a class="btn" href="/work" data-for="404">See my work</a>
+        <button class="btn lime" type="button" data-retry data-for="offline slow server"><span class="ic">↻</span> Try again</button>
+        <a class="btn" href="/" data-for="offline slow server">Back to home</a>
+      </div>
+      <div class="log in" aria-live="polite" data-log></div>
+    </section>
+
+    <div class="hang" aria-hidden="true">
+      <span class="strap"></span>
+      <div class="card-wrap drop" data-card>
+        <span class="stub"></span>
+        <span class="clip"></span>
+        <div class="card">
+          <div class="slot"></div>
+          <div class="photo">
+            <img src="/img/card-dbe595f4.webp" alt="" width="400" height="376" decoding="async" onerror="this.remove()" />
+            <span class="code"><span data-for="404">404</span><span data-for="offline">OFF</span><span data-for="slow">…</span><span data-for="server">500</span></span>
+          </div>
+          <p class="name">Animesh Chandra</p>
+          <p class="row"><span>visitor pass ·<br />signal lost</span><span>gurugram</span></p>
+          <div class="barcode"></div>
+        </div>
+      </div>
+      <span class="pull">( the lanyard snapped )</span>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    var root = document.documentElement;
+    // the browser knows we're offline even if the server sent the 404 copy
+    if (navigator.onLine === false && root.dataset.state !== "offline") root.dataset.state = "offline";
+    var state = root.dataset.state;
+
+    /* terminal ticker */
+    var log = document.querySelector("[data-log]");
+    var host = location.host || "animesh-chandra.vercel.app";
+    function line(html, cls) {
+      var p = document.createElement("p"); p.innerHTML = html; if (cls) p.className = cls;
+      var cur = log.querySelector(".cur"); if (cur) cur.classList.remove("cur");
+      p.classList.add("cur"); log.appendChild(p);
+      while (log.children.length > 4) log.removeChild(log.firstChild);
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    var path = esc(decodeURIComponent(location.pathname));
+    var script = {
+      "404": [["› GET " + path], ['› <span class="bad">404</span> · not on this site'], ["› checking the usual places…"], ['› <span class="ok">home, work, about</span> are all fine ✓']],
+      offline: [["› ping " + host], ['› <span class="bad">no reply</span> · you seem to be offline'], ["› watching for your connection…"]],
+      slow: [["› GET " + path], ['› <span class="bad">still waiting</span> · network is slow'], ["› retrying in the background…"]],
+      server: [["› GET " + path], ['› <span class="bad">500</span> · the server tripped'], ["› retrying in the background…"]]
+    }[state] || [];
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    script.forEach(function (l, i) { setTimeout(function () { line(l[0]); }, reduce ? 0 : 500 + i * 700); });
+
+    /* retrying: reload as soon as the site answers again */
+    function tryAgain(manual) {
+      if (manual) line("› retrying now…");
+      if (navigator.onLine === false) { if (manual) line('› <span class="bad">still offline</span> · check your Wi-Fi or data'); return; }
+      var target = state === "404" ? "/" : location.href;
+      fetch(target, { method: "HEAD", cache: "no-store" }).then(function (r) {
+        if (r.ok) { line('› <span class="ok">back online ✓</span> · reloading'); setTimeout(function () { location.reload(); }, 600); }
+        else if (manual) line('› <span class="bad">' + r.status + '</span> · not yet, trying again soon');
+      }).catch(function () { if (manual) line('› <span class="bad">no reply</span> · trying again soon'); });
+    }
+    var btn = document.querySelector("[data-retry]");
+    if (btn) btn.addEventListener("click", function () { tryAgain(true); });
+    if (state !== "404") {
+      addEventListener("online", function () { line('› <span class="ok">connection is back</span>'); tryAgain(false); });
+      var n = 0, tick = setInterval(function () { if (++n > 40) clearInterval(tick); tryAgain(false); }, state === "offline" ? 4000 : 6000);
+    }
+
+    /* the card: give it a flick and it spins on the broken lanyard */
+    var wrap = document.querySelector("[data-card]");
+    var spins = 0;
+    wrap.addEventListener("pointerdown", function () {
+      if (reduce) return;
+      spins++;
+      wrap.animate([{ transform: "rotate(7deg)" }, { transform: "rotate(-26deg)" }, { transform: "rotate(18deg)" }, { transform: "rotate(-8deg)" }, { transform: "rotate(7deg)" }],
+        { duration: 1400, easing: "cubic-bezier(.3,1.5,.5,1)" });
+      if (spins === 3) line('› <span class="ok">ok ok, I\'ll fix it</span> 🙂');
+    });
+  })();
+  </script>
+</body>
+</html>
