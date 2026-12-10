@@ -7,7 +7,7 @@
     footerName: "Animesh C",
     email: "animeshc871@gmail.com",
     linkedin: "https://www.linkedin.com/in/animesh-chandra-45b0651a8",
-    resume: "https://drive.google.com/file/d/1HTcobWKXWYX0NOkeEn69kQ4-WoP2hIgC/view",
+    resume: "/resume.pdf",
     timeZone: "Asia/Kolkata",
   };
   const $ = (s, el = document) => el.querySelector(s);
