@@ -17,7 +17,7 @@
   font-stretch: 100%;
   font-display: swap;
   src: url(/fonts/bricolagegrotesque-25428a8d.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B8, U+20BA-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
 @font-face {
@@ -47,7 +47,7 @@
   font-stretch: 100%;
   font-display: swap;
   src: url(/fonts/bricolagegrotesque-25428a8d.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B8, U+20BA-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
 @font-face {
@@ -77,7 +77,7 @@
   font-stretch: 100%;
   font-display: swap;
   src: url(/fonts/bricolagegrotesque-25428a8d.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B8, U+20BA-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
 @font-face {
@@ -89,6 +89,8 @@
   src: url(/fonts/bricolagegrotesque-0a5ff3ae.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* ₹ only: a 1.3 KB cut of Bricolage, so pages never fetch the 30 KB latin-ext file for one symbol */
+@font-face { font-family: 'Bricolage Rupee'; font-weight: 400 800; font-display: swap; src: url(data:font/woff2;base64,d09GMgABAAAAAAVAABIAAAAACuAAAATYAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKj9IVkFSYD9NVkFSUgZgP1NUQVSCAgA0L4EMEQgKgQiBFDCCWAE2AiQDCAsGAAQgBYd6ByAbrQlRlE7Owyi+KuDJ0OiGULESitXbGhNxQKhgf18XaneGatiJt8UVRJw1lJcIIv/iq+55K3z6LGW2MkARlN7Ot/m7c65kUuL/G+6vPYC/QDhco5o1REOx2cbMPhFht18gpgADCyTVVOMGzrnofiQdz00XumAB0TVpkXrD6zppJCslkuL8t2ot7fX9z4PcvwfN4A3gPgVREoBPjMsLFVSxKEnoyFR0Ku4jHNtmIirNPoUKwRo5hoiEPPbYswq0TXcArrdBPA9WVDAKCLQtQGYOKmXrsL3xDOyjafx4xgN2Cd7bFVjOnPKKV2jOvXz+8iQKQq40m/1xyCBAU5q+scABII45iMZlWGjvWSDmNX/vf6HKpQphkTwvdwJsasop9oDiALJTr1VVyopOWXvGs+B19sv1Cstt/y/VOXEJAnKYD5htUwhNBeNtYzFzRx4lnkMcvTADUxx9IINhSDMpGHklVQ0Jrt27yl0e85L3BERbF8fQ0Td0TTb0zGfoW8owsJE01HYPGeP0/ZMo3mFVLIayOKMWl5AvAB31+NcxNHKnrU2QtcpsUfIMLfPCsAWzUY0NZt/REfbtDoSzhuak8ZZ1zzYObGCvu1k43RjwS5lN1yAiCvp4h6gcdSxGNVxCdfwrb6hzJ2riBbGVTJ8cYtRgHyMVi1kCsCIQwNstC1QLvR2ue+i5djs65z/9/MNx6kP33XVXO7b39OKDTnnghY/W8/XxxzMKQ9izT3qmjv248/+F8NV07/VL71/wcOKdv13amP+FXPCnradNnrzl7wbTait/bzift87jzOnzadv/bf/+Rad9cBoQSDDV3Afg5lOK6VrHK7D3wSvsZfDKZfqrha9LmomipjbqMv2m4XlFMDI8dUpmsFjkFs9UwHxTi5dnsYAQ4ykNkhr6HNw7ydV9VPB//3vbN9TpS17pftk17ntE2VyGdFLFp9IFoSybrtUTgFo2zTdq/oaqo+iZAhC325jMtizkD1sMnDff7uKJhDeQ8JiW49SRBUWRbR0FSJ5fn++cH4sPvK7ShKRNgiDOQ2XNCrPMwStZgbt4IViv3xpVbljnhmnoYxFKkThKoLhxWNdUxchmAEYdSu/8ciRFUyiCJInipnjoTCCs83+frO85WO0/opTf4MveprfDd1/v9cfoi+GhautyPKAuQfBH4Hsjwj5HgKTcMncg64qpINKBlu1rEb5mJTAlyLyoWngDjjWs59Oa+tG0Fjtk4tYK5LWQDrPUrZXXxgWTO8fW0M2p1tTOBazF+JK8IlpvS628KuoJtIW1YdiqtamZh1hbxlbgbaYzeMehC9ClK9CjG9CnOzCgBzCkJ553nI18wbo4vDMCFo2BERASghDyGAMELzS7hzPRQQcINXGw0ys6IpEsjVGul8c9oRFjcL0igqzmKownstLSorFYr6RLQ3wquU560wQ7WgS4Q+kdZ7S6fQ5G3rHXwohvxwJOewUd3m9ZX7aFJuV8FgFFg0Si2HjkxWXZylYbCvVqA8WIMBF7eIbg0bQhjMP/d0U1JA0LDR0djb6BY2ZKNBJiMUCxGGp0603hYUEnR7ScfG6gZPBjRBwjqw+nU+rFkaW2O2Ggz0bJVK5jii1LmtV6tFDQJ8IyPSFJxyjpmTUmKL2RcxJHMP2giXlgxDIU) format('woff2'); unicode-range: U+20B9; }
 /* latin-ext */
 @font-face {
   font-family: 'Instrument Serif';
@@ -337,7 +339,7 @@
   --line: #e8e8e4;
   --lime: #c8f560;
 
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --display: "Bricolage Rupee", "Bricolage Grotesque", system-ui, sans-serif;
   --body: "Poppins", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --hand: "Reenie Beanie", cursive;
@@ -776,6 +778,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .pass-back {
   position: absolute; inset: 0; transform: rotateY(180deg);
   background: var(--grain) var(--ink); color: #fff;
+  display: flex; flex-direction: column; /* hint sits under the links, never on top of them */
 }
 .pass-slot { display: block; width: 60px; height: 10px; margin: -12px auto 14px; border-radius: 999px; background: var(--brand); border: 2px solid var(--ink); }
 .pass-back .pass-slot { background: var(--brand); }
@@ -798,12 +801,13 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 .pass-bars i { flex: 1; background: var(--ink); border-radius: 2px; }
 .pass-bars i:nth-child(3n) { flex: .35; }
 .pass-bars i:nth-child(4n+1) { flex: .7; }
-.pass-hello { font-family: var(--display); font-weight: 720; font-size: 48px; letter-spacing: -.02em; color: var(--lime); margin: 22px 0 14px; }
-.pass-link { display: block; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.18); }
+.pass-hello { font-family: var(--display); font-weight: 720; font-size: 46px; line-height: 1.05; letter-spacing: -.02em; color: var(--lime); margin: 16px 0 10px; }
+.pass-link { display: block; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.18); }
 .pass-link small { display: block; font-size: 10px; letter-spacing: .12em; color: rgba(255,255,255,.55); }
 .pass-link span { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; transition: color .2s; }
+.pass-link span[data-email] { font-size: 14px; letter-spacing: -.01em; white-space: nowrap; } /* the address stays on one line */
 .pass-link:hover span { color: var(--lime); }
-.pass-foot { position: absolute; left: 18px; bottom: 16px; font-size: 10px; letter-spacing: .12em; color: rgba(255,255,255,.45); }
+.pass-foot { margin-top: auto; padding-top: 8px; font-size: 10px; letter-spacing: .12em; color: rgba(255,255,255,.45); }
 .lanyard-hint { margin-top: 22px; text-align: center; font-size: 11px; letter-spacing: .12em; color: rgba(255,255,255,.75); pointer-events: none; }
 
 /* ───────── Hero portrait: dots + things that drop on as you scroll ───────── */
@@ -1586,5 +1590,5 @@ p, li, .sub, .section-note { text-wrap: pretty; }
 /* FAQ questions one weight lighter (600 instead of 720). Same variable font file as the site's Bricolage,
    declared with a weight range under its own name so nothing else on the site changes. */
 @font-face { font-family: 'Bricolage FAQ'; font-weight: 400 800; font-display: swap; src: url(/fonts/bricolagegrotesque-0a5ff3ae.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Bricolage FAQ'; font-weight: 400 800; font-display: swap; src: url(/fonts/bricolagegrotesque-25428a8d.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bricolage FAQ'; font-weight: 400 800; font-display: swap; src: url(/fonts/bricolagegrotesque-25428a8d.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B8, U+20BA-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 .faq-q { font-family: 'Bricolage FAQ', var(--display); font-weight: 600; }
