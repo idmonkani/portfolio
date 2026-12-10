@@ -1357,7 +1357,7 @@ p, li, .sub, .section-note { text-wrap: pretty; }
 @media (min-width: 1001px) {
   .s-stanza   { --x: 7.5%;  --y: 12.3%; }
   .s-years    { --x: 59.5%; --y: 14.2%; }
-  .s-consumer { --x: 5.3%;  --y: 71.5%; }
+  .s-consumer { --x: 5.3%;  --y: 76.5%; }
   .s-thinker  { --x: 28.2%; --y: 81.8%; }
   .s-sustech  { --x: 44.3%; --y: 69.6%; }
   .s-hygge    { --x: 65.4%; --y: 75.8%; }

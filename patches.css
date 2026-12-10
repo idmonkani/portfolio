@@ -1,5 +1,5 @@
 /* Woven patch artwork: WebP files in /img/patches/ (loaded after first paint, preloaded in index.html). */
-.pimg-consumer { --img: url("/img/patches/consumer-273ec4be.webp"); aspect-ratio: 560 / 355; }
+.pimg-consumer { --img: url("/img/patches/consumer-62af824a.webp"); aspect-ratio: 560 / 259; }
 .pimg-years { --img: url("/img/patches/years-acb4ed1f.webp"); aspect-ratio: 560 / 557; }
 .pimg-nid { --img: url("/img/patches/nid-d5dd614c.webp"); aspect-ratio: 407 / 560; }
 .pimg-thinker { --img: url("/img/patches/thinker-12510497.webp"); aspect-ratio: 560 / 453; }
