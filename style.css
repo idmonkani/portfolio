@@ -779,12 +779,14 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 }
 .pass-slot { display: block; width: 60px; height: 10px; margin: -12px auto 14px; border-radius: 999px; background: var(--brand); border: 2px solid var(--ink); }
 .pass-back .pass-slot { background: var(--brand); }
-.pass-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; font-size: 10px; letter-spacing: .08em; }
+.pass-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-size: 10px; letter-spacing: .08em; }
 .pass-photo {
   position: relative; margin: 12px 0 14px; aspect-ratio: 1 / .92; overflow: hidden;
   border-radius: 14px; border: 2px solid var(--ink); background: #dde3ff;
 }
 .pass-photo canvas, .pass-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* front: no top row, the photo takes its space (card height unchanged) */
+.pass-front .pass-photo { margin-top: 0; aspect-ratio: auto; height: calc((var(--bw) - 40px) * .92 + 33px); }
 .pass-img { object-fit: cover; object-position: 50% 20%; display: block; -webkit-user-drag: none; user-select: none; pointer-events: none; }
 .pass-tag {
   position: absolute; right: 10px; top: 10px; rotate: 6deg;
