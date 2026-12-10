@@ -41,7 +41,7 @@ function fitGiant() {
   giant.style.width = "";
   const ps = getComputedStyle(giant.parentElement);
   const w = giant.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - 4;
-  giant.style.fontSize = Math.min(250, (96 * w) / natural) + "px";
+  giant.style.fontSize = Math.min(250, (96 * w * (matchMedia("(max-width: 600px)").matches ? 0.78 : 1)) / natural) + "px";
 }
 fitGiant();
 addEventListener("resize", fitGiant);
