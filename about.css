@@ -334,46 +334,6 @@
 @keyframes wallLight { from { background-position: 0% 0, 0 0, 0 0; } to { background-position: 30% 0, 0 0, 0 0; } }
 @media (prefers-reduced-motion: reduce) { .wall::before { animation: none; } }
 
-/* ───────── FAQ ───────── */
-.ab-faq { padding-top: clamp(72px, 8vw, 112px); }
-.faq { display: grid; gap: clamp(20px, 2.2vw, 28px); }
-.faq-item { --fx: clamp(14px, 1.5vw, 20px); background: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow); transition: box-shadow .25s var(--spring), translate .25s var(--spring); }
-.faq-item:hover { translate: 0 -2px; box-shadow: 0 6px 0 0 var(--ink); }
-.faq-item[open] { box-shadow: 0 6px 0 0 var(--brand); border-color: var(--brand); }
-.faq-item summary {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
-  padding: clamp(10px, 1vw, 13px) var(--fx); cursor: pointer; list-style: none;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-n {
-  /* outlined number drawn with a ring of shadows, not text-stroke: the display font's
-     glyphs are built from overlapping shapes, so a stroke traced lines through them */
-  --oc: var(--g); --ow: 1.5px;
-  width: 52px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; letter-spacing: 0;
-  color: #fff; font-variant-numeric: tabular-nums; transition: color .3s;
-  text-shadow:
-    var(--ow) 0 0 var(--oc), calc(var(--ow) * -1) 0 0 var(--oc), 0 var(--ow) 0 var(--oc), 0 calc(var(--ow) * -1) 0 var(--oc),
-    calc(var(--ow) * .7) calc(var(--ow) * .7) 0 var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * .7) 0 var(--oc),
-    calc(var(--ow) * .7) calc(var(--ow) * -.7) 0 var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * -.7) 0 var(--oc);
-}
-.faq-item:hover .faq-n { --oc: var(--ink); }
-.faq-item[open] .faq-n { color: var(--brand); --oc: var(--brand); }
-.faq-q { font-family: var(--display); font-weight: 650; font-size: clamp(17px, 1.6vw, 21px); letter-spacing: -.01em; line-height: 1.25; }
-.faq-ico { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); transition: rotate .4s var(--spring), background .2s; }
-.faq-ico::before, .faq-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; translate: -50% -50%; background: #fff; border-radius: 2px; }
-.faq-ico::after { rotate: 90deg; }
-.faq-item[open] .faq-ico { rotate: 135deg; background: var(--brand); }
-.faq-a { padding: 0 var(--fx) 22px calc(var(--fx) + 18px + 52px); color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 760px; }
-.faq-item::details-content { block-size: 0; overflow: clip; transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
-.faq-item[open]::details-content { block-size: auto; }
-:root { interpolate-size: allow-keywords; }
-@media (max-width: 720px) {
-  .faq-item summary { gap: 12px; padding: 9px 12px; }
-  .faq-n { width: 38px; font-size: 24px; --ow: 1.2px; }
-  .faq-a { padding: 0 12px 18px; font-size: 15px; }
-  .faq-ico { width: 26px; height: 26px; }
-}
-
 /* ───────── Responsive ───────── */
 @media (max-width: 1240px) { .wall-hint { display: none; } }
 @media (max-width: 1000px) {
@@ -421,25 +381,6 @@
 .ab-portrait-img { border-radius: 12px; }
 .chip { border-radius: 999px; }
 .wall-desk { border-radius: 28px; }
-
-/* ───────── FAQ: crisper, sleeker cards ───────── */
-.faq { gap: clamp(16px, 1.8vw, 24px); }
-.faq-item { border-width: 1.5px; border-radius: 16px; box-shadow: 0 3px 0 0 var(--ink); }
-.faq-item:hover { translate: 0 -1px; box-shadow: 0 4px 0 0 var(--ink); }
-.faq-item[open] { box-shadow: 0 4px 0 0 var(--brand); }
-/* crisp outline, same method as the Good at numbers: a real stroke under a white fill */
-.faq-n {
-  --ow: 1.1px; font-weight: 750; text-shadow: none;
-  -webkit-text-stroke: calc(var(--ow) * 2) var(--oc); paint-order: stroke fill;
-  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  transition: color .3s, -webkit-text-stroke-color .3s;
-}
-@media (max-width: 720px) { .faq-n { --ow: 1px; } }
-/* Firefox ignores paint-order on HTML text: keep the shadow ring there */
-@supports (-moz-appearance: none) {
-  .faq-n { -webkit-text-stroke: 0; text-shadow: var(--ow) 0 var(--oc), calc(var(--ow) * -1) 0 var(--oc), 0 var(--ow) var(--oc), 0 calc(var(--ow) * -1) var(--oc), calc(var(--ow) * .7) calc(var(--ow) * .7) var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * .7) var(--oc), calc(var(--ow) * .7) calc(var(--ow) * -.7) var(--oc), calc(var(--ow) * -.7) calc(var(--ow) * -.7) var(--oc); }
-  .faq-item[open] .faq-n { text-shadow: none; }
-}
 
 /* crisp header: smaller, tighter, two lines on desktop */
 .ab-title { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; }
@@ -489,5 +430,5 @@
   .skills .chip { height: 30px; padding: 0 12px; font-size: 12.5px; }
   .sk-chips { gap: 6px; }
 }
-.ab-title, .ab-lead, .faq-q, .wk-h { text-wrap: balance; }
+.ab-title, .ab-lead, .wk-h { text-wrap: balance; }
 .ab-portrait { padding-bottom: 30px; }
