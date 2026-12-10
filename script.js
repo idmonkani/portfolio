@@ -54,17 +54,19 @@ const io = new IntersectionObserver(
 );
 $$(".reveal").forEach((el) => io.observe(el));
 
-/* ── Active nav link ── */
+/* ── Active nav link: Home stays selected; Contact only once the footer is reached ── */
 const navLinks = $$(".nav a");
-const sectionIO = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      navLinks.forEach((a) => a.classList.toggle("is-active", (a.dataset.section ? "#" + a.dataset.section : a.getAttribute("href")) === "#" + e.target.id));
-    }),
-  { rootMargin: "-45% 0px -50% 0px" }
-);
-$$("section[id], footer[id]").forEach((s) => sectionIO.observe(s));
+const navHome = navLinks.find((a) => a.classList.contains("is-active")) || navLinks[0];
+const navContact = navLinks.find((a) => a.getAttribute("href") === "#contact");
+const navFooter = $("footer#contact");
+function setNav() {
+  const atFooter = navFooter && navFooter.getBoundingClientRect().top < innerHeight * 0.6;
+  const on = atFooter && navContact ? navContact : navHome;
+  navLinks.forEach((a) => a.classList.toggle("is-active", a === on));
+}
+addEventListener("scroll", setNav, { passive: true });
+addEventListener("resize", setNav);
+setNav();
 
 /* ── Copy email ── */
 const toast = $("[data-toast]");

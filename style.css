@@ -1513,3 +1513,13 @@ p, li, .sub, .section-note { text-wrap: pretty; }
   .web-tag { top: 56px; right: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .web-card, .web-shot img, .web-go, .web-bar i { transition: none; } }
+
+/* 5-tab nav on small phones */
+@media (max-width: 430px) { .nav a { padding: 0 9px; font-size: 13px; } }
+@media (max-width: 360px) { .nav a { padding: 0 7px; font-size: 12.5px; } }
+
+/* compact navbar (desktop + tablet) */
+@media (min-width: 721px) {
+  .header .nav { height: 46px; padding: 4px; gap: 2px; }
+  .header .nav a { padding: 0 16px; font-size: 14.5px; }
+}
