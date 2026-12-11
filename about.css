@@ -245,7 +245,7 @@
 }
 /* folders: a back sheet with a rounded tab, mini polaroids peeking out, and a glossy front pocket */
 .folder {
-  position: relative; width: clamp(180px, 18vw, 244px); height: clamp(136px, 12.6vw, 172px);
+  position: relative; width: clamp(150px, 16vw, 224px); height: clamp(120px, 11.6vw, 160px);
   padding: 0; background: none; border: 0; text-align: left; color: #fff;
   filter: drop-shadow(0 12px 16px rgba(5,12,70,.38)) drop-shadow(0 2px 2px rgba(5,12,70,.25));
   transition: translate .45s var(--spring), filter .3s;
@@ -279,14 +279,14 @@
 .folder-name { font-family: var(--display); font-weight: 720; font-size: clamp(18px, 1.7vw, 23px); letter-spacing: -.02em; line-height: 1; text-shadow: 0 1px 0 rgba(0,0,0,.18); }
 .folder-count { font-size: 11px; color: rgba(255,255,255,.88); }
 .f-deco { position: absolute; inset: 0; pointer-events: none; }
-/* Personal: polka dots + a taped note */
+/* People: polka dots + a taped note */
 .f-personal { background: radial-gradient(rgba(255,255,255,.22) 1.3px, transparent 1.8px) 0 0 / 13px 13px; }
 .f-note {
   position: absolute; right: 12px; top: 11px; padding: 1px 9px 2px; rotate: -5deg;
   font: 400 21px/1 var(--hand); color: var(--ink); background: var(--lime); border-radius: 3px;
   box-shadow: 0 2px 4px rgba(0,0,0,.2);
 }
-/* Professional: the cutting-mat grid with ruler ticks */
+/* Places: map grid with a coordinate chip */
 .f-pro {
   background:
     linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px) 0 0 / 12px 7px repeat-x,
@@ -297,7 +297,18 @@
   position: absolute; right: 12px; top: 14px; padding: 4px 8px; border-radius: 6px;
   font: 500 9.5px/1 var(--mono); color: #fff; background: rgba(10,16,40,.75); letter-spacing: .02em;
 }
-/* Solitude: a quiet lo-fi waveform + a little moon */
+/* Food: a gingham tablecloth + a little plate */
+.f-food {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.2) 50%, transparent 0) 0 0 / 16px 16px,
+    linear-gradient(rgba(255,255,255,.2) 50%, transparent 0) 0 0 / 16px 16px;
+}
+.f-plate {
+  position: absolute; right: 13px; top: 11px; width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 6px, #f1ece2 6.5px 9px, #fff 9.5px);
+  box-shadow: 0 2px 4px rgba(0,0,0,.22);
+}
+/* Art: a lo-fi waveform + a little moon */
 .f-wave { position: absolute; left: 16px; right: 44px; top: 14px; height: 28px; display: flex; align-items: center; gap: 3px; }
 .f-wave i { flex: 1; height: var(--h); max-width: 3px; border-radius: 2px; background: rgba(255,255,255,.6); }
 .folder.is-open .f-wave i { animation: eq .9s ease-in-out infinite alternate; animation-delay: calc(var(--h) * -.03s); }
@@ -366,7 +377,7 @@
   .ab-facts > div { grid-template-columns: 96px 1fr; }
   .tile { min-height: 112px; font-size: 12px; }
   .chip { height: 34px; font-size: 13px; }
-  /* phone: two loose rows with one print tossed across the middle */
+  /* phone: two loose rows with one print tossed across the middle; the folders swipe sideways */
   .wall { --pw: 40vw; }
   .wall-line { height: 600px; }
   .pola:nth-child(1) { --x: 28%; --y: 3%;  --r: -7deg; }
@@ -374,14 +385,17 @@
   .pola:nth-child(3) { --x: 50%; --y: 34%; --r: -2deg; --z: 5; }
   .pola:nth-child(4) { --x: 27%; --y: 62%; --r: 5deg; }
   .pola:nth-child(5) { --x: 72%; --y: 65%; --r: -6deg; }
-  .wall-desk { gap: 10px; }
-  .wall-desk { padding: 40px 10px 30px; }
-  .folder { width: 31%; height: 108px; }
+  .wall-desk::-webkit-scrollbar { display: none; }
+  .wall-desk {
+    justify-content: flex-start; gap: 12px; padding: 50px 20px 30px;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .folder { flex: none; width: 42vw; height: 118px; scroll-snap-align: center; }
   .f-front { padding: 10px; border-radius: 14px; height: 66%; }
   .f-back, .f-back::before { border-radius: 14px 14px 14px 14px; }
   .folder-name { font-size: 14.5px; }
   .folder-count { font-size: 10.5px; }
-  .f-note, .f-chip, .f-moon, .f-wave { display: none; }
+  .f-note, .f-chip, .f-wave { display: none; }
   .folder.is-open .f-front::after { left: 10px; top: 8px; font-size: 9.5px; padding: 3px 7px; }
   .tile b { width: 60px; height: 60px; }
 }

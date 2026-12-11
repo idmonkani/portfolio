@@ -97,26 +97,45 @@
   /* ───────── Photo wall ─────────
      PLACEHOLDERS: swap each { cap, a, b } for { cap, src: "photos/xyz.jpg" } when the real photos arrive. */
   const SETS = {
-    personal: [
-      { cap: "family", a: "#ffd6a5", b: "#ff9f6e" },
-      { cap: "home", a: "#c8f560", b: "#7fcf4a" },
-      { cap: "friends", a: "#ffc2e2", b: "#ff7ab8" },
-      { cap: "on the road", a: "#a5d8ff", b: "#5c9dff" },
-      { cap: "weekends", a: "#fff3a6", b: "#ffcf4a" },
-    ],
-    professional: [
-      { cap: "the team", a: "#dfe4ff", b: "#8c9cff" },
-      { cap: "whiteboard", a: "#f5f5f3", b: "#c6c6c0" },
-      { cap: "launch day", a: "#c8f560", b: "#9ee23a" },
-      { cap: "user visits", a: "#ffe0c2", b: "#ffb27a" },
-      { cap: "desk setup", a: "#d9f2ff", b: "#7cc4ff" },
-    ],
-    solitude: [
-      { cap: "a few rounds with the bag", ph: "ph-sol-1" },
+    people: [
+      { cap: "family night out", ph: "ph-ppl-1" },
+      { cap: "the weekend crew", ph: "ph-ppl-2" },
+      { cap: "a little film photo", ph: "ph-ppl-3" },
+      { cap: "slow afternoons", ph: "ph-ppl-4" },
+      { cap: "all dressed up", ph: "ph-ppl-5" },
+      { cap: "the boys", ph: "ph-ppl-6" },
       { cap: "festive fits", ph: "ph-sol-2" },
-      { cap: "guitar and a Marshall", ph: "ph-sol-3" },
-      { cap: "at the Beatles Ashram", ph: "ph-sol-4" },
-      { cap: "gym evenings", ph: "ph-sol-5" },
+      { cap: "a few rounds with the bag", ph: "ph-sol-1" },
+    ],
+    places: [
+      { cap: "Taj Mahal, Agra", ph: "ph-place-1" },
+      { cap: "Hawa Mahal, Jaipur", ph: "ph-place-2" },
+      { cap: "Bangla Sahib at night", ph: "ph-place-3" },
+      { cap: "City Palace, Udaipur", ph: "ph-place-4" },
+      { cap: "the Beatles Ashram, Rishikesh", ph: "ph-place-5" },
+      { cap: "the city from up high", ph: "ph-place-6" },
+      { cap: "campus under big clouds", ph: "ph-place-7" },
+      { cap: "Qutub Minar, Delhi", ph: "ph-place-8" },
+    ],
+    food: [
+      { cap: "home cooked", ph: "ph-food-1" },
+      { cap: "a Vietnamese spread", ph: "ph-food-2" },
+      { cap: "cafe lunch", ph: "ph-food-3" },
+      { cap: "home cooked, round two", ph: "ph-food-4" },
+      { cap: "too pretty to eat", ph: "ph-food-5" },
+      { cap: "dinner, plated", ph: "ph-food-6" },
+      { cap: "grill night", ph: "ph-food-7" },
+      { cap: "a bowl of noodle soup", ph: "ph-food-8" },
+    ],
+    art: [
+      { cap: "pen and ink, no. 1", ph: "ph-art-1" },
+      { cap: "pen and ink, no. 2", ph: "ph-art-2" },
+      { cap: "pen and ink, no. 3", ph: "ph-art-3" },
+      { cap: "pen and ink, no. 4", ph: "ph-art-4" },
+      { cap: "pen and ink, no. 5", ph: "ph-art-5" },
+      { cap: "pen and ink, no. 6", ph: "ph-art-6" },
+      { cap: "pen and ink, no. 7", ph: "ph-art-7" },
+      { cap: "pen and ink, no. 8", ph: "ph-art-8" },
     ],
   };
   const wall = $("[data-wall]");
@@ -143,6 +162,41 @@
   const bump = (folder, delay) =>
     folder.animate([{ scale: 1 }, { scale: 1.07, offset: 0.4 }, { scale: 1 }], { duration: 420, delay, easing: "cubic-bezier(.3,1.4,.5,1)" });
 
+  /* where the prints land, by how many a folder holds (up to 8): [x %, y %, tilt°] on the wide mat.
+     On a phone they pair up in two loose columns, one row per pair, and the mat grows to fit. */
+  const SPREAD = {
+    1: [[50, 18, -3]],
+    2: [[34, 14, -6], [66, 30, 5]],
+    3: [[22, 12, -7], [50, 36, 4], [78, 8, -4]],
+    4: [[18, 10, -7], [40, 44, 5], [62, 8, -3], [82, 40, 6]],
+    5: [[15, 9, -8], [32, 42, 5], [50, 6, -2], [68, 39, 7], [85, 10, -5]],
+    6: [[12, 8, -7], [27, 44, 5], [43, 6, -3], [58, 46, 6], [73, 9, -5], [88, 42, 4]],
+    7: [[12, 4, -8], [37, 11, 5], [62, 2, -3], [87, 9, 6], [25, 50, 4], [50, 43, -6], [75, 52, 3]],
+    8: [[11, 3, -8], [35, 11, 5], [59, 1, -3], [83, 9, 7], [18, 51, 4], [42, 43, -6], [66, 53, 3], [89, 45, -5]],
+  };
+  const phoneMQ = matchMedia("(max-width: 720px)");
+  function lay(cards) {
+    const n = Math.min(cards.length, 8), phone = phoneMQ.matches;
+    const row = phone ? Math.round(innerWidth * 0.4 * 1.27) + 14 : 0;   // a print is ~1.27× as tall as it is wide
+    cards.forEach((c, i) => {
+      let x, y, r;
+      if (phone) {
+        const lone = i === n - 1 && n % 2;                               // an odd last print sits in the middle
+        x = lone ? 50 : i % 2 ? 72 : 28;
+        y = Math.floor(i / 2) * row + (i % 2 ? 26 : 6) + "px";
+        r = [-7, 6, 4, -5, -3, 6, 5, -4][i];
+      } else {
+        [x, y, r] = SPREAD[n][i];
+        y += "%";
+      }
+      c.style.setProperty("--x", x + "%");
+      c.style.setProperty("--y", y);
+      c.style.setProperty("--r", r + "deg");
+    });
+    line.style.height = phone ? Math.ceil(n / 2) * row + 40 + "px" : "";
+  }
+  phoneMQ.addEventListener?.("change", () => lay($$(".pola", line)));
+
   let current = null, busy = false, queued = null;
   function open(name, instant) {
     if (busy) { queued = name; return; }
@@ -153,11 +207,15 @@
       f.classList.toggle("is-open", on);
       f.setAttribute("aria-selected", String(on));
     });
+    // phone: the folders are a swipeable row; bring the picked one to the middle
+    const desk = folder.parentElement;
+    if (desk.scrollWidth > desk.clientWidth + 1)
+      desk.scrollTo({ left: folder.offsetLeft - (desk.clientWidth - folder.offsetWidth) / 2, behavior: instant || reduce ? "auto" : "smooth" });
     const old = $$(".pola", line);
     const prev = folders.find((f) => f.dataset.folder === current);
     const fresh = SETS[name].map(polaroid);
     current = name;
-    if (instant || reduce) { old.forEach((o) => o.remove()); fresh.forEach((n) => line.appendChild(n)); return; }
+    if (instant || reduce) { old.forEach((o) => o.remove()); lay(fresh); fresh.forEach((n) => line.appendChild(n)); return; }
 
     busy = true;
     // 1 · the spread gathers up and slides back into the folder it came from
@@ -176,6 +234,7 @@
     if (prev && old.length) bump(prev, 380);
     Promise.all(outs).then(() => {
       old.forEach((o) => o.remove());
+      lay(fresh);
       fresh.forEach((n) => line.appendChild(n));
       bump(folder, 0);
       // 2 · a deck rises out of the folder, fans open, then each print is dealt along an arc
@@ -185,7 +244,7 @@
       let end = 0;
       order.forEach((n, k) => {
         const [dx, dy] = toFolder(n, folder), r = deg(n);
-        const fan = (fresh.indexOf(n) - 2) * 9, s = r >= 0 ? 1 : -1;
+        const fan = (fresh.indexOf(n) - (fresh.length - 1) / 2) * 9, s = r >= 0 ? 1 : -1;
         const delay = 120 + k * 130, dur = 1250;
         end = Math.max(end, delay + dur);
         n.animate(
@@ -209,11 +268,11 @@
     window.acFx?.tick?.();
   }
   folders.forEach((f) => f.addEventListener("click", () => open(f.dataset.folder)));
-  // first visit: deal the Personal set the moment the mat comes into view
-  if (reduce || !("IntersectionObserver" in window)) open("personal", true);
+  // first visit: deal the People set the moment the mat comes into view
+  if (reduce || !("IntersectionObserver" in window)) open("people", true);
   else {
     const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => open("personal"), 250); }
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => open("people"), 250); }
     }, { threshold: 0.35 });
     io.observe(line);
   }
