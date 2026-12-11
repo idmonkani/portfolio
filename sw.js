@@ -21,6 +21,11 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (e) => {
+  // Only page navigations need this worker. Everything else (fonts, images, CSS, JS) goes straight
+  // to the network, so a worker the browser has put to sleep can never hold up a page's files.
+  if (e.addRoutes) {
+    try { e.addRoutes([{ condition: { requestMode: "navigate" }, source: "fetch-event" }, { condition: { urlPattern: new URLPattern({}) }, source: "network" }]); } catch (_) {}
+  }
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     // the page itself: kept as plain text (Vercel may redirect /404.html → /404, or answer 404)
