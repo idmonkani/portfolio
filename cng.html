@@ -59,6 +59,16 @@
       transition: opacity .4s var(--ease);
     }
     .case-frame.ready .case-load { opacity: 0; pointer-events: none; }
+    /* tap-to-play: the heavy video player only loads when someone asks for it */
+    .case-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--poster-bg); cursor: pointer; display: grid; place-items: center; font: inherit; color: inherit; }
+    .case-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--fit, contain); object-position: var(--pos, center); }
+    .case-play .pill { position: relative; gap: 10px; }
+    .case-play .pill svg { width: 14px; height: 14px; fill: currentColor; } .case-play .pill svg [fill=none] { fill: none; }
+    .case-play:hover .pill { transform: translateY(-2px); box-shadow: 0 6px 0 0 var(--ink); }
+    .case-play:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+    .case-frame.playing .case-play { cursor: progress; }
+    .case-play { z-index: 1; transition: opacity .45s var(--ease); }
+    .case-frame.ready .case-play { opacity: 0; pointer-events: none; }
     @media (max-width: 520px) {
       .case-bar { padding: 10px 12px 12px; }
       .next .label { display: none; }
@@ -99,15 +109,26 @@
   </header>
   <main class="case-frame">
     <h1 class="sr-only">CNG Refuelling app case study</h1>
-    <div class="case-load">Loading walkthrough…</div>
-    <iframe src="https://drive.google.com/file/d/195ZxVros-G8ERTuIOdA1P5qHrKfBqamZ/preview" title="CNG Refuelling app case study" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <button class="case-play" type="button" style="--poster-bg:#fef5f6" data-src="https://drive.google.com/file/d/195ZxVros-G8ERTuIOdA1P5qHrKfBqamZ/preview" data-title="CNG Refuelling app case study" aria-label="Read the project: CNG Refuelling app case study">
+      <img src="/img/work/Y2qDGYH0KQnwm8l62JJwAXottcA-1200.webp" srcset="/img/work/Y2qDGYH0KQnwm8l62JJwAXottcA-800.webp 800w, /img/work/Y2qDGYH0KQnwm8l62JJwAXottcA-1200.webp 1200w, /img/work/Y2qDGYH0KQnwm8l62JJwAXottcA-1600.webp 1600w" sizes="100vw" alt="" decoding="async" fetchpriority="high" />
+      <span class="pill btn-blue"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9 1.5V5h3.5M5.5 8h5M5.5 10.5h5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span data-label>Read the project</span></span>
+    </button>
   </main>
   </div>
 
 
   <script>
-    var f = document.querySelector(".case-frame");
-    f.querySelector("iframe").addEventListener("load", function () { f.classList.add("ready"); });
+    var f = document.querySelector(".case-frame"), play = f.querySelector(".case-play");
+    play.addEventListener("click", function () {
+      if (f.classList.contains("playing")) return;
+      f.classList.add("playing");
+      play.querySelector("[data-label]").textContent = "Loading…";
+      var i = document.createElement("iframe");
+      i.src = play.dataset.src; i.title = play.dataset.title;
+      i.allow = "fullscreen; autoplay; encrypted-media; picture-in-picture"; i.allowFullscreen = true;
+      i.addEventListener("load", function () { setTimeout(function () { f.classList.add("ready"); setTimeout(function () { play.remove(); }, 500); }, 1200); }); // the player paints a moment after it loads
+      f.appendChild(i);
+    });
     // Go back to the exact spot on the homepage when we came from it.
     document.querySelector("[data-back]").addEventListener("click", function (e) {
       try {

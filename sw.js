@@ -34,7 +34,8 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys()
+    Promise.resolve(self.registration.navigationPreload && self.registration.navigationPreload.enable()).catch(() => {})
+      .then(() => caches.keys())
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith("ac-error-") && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
@@ -47,11 +48,11 @@ async function errorPage(state) {
   return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
-async function navigate(request) {
+async function navigate(request, preload) {
   let timer;
   const slow = new Promise((resolve) => { timer = setTimeout(() => resolve("slow"), SLOW_MS); });
   try {
-    const res = await Promise.race([fetch(request), slow]);
+    const res = await Promise.race([Promise.resolve(preload).then((r) => r || fetch(request)), slow]);
     if (res === "slow") return errorPage("slow");
     clearTimeout(timer);
     if (res.status >= 500) return errorPage("server");
@@ -65,7 +66,7 @@ async function navigate(request) {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
-  if (req.mode === "navigate") { e.respondWith(navigate(req)); return; }
+  if (req.mode === "navigate") { e.respondWith(navigate(req, e.preloadResponse)); return; }
   // the error page's own fonts and photo, when the network is gone
   const url = new URL(req.url);
   if (url.origin === location.origin && ASSETS.includes(url.pathname) && url.pathname !== PAGE) {
