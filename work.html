@@ -191,7 +191,7 @@
 
   <!-- sound + custom cursor: desktop with a mouse only; phones and tablets skip both downloads -->
   <script>if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches) ["/cursor.js?v=3", "/sound.js?v=3"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); });</script>
-  <script src="/about.js?v=22" defer></script>
+  <script src="/about.js?v=23" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>

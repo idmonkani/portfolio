@@ -192,6 +192,7 @@
       c.style.setProperty("--x", x + "%");
       c.style.setProperty("--y", y);
       c.style.setProperty("--r", r + "deg");
+      c.style.setProperty("--z", i + 1);   // each print lies on the one before it, so no photo hides under a paper edge
     });
     line.style.height = phone ? Math.ceil(n / 2) * row + 40 + "px" : "";
   }
