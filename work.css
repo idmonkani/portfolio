@@ -10,38 +10,19 @@
 .wk-c { margin-left: auto; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
 .wk .cs-list { margin-bottom: 0; }
 
-/* covers for the earlier projects: each sits on its own tint */
-.cs-card.cs-pet    { --acc: #3d2bd6; } .cs-pet .cs-media    { background: #eceafd; }
-.cs-card.cs-pill   { --acc: #3fae96; } .cs-pill .cs-media   { background: #eef1f2; }
-.cs-card.cs-scoot  { --acc: #e4572e; } .cs-scoot .cs-media  { background: #1d1d1d; }
-.cs-card.cs-chowk  { --acc: #a67f45; } .cs-chowk .cs-media  { background: #fff; }   /* gold from the Chowk Bazaar logo */
-.cs-pet .cs-cover    { object-position: 100% 50%; }
-.cs-pill .cs-cover   { object-position: 92% 50%; }
-.cs-scoot .cs-cover  { object-position: 72% 50%; }
-.cs-chowk .cs-cover  { object-position: 50% 50%; }   /* logo cover: keep it centred, uncropped */
-.cs-chowk .cs-media::after {   /* light grey edge so the white cover doesn't melt into the card */
-  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px #eeeef1;
-}
+/* covers: one 1600x1400 composition each, centred; tint = cover edge while it loads */
+.cs-card.cs-pet    { --acc: #3d2bd6; } .cs-pet .cs-media    { background: #f3f3f3; }
+.cs-card.cs-pill   { --acc: #3fae96; } .cs-pill .cs-media   { background: #e9e4de; }
+.cs-card.cs-scoot  { --acc: #e4572e; } .cs-scoot .cs-media  { background: #1f1f1f; }
+.cs-card.cs-chowk  { --acc: #a67f45; } .cs-chowk .cs-media  { background: #241b17; }   /* gold from the Chowk Bazaar logo */
 
 @media (max-width: 720px) {
   .wk-group { flex-wrap: wrap; gap: 6px 12px; }
   .wk-c { margin-left: 0; width: 100%; }
 }
-/* zoom past the slide titles baked into some covers */
-.cs-pill .cs-cover   { transform: scale(1.28); transform-origin: 100% 55%; }
-.cs-scoot .cs-cover  { object-position: 82% 50%; }
-.cs-pet .cs-cover { transform: scale(1.16); transform-origin: 100% 50%; }
-@media (max-width: 900px) {
-  .cs-pill .cs-cover  { transform: scale(1.5); transform-origin: 100% 60%; }
-  .cs-scoot .cs-cover { object-position: 70% 75%; }
-}
-
 /* previous companies */
-.cs-card.cs-karbon { --acc: #e0735a; } .cs-karbon .cs-media { background: #2a2730; }
-.cs-karbon .cs-cover { object-position: 88% 50%; }
-.cs-card.cs-cng { --acc: #4caf50; } .cs-cng .cs-media { background: #f8f1f0; }
-.cs-cng .cs-cover { object-position: 30% 50%; }
+.cs-card.cs-karbon { --acc: #e0735a; } .cs-karbon .cs-media { background: #1d1b24; }
+.cs-card.cs-cng { --acc: #4caf50; } .cs-cng .cs-media { background: #fdf5f5; }
 
 /* header: two crisp lines */
 .wk-title { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; }
