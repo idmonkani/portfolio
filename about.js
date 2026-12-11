@@ -112,7 +112,7 @@
       { cap: "desk setup", a: "#d9f2ff", b: "#7cc4ff" },
     ],
     solitude: [
-      { cap: "jamming on a quiet afternoon", ph: "ph-sol-1" },
+      { cap: "a few rounds with the bag", ph: "ph-sol-1" },
       { cap: "festive fits", ph: "ph-sol-2" },
       { cap: "guitar and a Marshall", ph: "ph-sol-3" },
       { cap: "at the Beatles Ashram", ph: "ph-sol-4" },
