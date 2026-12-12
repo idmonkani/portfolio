@@ -485,3 +485,29 @@
   .sc-cx .sc-card { min-height: 0; }
   .sc-cx .sc-arr { width: 32px; height: 32px; border-radius: 50%; background: var(--sc-tint, #eef1ff); color: var(--brand); font-size: 16px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(31, 61, 255, .16); }
 }
+
+/* ── CX on phone, round 2: compact cards, lighter card titles, centred arrows ── */
+@media (max-width: 600px) {
+  /* learnings grid: cards spaced by the grid gap only */
+  .sc-cx .sc-body.sc-grid-2 > * { margin-top: 0; }
+  /* every card: title one weight lighter, sitting close to its text */
+  .sc-cx .sc-card .sc-t { font-weight: 500; line-height: 24px; }
+  .sc-cx .sc-card .sc-t + .sc-p { margin-top: 4px; }
+  .sc-cx .sc-card { padding: 16px 20px 20px; }
+  /* role cards: smaller icon, tight title → text */
+  .sc-cx .sc .sc-role, .sc-cx .sc-roles .sc-role { padding: 16px; gap: 16px; align-items: center; }
+  .sc-cx .sc-role img { width: 64px; }
+  .sc-cx .sc-role > div { gap: 4px; }
+  .sc-cx .sc-roles .sc-role .sc-t { line-height: 24px; font-weight: 500; }
+  .sc-cx .sc-roles .sc-role .sc-p { margin-top: 0; }
+  /* systemic gaps: compact, number tag in brand blue */
+  .sc-cx .sc-grid-4:not(.sc-stats) .sc-card { padding: 16px 20px 20px; }
+  .sc-cx .sc-grid-4:not(.sc-stats) .sc-t { font-size: 16px; }
+  /* design brief: less air above and below */
+  .sc-cx .sc-brief { padding: 24px 16px; }
+  /* impact arrows: a drawn arrow, optically centred in its circle */
+  .sc-cx .sc-arr { position: relative; font-size: 0; }
+  .sc-cx .sc-arr::before { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3.5 13.5 8 9 12.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3.5 13.5 8 9 12.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+}
