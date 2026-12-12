@@ -456,7 +456,7 @@
   .sc-cx .sc-hero {
     background:
       linear-gradient(180deg, rgba(20, 84, 214, .62) 0%, rgba(20, 84, 214, .46) 46%, rgba(20, 84, 214, 0) 64%),
-      #2f8ffa url("/img/cx/hero-bg-72f3f981-1600.webp") 12% top / cover no-repeat;
+      #2f8ffa url("/img/cx/hero-bg-72f3f981-800.webp") 12% top / cover no-repeat;
   }
   .sc-cx .sc-hero .sc-result { text-shadow: 0 1px 8px rgba(10, 40, 130, .45); }
   /* rhythm between and inside sections */
