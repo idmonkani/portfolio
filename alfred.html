@@ -35,7 +35,8 @@
     .al-badge { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; margin-bottom: 24px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); font-size: var(--fs-label); font-weight: 500; }
     .al-white .sc-card { background: #fff; }
     .al-focus .sc-tag { margin-bottom: 16px; }
-    .al-ideaimg { display: block; width: 100%; height: auto; border-radius: 20px; }
+    .al-tabimg { aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 32px; background: #1c1c1c; border-radius: 24px; overflow: hidden; }
+    .al-ideaimg { display: block; width: 100%; height: 100%; object-fit: contain; }
     .sc-video.al-gap { margin-top: 48px; }
     .al-dec { margin-top: 40px; }
     .al-dec + .al-dec { margin-top: 120px; }
@@ -53,11 +54,14 @@
     .al-fig.full { grid-column: 1 / -1; }
     .al-fig figcaption { margin-top: 16px; font-size: var(--fs-small); line-height: var(--lh-small); font-style: italic; color: var(--sc-soft); max-width: 560px; }
     .al-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
-    .al-panel { position: relative; aspect-ratio: 586 / 400; container-type: size; background: #f5f7ff; overflow: clip; }
-    .al-panel::after { content: ""; position: absolute; inset: 0; border: .5px solid var(--brand); pointer-events: none; z-index: 3; }
+    .al-panel { position: relative; aspect-ratio: 586 / 400; container-type: size; background: #f5f7ff; overflow: clip; border-radius: 24px; }
+    .al-panel::after { content: ""; position: absolute; inset: 0; border: .5px solid var(--brand); border-radius: inherit; pointer-events: none; z-index: 3; }
     .al-panel.full { aspect-ratio: 1204 / 400; }
     .al-panel.full.d1 { aspect-ratio: 1204 / 560; }
     .al-panel.tall { aspect-ratio: 586 / 733; }
+    .al-panel.full.d4 { aspect-ratio: 1204 / 600; }
+    .al-panel.d5, .al-panel.d6 { aspect-ratio: 586 / 600; }
+    .al-dec video { cursor: pointer; }
     .al-panel > img, .al-panel > video { position: absolute; display: block; height: auto; max-width: none; }
     .al-panel > img + img { z-index: 1; }
     .al-panel > video { aspect-ratio: 4 / 5; object-fit: cover; }
@@ -72,20 +76,22 @@
     .al-steps i { font-style: normal; color: var(--sc-soft); }
     .al-tabimg { margin-top: 24px; }
     .al-stats .sc-card { padding: 40px; }
-    .al-stats .sc-num { display: block; margin: 32px 0 32px; color: var(--brand); }
+    .al-stats .sc-num { display: block; margin: 16px 0 32px; color: var(--brand); }
     .al-stats .sc-t + .sc-p { margin-top: 16px; }
     .al-list { margin: 16px 0 0; padding-left: 24px; font-size: var(--fs-body); line-height: 32px; }
     .al-focus .sc-tag { margin-bottom: 16px; }
     @media (max-width: 600px) {
       .al-dec + .al-dec { margin-top: 80px; }
       .sc-video.al-gap { margin-top: 32px; }
-      .al-ideaimg { border-radius: 14px; }
+      .al-tabimg { padding: 16px; border-radius: 16px; }
       .al-why { margin-top: 32px; padding: 16px 24px; }
       .al-con { padding: 16px 24px; }
       .al-panels { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
       .al-panel.full.d1 { aspect-ratio: 586 / 480; }
       .al-stats .sc-card { padding: 32px 24px; }
-      .al-stats .sc-num { margin: 24px 0 24px; }
+      .al-stats .sc-num { margin: 16px 0 24px; }
+      .al-panel { border-radius: 16px; }
+      .al-panel.full.d4 { aspect-ratio: 586 / 480; }
 
       .al-panel.full { aspect-ratio: 586 / 400; }
       .al-badge { display: none; }
@@ -237,19 +243,19 @@
           <h3 class="sc-h3">04. Capture stronger intent <span class="serif">without demanding a final commitment</span></h3>
           <p class="al-dl">We needed a stronger purchase-intent signal than an enquiry alone. I designed a refundable bed reservation to help identify prospects closer to a decision, so sales could focus its effort on converting interest rather than repeatedly qualifying it. Keeping the reservation refundable was intended to reduce hesitation without removing the commitment signal.</p>
           <p class="al-why"><b>Why:</b> Give sales a clearer signal of buying intent, while giving prospects the confidence to take the next step without feeling locked in.</p>
-          <div class="al-panels"><figure class="al-fig full"><div class="al-panel full"><img src="/img/alfred/phone-details-5fc94242-1000.webp" srcset="/img/alfred/phone-details-5fc94242-640.webp 640w, /img/alfred/phone-details-5fc94242-1000.webp 1000w" sizes="206px" width="1266" height="2590" alt="Home details screen with Reserve Now" decoding="async" loading="lazy" style="left:calc(50% + -46.5cqh);top:7.75cqh;width:41.25cqh" /><img src="/img/alfred/phone-reserve-af82bf2c-1000.webp" srcset="/img/alfred/phone-reserve-af82bf2c-640.webp 640w, /img/alfred/phone-reserve-af82bf2c-1000.webp 1000w" sizes="210px" width="1266" height="2588" alt="Refundable bed reservation form" decoding="async" loading="lazy" style="left:calc(50% + 4.75cqh);top:7cqh;width:42cqh" /></div><figcaption>Reserve Now on the details page opens a short form: how the refundable reservation works, occupancy type and contact details, then pay.</figcaption></figure></div>
+          <div class="al-panels"><figure class="al-fig full"><div class="al-panel full d4"><img src="/img/alfred/phone-details-5fc94242-1000.webp" srcset="/img/alfred/phone-details-5fc94242-640.webp 640w, /img/alfred/phone-details-5fc94242-1000.webp 1000w" sizes="206px" width="1266" height="2590" alt="Home details screen with Reserve Now" decoding="async" loading="lazy" style="left:calc(50% + -46.5cqh);top:7.75cqh;width:41.25cqh" /><img src="/img/alfred/phone-reserve-af82bf2c-1000.webp" srcset="/img/alfred/phone-reserve-af82bf2c-640.webp 640w, /img/alfred/phone-reserve-af82bf2c-1000.webp 1000w" sizes="210px" width="1266" height="2588" alt="Refundable bed reservation form" decoding="async" loading="lazy" style="left:calc(50% + 4.75cqh);top:7cqh;width:42cqh" /></div><figcaption>Reserve Now on the details page opens a short form: how the refundable reservation works, occupancy type and contact details, then pay.</figcaption></figure></div>
         </article>
         <article class="al-dec">
           <h3 class="sc-h3">05. Bring visits and conversations together to <span class="serif">make follow-up easier</span></h3>
           <p class="al-dl">I brought scheduled visits, past visits, and active chats into a dedicated Visits &amp; Chats section. Prospects could revisit conversations, check visit details, modify a scheduled visit, or move towards a reservation, keeping follow-up actions connected to the property they were considering.</p>
           <p class="al-why"><b>Why:</b> Choosing a home can take several interactions. The experience should preserve that progress and make the next action clear, rather than sending people back into discovery.</p>
-          <div class="al-panels"><figure class="al-fig"><div class="al-panel "><video class="fill" data-src="https://framerusercontent.com/assets/aDlzh1uMRxdCShukQ8gGYtAg0.mp4" muted loop playsinline preload="none" aria-label="Visits and chats section"></video></div><figcaption>Visits &amp; Chats keeps scheduled visits and active conversations in one place, each tied to its property.</figcaption></figure><figure class="al-fig"><div class="al-panel "><video class="fill" data-src="https://framerusercontent.com/assets/qv0PI11LqB9X9wehQaE1Mkle0QI.mp4" muted loop playsinline preload="none" aria-label="Chat opened from a property"></video></div><figcaption>Chat opens from the property itself, so a question about budget or availability is answered in context.</figcaption></figure></div>
+          <div class="al-panels"><figure class="al-fig"><div class="al-panel d5"><video class="fill" data-src="https://framerusercontent.com/assets/aDlzh1uMRxdCShukQ8gGYtAg0.mp4" muted loop playsinline preload="none" aria-label="Visits and chats section"></video></div><figcaption>Visits &amp; Chats keeps scheduled visits and active conversations in one place, each tied to its property.</figcaption></figure><figure class="al-fig"><div class="al-panel d5"><video class="fill" data-src="https://framerusercontent.com/assets/qv0PI11LqB9X9wehQaE1Mkle0QI.mp4" muted loop playsinline preload="none" aria-label="Chat opened from a property"></video></div><figcaption>Chat opens from the property itself, so a question about budget or availability is answered in context.</figcaption></figure></div>
         </article>
         <article class="al-dec">
           <h3 class="sc-h3">06. Build on past interest instead of <span class="serif">restarting discovery again</span></h3>
           <p class="al-dl">I deliberately kept homes in Favourites and designed periodic suggestion nudges for logged-in prospects who had explored a few properties. Based on their past searches, these suggestions presented relevant options in a left-and-right swipe format, keeping further discovery distinct from their saved shortlist.</p>
           <p class="al-why"><b>Why:</b> Help prospects pick up from their existing interest, revisit homes they chose and consider relevant alternatives without starting from scratch.</p>
-          <div class="al-panels"><figure class="al-fig"><div class="al-panel "><img src="/img/alfred/phone-favourites-976b62fa-1000.webp" srcset="/img/alfred/phone-favourites-976b62fa-640.webp 640w, /img/alfred/phone-favourites-976b62fa-1000.webp 1000w" sizes="295px" width="1266" height="2768" alt="Favourites screen with saved homes" decoding="async" loading="lazy" style="left:42.25cqh;top:12cqh;width:59cqh;border-radius:8.75cqh" /></div><figcaption>Favourites keeps the shortlist intact, with rent and key amenities visible at a glance.</figcaption></figure><figure class="al-fig"><div class="al-panel "><div class="al-v6"><video class="fill" data-src="https://framerusercontent.com/assets/y7H85g0g6J7VrH0KaSBTy2lRmo.mp4" muted loop playsinline preload="none" aria-label="Swipe suggestions based on past searches"></video></div></div><figcaption>Suggestions based on past searches, in a swipe format kept separate from saved homes.</figcaption></figure></div>
+          <div class="al-panels"><figure class="al-fig"><div class="al-panel d6"><img src="/img/alfred/phone-favourites-976b62fa-1000.webp" srcset="/img/alfred/phone-favourites-976b62fa-640.webp 640w, /img/alfred/phone-favourites-976b62fa-1000.webp 1000w" sizes="295px" width="1266" height="2768" alt="Favourites screen with saved homes" decoding="async" loading="lazy" style="left:42.25cqh;top:12cqh;width:59cqh;border-radius:8.75cqh" /></div><figcaption>Favourites keeps the shortlist intact, with rent and key amenities visible at a glance.</figcaption></figure><figure class="al-fig"><div class="al-panel d6"><div class="al-v6"><video class="fill" data-src="https://framerusercontent.com/assets/y7H85g0g6J7VrH0KaSBTy2lRmo.mp4" muted loop playsinline preload="none" aria-label="Swipe suggestions based on past searches"></video></div></div><figcaption>Suggestions based on past searches, in a swipe format kept separate from saved homes.</figcaption></figure></div>
         </article>
       </div>
     </section>
@@ -336,8 +342,9 @@
       var tabs = {"flow": {"src": "/img/alfred/flow-d0e1f779-2400.webp", "srcset": "/img/alfred/flow-d0e1f779-1200.webp 1200w, /img/alfred/flow-d0e1f779-2400.webp 2400w", "w": 3456, "h": 2132, "alt": "Flow iterations for the prospect journey"}, "city": {"src": "/img/alfred/city-b225c641-2400.webp", "srcset": "/img/alfred/city-b225c641-1200.webp 1200w, /img/alfred/city-b225c641-2400.webp 2400w", "w": 2572, "h": 1670, "alt": "Explorations for the pick-a-city screen"}, "listing": {"src": "/img/alfred/listing-4f33c173-2400.webp", "srcset": "/img/alfred/listing-4f33c173-1200.webp 1200w, /img/alfred/listing-4f33c173-2400.webp 2400w", "w": 3182, "h": 1670, "alt": "Explorations for the listing screen"}, "details": {"src": "/img/alfred/details-3aeeb152-2400.webp", "srcset": "/img/alfred/details-3aeeb152-1200.webp 1200w, /img/alfred/details-3aeeb152-2400.webp 2400w", "w": 2534, "h": 1732, "alt": "Explorations for the property details screen"}, "components": {"src": "/img/alfred/components-58bff0f8-2400.webp", "srcset": "/img/alfred/components-58bff0f8-1200.webp 1200w, /img/alfred/components-58bff0f8-2400.webp 2400w", "w": 2580, "h": 1764, "alt": "Component explorations"}}, chips = document.querySelectorAll(".sc-chip"), box = document.getElementById("al-ideation");
       chips.forEach(function (c) { c.addEventListener("click", function () { if (c.getAttribute("aria-selected") === "true") return; chips.forEach(function (o) { o.setAttribute("aria-selected", o === c ? "true" : "false"); }); var t = tabs[c.dataset.k], im = box.querySelector("img"); im.srcset = t.srcset; im.src = t.src; im.width = t.w; im.height = t.h; im.alt = t.alt; }); });
       // Phone videos load and play only while on screen
-      var vids = document.querySelectorAll("video[data-src]");
-      if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); } else if (v.src) v.pause(); }); }, { rootMargin: "200px" }); vids.forEach(function (v) { io.observe(v); }); } else vids.forEach(function (v) { v.src = v.dataset.src; v.autoplay = true; });
+      var vids = document.querySelectorAll("video[data-src]"), hover = matchMedia("(hover: hover)").matches;
+      document.querySelectorAll(".al-dec .al-panel").forEach(function (p) { var vs = p.querySelectorAll("video"); if (!vs.length) return; var go = function () { vs.forEach(function (v) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); }); }, stop = function () { vs.forEach(function (v) { v.pause(); }); }; if (hover) { p.addEventListener("mouseenter", go); p.addEventListener("mouseleave", stop); } else p.addEventListener("click", function () { if (vs[0].paused) { document.querySelectorAll(".al-dec video").forEach(function (o) { o.pause(); }); go(); } else stop(); }); });
+      if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target, hv = v.closest(".al-dec"); if (e.isIntersecting) { if (!v.src) { if (hv) v.preload = "metadata"; v.src = v.dataset.src + (hv ? "#t=0.1" : ""); } if (!hv) v.play().catch(function () {}); } else if (v.src) v.pause(); }); }, { rootMargin: "200px" }); vids.forEach(function (v) { io.observe(v); }); } else vids.forEach(function (v) { v.src = v.dataset.src; v.autoplay = true; });
     })();
   </script>
   <script src="/about.js?v=23" defer></script>
