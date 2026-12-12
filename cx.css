@@ -539,3 +539,5 @@
 .sc .sc-label + * { margin-top: 0; }
 @media (max-width: 1024px) { .sc .sc-label { margin-bottom: 24px; } }
 @media (max-width: 600px) { .sc.sc-m .sc-label { margin-bottom: 24px; } }
+
+.sc-src { margin: 24px 0 0; font-size: 14px; line-height: 1.5; color: rgba(0,0,0,.55); font-style: italic; }
