@@ -1324,7 +1324,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 
   /* case-study cards: lead tile full width, the other two side by side */
   .cs-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .cs-stat.hl { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 16px; }
+  .cs-stat.hl { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 16px; }
   .cs-stat.hl span { margin-top: 0; font-size: 13px; }
   .cs-stat { padding: 14px 14px 13px; }
   .cs-stat b { font-size: 24px; }
