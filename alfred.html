@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://framerusercontent.com" />
   <link rel="preload" as="image" href="/img/alfred/hero-mock-56cf0385-1800.webp" imagesrcset="/img/alfred/hero-mock-56cf0385-1000.webp 1000w, /img/alfred/hero-mock-56cf0385-1800.webp 1800w, /img/alfred/hero-mock-56cf0385-2880.webp 2880w" imagesizes="100vw" media="(min-width: 601px)" />
   <link rel="stylesheet" href="/style.css?v=57" />
-  <link rel="stylesheet" href="/cx.css?v=26" />
+  <link rel="stylesheet" href="/cx.css?v=27" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
@@ -81,15 +81,22 @@
     .al-list { margin: 16px 0 0; padding-left: 24px; font-size: var(--fs-body); line-height: 32px; }
     .al-focus .sc-tag { margin-bottom: 16px; }
     @media (max-width: 600px) {
-      .al-dec + .al-dec { margin-top: 80px; }
+      .al-dec + .al-dec { margin-top: 56px; }
+      .al-dec .al-dl { margin-top: 16px; }
+      .al-dec .al-why { margin-top: 24px; }
+      .al-dec .al-con { margin-top: 16px; }
+      .al-dec .al-panels { margin-top: 24px; gap: 24px; }
+      .al-fig figcaption { margin-top: 8px; }
+      .sc-m .al-stats .sc-card { padding: 24px 20px; }
+      .al-stats .sc-num { margin: 16px 0 16px; }
+      .al-list { font-size: var(--fs-body); line-height: 24px; }
+      .al-focus .sc-tag { margin-bottom: 8px; }
       .sc-video.al-gap { margin-top: 32px; }
       .al-tabimg { padding: 16px; border-radius: 16px; }
-      .al-why { margin-top: 32px; padding: 16px 24px; }
+      .al-why { margin-top: 24px; padding: 16px 24px; }
       .al-con { padding: 16px 24px; }
-      .al-panels { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+      .al-panels { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
       .al-panel.full.d1 { aspect-ratio: 586 / 480; }
-      .al-stats .sc-card { padding: 32px 24px; }
-      .al-stats .sc-num { margin: 16px 0 24px; }
       .al-panel { border-radius: 16px; }
       .al-panel.full.d4 { aspect-ratio: 586 / 480; }
 
@@ -113,7 +120,7 @@
     </nav>
   </header>
 
-  <main class="sc">
+  <main class="sc sc-m">
     <h1 class="sr-only">Alfred native app case study</h1>
 
     <section class="sc-hero al-hero">
