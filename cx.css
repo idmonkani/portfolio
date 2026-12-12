@@ -525,3 +525,8 @@
   .sc-m .sc-role > div { gap: 0; }
   .sc-m .sc-rbody .sc-t + .sc-p { margin-top: 12px; }
 }
+
+/* ── Section header: label, heading and content read as one group ── */
+.sc-label { margin-bottom: 16px; }
+.sc-body { margin-top: 40px; }
+@media (max-width: 1024px) { .sc-body { margin-top: 32px; } }
