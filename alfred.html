@@ -80,6 +80,31 @@
     .al-stats .sc-t + .sc-p { margin-top: 16px; }
     .al-list { margin: 16px 0 0; padding-left: 24px; font-size: var(--fs-body); line-height: 32px; }
     .al-focus .sc-tag { margin-bottom: 16px; }
+    /* Video hint: hover (desktop) / tap (phone) to play */
+    .al-panel.has-vid { cursor: pointer; outline: none; }
+    .al-panel.has-vid:focus-visible { box-shadow: 0 0 0 3px rgba(37,56,234,.35); }
+    .al-hint { position: absolute; top: 16px; left: 50%; z-index: 4; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 5px; border-radius: 999px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 6px 20px -8px rgba(20,30,120,.35), 0 0 0 .5px rgba(37,56,234,.18); font-size: 13px; line-height: 1; font-weight: 500; color: var(--ink, #141414); white-space: nowrap; pointer-events: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s, background .35s, color .35s; }
+    .al-hint-ico { position: relative; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; flex: none; }
+    .al-hint-ico svg { width: 14px; height: 14px; }
+    .al-hint-ico::before, .al-hint-ico::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--brand); opacity: 0; animation: al-ripple 2.4s cubic-bezier(.2,.7,.3,1) infinite; }
+    .al-hint-ico::after { animation-delay: .5s; }
+    @keyframes al-ripple { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+    .al-hint .al-eq { display: none; align-items: flex-end; gap: 2px; height: 12px; }
+    .al-hint .al-eq i { width: 2.5px; height: 100%; border-radius: 2px; background: #fff; transform-origin: bottom; animation: al-eq .9s ease-in-out infinite; }
+    .al-hint .al-eq i:nth-child(2) { animation-delay: -.3s; } .al-hint .al-eq i:nth-child(3) { animation-delay: -.6s; }
+    @keyframes al-eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+    .al-hint .al-spin { display: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: al-spin .7s linear infinite; }
+    @keyframes al-spin { to { transform: rotate(360deg); } }
+    .al-panel.has-vid:hover .al-hint, .al-panel.is-playing .al-hint { transform: translateX(-50%) translateY(-2px); }
+    .al-panel.is-playing .al-hint { background: var(--brand); color: #fff; }
+    .al-panel.is-playing .al-hint-ico { background: rgba(255,255,255,.18); }
+    .al-panel.is-playing .al-hint-ico::before, .al-panel.is-playing .al-hint-ico::after, .al-panel.is-loading .al-hint-ico::before, .al-panel.is-loading .al-hint-ico::after { animation: none; }
+    .al-panel.is-playing .al-hint-ico svg, .al-panel.is-loading .al-hint-ico svg { display: none; }
+    .al-panel.is-playing:not(.is-loading) .al-eq { display: inline-flex; }
+    .al-panel.is-loading .al-spin { display: block; }
+    .al-panel.is-playing.is-quiet .al-hint { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+    @media (prefers-reduced-motion: reduce) { .al-hint-ico::before, .al-hint-ico::after, .al-hint .al-eq i { animation: none; } .al-hint .al-eq i { transform: scaleY(.7); } }
+    @media (max-width: 600px) { .al-hint { top: 12px; height: 32px; font-size: 12px; padding-right: 12px; gap: 6px; } .al-hint-ico { width: 22px; height: 22px; } .al-hint-ico svg { width: 12px; height: 12px; } }
     @media (max-width: 600px) {
       .al-dec + .al-dec { margin-top: 56px; }
       .al-dec .al-dl { margin-top: 16px; }
@@ -350,7 +375,16 @@
       chips.forEach(function (c) { c.addEventListener("click", function () { if (c.getAttribute("aria-selected") === "true") return; chips.forEach(function (o) { o.setAttribute("aria-selected", o === c ? "true" : "false"); }); var t = tabs[c.dataset.k], im = box.querySelector("img"); im.srcset = t.srcset; im.src = t.src; im.width = t.w; im.height = t.h; im.alt = t.alt; }); });
       // Phone videos load and play only while on screen
       var vids = document.querySelectorAll("video[data-src]"), hover = matchMedia("(hover: hover)").matches;
-      document.querySelectorAll(".al-dec .al-panel").forEach(function (p) { var vs = p.querySelectorAll("video"); if (!vs.length) return; var go = function () { vs.forEach(function (v) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); }); }, stop = function () { vs.forEach(function (v) { v.pause(); }); }; if (hover) { p.addEventListener("mouseenter", go); p.addEventListener("mouseleave", stop); } else p.addEventListener("click", function () { if (vs[0].paused) { document.querySelectorAll(".al-dec video").forEach(function (o) { o.pause(); }); go(); } else stop(); }); });
+      var CURSOR = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.2 1.6l9.6 5.3-4.2 1.1 2.4 4.4-1.7.9-2.4-4.4-3 3.1z"/></svg>', TAP = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9V3.2a1.2 1.2 0 0 1 2.4 0V7l3 .7a1.5 1.5 0 0 1 1.1 1.7L12.4 13a1.8 1.8 0 0 1-1.8 1.5H8.2a2 2 0 0 1-1.6-.8L4.3 10.6a1.1 1.1 0 0 1 1.6-1.5z"/><path d="M4.3 4.6a3.2 3.2 0 0 1 6.4 0" opacity=".55"/></svg>';
+      var IDLE = hover ? "Hover to play" : "Tap to play", ON = hover ? "Playing" : "Tap to pause";
+      document.querySelectorAll(".al-dec .al-panel").forEach(function (p) { var vs = p.querySelectorAll("video"); if (!vs.length) return; var v0 = vs[0], label = v0.getAttribute("aria-label") || "video", quiet;
+        p.classList.add("has-vid"); p.tabIndex = 0; p.setAttribute("role", "button"); p.setAttribute("aria-label", "Play video: " + label); p.setAttribute("data-cursor", "▶ PLAY");
+        var h = document.createElement("span"); h.className = "al-hint"; h.setAttribute("aria-hidden", "true"); h.innerHTML = '<span class="al-hint-ico">' + (hover ? CURSOR : TAP) + '<span class="al-eq"><i></i><i></i><i></i></span><span class="al-spin"></span></span><span class="al-hint-t">' + IDLE + '</span>'; p.appendChild(h); var t = h.querySelector(".al-hint-t");
+        var sync = function () { var on = !v0.paused; p.classList.toggle("is-playing", on); t.textContent = on ? ON : IDLE; p.setAttribute("aria-label", (on ? "Pause video: " : "Play video: ") + label); p.setAttribute("data-cursor", on ? "PLAYING" : "▶ PLAY"); clearTimeout(quiet); p.classList.remove("is-quiet"); if (on) quiet = setTimeout(function () { p.classList.add("is-quiet"); }, hover ? 1200 : 1800); };
+        v0.addEventListener("play", sync); v0.addEventListener("pause", sync); v0.addEventListener("waiting", function () { p.classList.add("is-loading"); }); v0.addEventListener("playing", function () { p.classList.remove("is-loading"); sync(); });
+        var go = function () { vs.forEach(function (v) { if (!v.src) v.src = v.dataset.src; if (v.readyState < 3) p.classList.add("is-loading"); v.play().catch(function () {}); }); }, stop = function () { p.classList.remove("is-loading"); vs.forEach(function (v) { v.pause(); }); }, toggle = function () { if (v0.paused) { document.querySelectorAll(".al-dec video").forEach(function (o) { o.pause(); }); go(); } else stop(); };
+        if (hover) { p.addEventListener("mouseenter", go); p.addEventListener("mouseleave", stop); } else p.addEventListener("click", toggle);
+        p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }); });
       if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target, hv = v.closest(".al-dec"); if (e.isIntersecting) { if (!v.src) { if (hv) v.preload = "metadata"; v.src = v.dataset.src + (hv ? "#t=0.1" : ""); } if (!hv) v.play().catch(function () {}); } else if (v.src) v.pause(); }); }, { rootMargin: "200px" }); vids.forEach(function (v) { io.observe(v); }); } else vids.forEach(function (v) { v.src = v.dataset.src; v.autoplay = true; });
     })();
   </script>

@@ -3,7 +3,7 @@
    ───────────────────────────────────────────── */
 .wk-hero { padding-bottom: clamp(24px, 4vw, 48px); }
 .wk-list { position: relative; padding-top: clamp(40px, 6vw, 72px); }
-.wk-group { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid rgba(20,20,20,.1); }
+.wk-group { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; }
 .wk-group:not(:first-child) { margin-top: clamp(48px, 7vw, 88px); }
 .wk-n { font-size: 12px; color: var(--brand); letter-spacing: .06em; }
 .wk-h { margin: 0; font-family: var(--display); font-weight: 720; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; }
