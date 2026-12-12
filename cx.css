@@ -318,3 +318,130 @@
 .sc-hero { padding-top: 168px; }
 @media (max-width: 720px) { .case-bar { padding: 16px 8px 0; } }
 @media (max-width: 600px) { .sc-hero { padding-top: 96px; } }
+
+/* ═══════════ Case-study system (shared by every native case study) ═══════════
+   1. Type scale: one token per role, three steps (desktop / ≤1024 / ≤600); line heights on a 4px grid.
+   2. Spacing: every margin, padding and gap is a multiple of 8. Sections 120 / 96 / 72. */
+.sc {
+  --fs-display: 44px; --lh-display: 52px;
+  --fs-h2: 40px;      --lh-h2: 48px;
+  --fs-h3: 28px;      --lh-h3: 36px;
+  --fs-h4: 20px;      --lh-h4: 28px;
+  --fs-metric: 64px;
+  --fs-quote: 28px;   --lh-quote: 40px;
+  --fs-eyebrow: 18px;
+  --fs-lead: 18px;    --lh-lead: 32px;
+  --fs-body: 16px;    --lh-body: 28px;
+  --fs-small: 15px;   --lh-small: 24px;
+  --fs-chip: 16px;
+  --fs-label: 14px;
+}
+@media (max-width: 1024px) {
+  .sc { --fs-display: 36px; --lh-display: 44px; --fs-h2: 32px; --lh-h2: 40px; --fs-h3: 24px; --lh-h3: 32px; --fs-h4: 18px; --lh-h4: 28px;
+        --fs-metric: 52px; --fs-quote: 24px; --lh-quote: 36px; --fs-eyebrow: 16px; --fs-lead: 17px; --lh-lead: 28px; --fs-chip: 15px; }
+}
+@media (max-width: 600px) {
+  .sc { --fs-display: 28px; --lh-display: 36px; --fs-h2: 26px; --lh-h2: 32px; --fs-h3: 20px; --lh-h3: 28px; --fs-h4: 17px; --lh-h4: 24px;
+        --fs-metric: 40px; --fs-quote: 20px; --lh-quote: 28px; --fs-eyebrow: 14px; --fs-lead: 16px; --lh-lead: 28px;
+        --fs-body: 15px; --lh-body: 24px; --fs-small: 14px; --lh-small: 20px; --fs-chip: 14px; --fs-label: 13px; }
+}
+/* roles → tokens */
+.sc .sc-hero-h { font-size: var(--fs-display); line-height: var(--lh-display); }
+.sc .sc-h { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.sc .sc-h3, .sc .sc-dec .sc-h3, .sc .sc-over .sc-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.sc .sc-sub, .sc .sc-card .sc-t, .sc .sc-rbody .sc-t, .sc .sc-stats .sc-stat b, .sc .sc-ins-top b { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+.sc .sc-num, .sc .sc-pt-num { font-size: var(--fs-metric); line-height: 1; }
+.sc .sc-brief q { font-size: var(--fs-quote); line-height: var(--lh-quote); font-weight: 500; }
+.sc-insights { background: #f7f8ff; box-shadow: none; }
+.sc .sc-label { font-size: var(--fs-eyebrow); line-height: 1.4; }
+.sc .sc-lead, .sc .sc-hero .sc-result, .sc .sc-statement, .sc .sc-pt-prob p { font-size: var(--fs-lead); line-height: var(--lh-lead); }
+.sc .sc-p, .sc .sc-callout, .sc .sc-ins p, .sc .sc-meta > div, .sc .sc-brief span, .sc .sc-vid-tag,
+.sc .sc-pt-des, .sc .sc-pt-pill, .sc .sc-pt-big { font-size: var(--fs-body); line-height: var(--lh-body); }
+.sc .sc-meta span { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+.sc .sc-pt-res > span { font-size: var(--fs-small); line-height: var(--lh-small); }
+.sc .sc-chip { font-size: var(--fs-chip); }
+.sc .sc-tag, .sc .sc-pill, .sc .sc-pt-head span, .sc .sc-pt small { font-size: var(--fs-label); line-height: 1.4; }
+.sc .sc-callout { font-weight: 500; }
+/* role cards keep their Figma type (set above); only spacing joins the grid */
+.sc .sc-roles .sc-role .sc-t { font-size: 24px; line-height: 40px; }
+.sc .sc-roles .sc-role .sc-p { font-size: 18px; line-height: 32px; }
+@media (max-width: 1279px) { .sc .sc-roles .sc-role .sc-t { font-size: 21px; line-height: 32px; } .sc .sc-roles .sc-role .sc-p { font-size: 17px; line-height: 28px; } }
+@media (max-width: 600px) { .sc .sc-roles .sc-role .sc-t { font-size: 18px; line-height: 28px; } .sc .sc-roles .sc-role .sc-p { font-size: 15px; line-height: 24px; } }
+
+/* spacing → multiples of 8 */
+.sc-sec { padding: 120px 0; }
+.sc-sec.tight { padding-top: 0; }
+.sc-tag { display: inline-block; padding: 8px 16px; }
+.sc-sub { margin: 0 0 24px; }
+.sc-pills, .sc-chips { gap: 8px; }
+.sc-pill { padding: 0 16px; }
+.sc-chip { padding: 0 24px; }
+.sc-card .sc-t + .sc-p, .sc-card .sc-t + .sc-lead, .sc-rbody .sc-t + .sc-p { margin-top: 8px; }
+.sc-callout { padding: 24px 32px; border-radius: 0; }
+.sc-meta span { margin-bottom: 8px; }
+.sc-vid-tag { gap: 16px; }
+.sc-ins-top { padding: 24px; }
+.sc-ins-top img { margin-bottom: 16px; }
+.sc-ins p { padding: 16px 24px 24px; }
+.sc-role > div { gap: 8px; }
+.sc-ba .sc-card { padding: 32px; }
+.sc-ba-row div { gap: 8px; }
+.sc-stats .sc-stat b { margin-bottom: 8px; }
+.sc-num { margin: 32px 0 24px; }
+.sc-pt-head { padding: 0 32px 16px; }
+.sc-pt-row { padding: 32px; gap: 16px; }
+.sc-pt small { margin-bottom: 8px; }
+.sc-pt-big { margin: 8px 0 0; }
+.sc-pt-pill { padding: 16px 24px; }
+.sc-shot, .sc-shot.flat { padding: 8px; }
+.sc-rbody { padding: 24px 32px 32px; }
+@media (max-width: 1024px) {
+  .sc-sec { padding: 96px 0; }
+  .sc-sec.tight { padding-top: 0; }
+}
+@media (max-width: 720px) {
+  .sc-insights { padding: 32px 24px; gap: 32px; }
+  .sc-pt-row { padding: 24px; }
+}
+@media (max-width: 600px) {
+  .sc-sec { padding: 72px 0; }
+  .sc-sec.tight { padding-top: 0; }
+  .sc-label { margin-bottom: 24px; }
+  .sc .sc-hero .sc-result { margin-top: 16px; }
+  .sc-pill { padding: 0 16px; }
+  .sc-meta { gap: 24px; padding-top: 32px; padding-bottom: 32px; }
+  .sc-brief { padding: 40px 24px; }
+  .sc-callout { padding: 24px; }
+  .sc-stats { gap: 24px; }
+  .sc-insights { grid-template-columns: 1fr; padding: 24px 16px; gap: 24px; }
+  .sc-ins-top { padding: 16px; }
+  .sc-ins-top img { margin-bottom: 8px; }
+  .sc-ins p { padding: 16px; }
+  .sc .sc-role { padding: 24px 16px; }
+  .sc-shot, .sc-shot.flat { padding: 8px; }
+  .sc-rbody { padding: 16px 24px 24px; }
+  .sc-num { margin: 24px 0 24px; }
+}
+
+/* meta strip: one soft card, four columns with hairline dividers; label (eyebrow) above value */
+.sc-meta { position: relative; isolation: isolate; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding-top: 48px; padding-bottom: 0; color: var(--ink); }
+.sc-meta::before { content: ""; position: absolute; z-index: -1; top: 48px; bottom: 0; left: var(--gutter); right: var(--gutter); background: #f7f8ff; border: 1px solid rgba(31, 61, 255, .12); border-radius: 24px; }
+.sc-meta > div { padding: 32px; }
+.sc-meta > div + div { border-left: 1px solid rgba(31, 61, 255, .12); }
+.sc .sc-meta > div { font-size: var(--fs-lead); line-height: var(--lh-h4); font-weight: 500; color: var(--ink); }
+.sc .sc-meta span { margin: 0 0 8px; font-size: var(--fs-label); line-height: 1.4; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.sc-meta + .sc-sec { padding-top: 96px; }
+@media (max-width: 900px) {
+  .sc-meta { grid-template-columns: 1fr 1fr; }
+  .sc-meta > div:nth-child(3) { border-left: 0; }
+  .sc-meta > div:nth-child(n+3) { border-top: 1px solid rgba(31, 61, 255, .12); }
+}
+@media (max-width: 600px) {
+  .sc-meta { padding-top: 32px; }
+  .sc-meta::before { top: 32px; border-radius: 16px; }
+  .sc-meta > div { padding: 24px 16px; }
+  .sc-meta + .sc-sec { padding-top: 72px; }
+}
+
+/* phone: hero pills hidden; headline + result carry the opener */
+@media (max-width: 600px) { .sc-hero .sc-pills { display: none; } }
