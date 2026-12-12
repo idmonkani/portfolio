@@ -22,78 +22,78 @@
   <meta property="og:image:alt" content="Alfred native app by Animesh Chandra" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://idmonk.framer.website" />
   <link rel="preconnect" href="https://framerusercontent.com" />
-  <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="/img/alfred/hero-mock-56cf0385-1800.webp" imagesrcset="/img/alfred/hero-mock-56cf0385-1000.webp 1000w, /img/alfred/hero-mock-56cf0385-1800.webp 1800w, /img/alfred/hero-mock-56cf0385-2880.webp 2880w" imagesizes="100vw" media="(min-width: 601px)" />
   <link rel="stylesheet" href="/style.css?v=57" />
-  <style>
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-    body { background: #fff; }
-    /* the case study fills one screen; scrolling past its end carries on into the footer */
-    .case-wrap { height: 100vh; height: 100svh; display: flex; flex-direction: column; }
-    .case-bar {
-      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
-      transition: transform .4s var(--ease); will-change: transform;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px var(--gutter) 16px; background: #fff; border-bottom: 2px solid var(--ink);
-    }
-    .case-bar .left, .case-bar .right { display: flex; align-items: center; gap: 10px; }
-    .case-back { padding: 0 18px 0 12px; font-weight: 600; }
-    .case-back .arr { display: inline-block; transition: transform .3s var(--spring); }
-    .case-back:hover .arr { transform: translateX(-4px); }
-    .next { font-weight: 600; }
-    .next .arr { display: inline-block; transition: transform .3s var(--spring); }
-    .next:hover .arr { transform: translateX(4px); }
-    .case-wrap { position: relative; overflow: hidden; }
-    /* at the top the case study sits below the bar; once you scroll it takes the full screen */
-    .case-frame { flex: 1; min-height: 0; position: relative; background: var(--p1); margin-top: var(--bar-h, 72px); transition: margin-top .4s var(--ease); }
-    .case-wrap.is-scrolled .case-frame { margin-top: 0; }
-    /* while the footer is in view, the page (not the case study) takes the scroll, so scrolling up returns past the footer */
-    .case-frame.is-parked iframe { pointer-events: none; }
-    .case-wrap ~ .contact { margin-top: 0; }   /* footer sits right where the case study ends: no gap */
-    .case-wrap.bar-hidden .case-bar { transform: translateY(-102%); }
-    @media (prefers-reduced-motion: reduce) { .case-bar, .case-frame { transition: none; } }
-    .case-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-    .case-load {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      font-family: var(--display); font-weight: 720; font-size: 20px; color: var(--g);
-      transition: opacity .4s var(--ease);
-    }
-    .case-frame.ready .case-load { opacity: 0; pointer-events: none; }
-    @media (max-width: 520px) {
-      .case-bar { padding: 10px 12px 12px; }
-      .next .label { display: none; }
-      .pill { height: 40px; }
-    }
-    /* ── navbar: one pill with back, site links and next ── */
-    .case-bar { border-bottom: 0; background: #fff; padding: 14px var(--gutter) 18px; }
-    .case-bar .nav { position: absolute; left: 50%; top: 50%; translate: -50% calc(-50% - 2px); }
-    @media (max-width: 1000px) { .case-bar .nav a { padding: 0 14px; } }
-
-    .case-bar { justify-content: center; min-height: 88px; }
-    .nav.one .ic { width: 46px; padding: 0; justify-content: center; font-size: 17px; }
-    .nav.one .sep { align-self: center; width: 1.5px; height: 22px; background: rgba(20,20,20,.18); margin: 0 6px; }
-    .nav.one .nx { font-weight: 600; gap: 6px; }
-    .nav.one .arr { display: inline-block; transition: transform .3s var(--spring); }
-    .nav.one .ic:hover .arr { transform: translateX(-3px); }
-    .nav.one .nx:hover .arr { transform: translateX(3px); }
-    @media ((max-width: 1600px) or (max-height: 860px)) and (min-width: 1001px) { .case-bar { min-height: 78px; } }
-    @media (max-width: 720px) { .case-bar .nav.one { position: static; translate: none; } .nav.one .nx .label, .nav.one a[href="/"] { display: none; } .nav.one .sep { margin: 0 2px; } }
-  
-    /* nav floats like the main site header (pill 12px from the top), no white strip; the case study runs underneath */
-    .case-bar { background: transparent; min-height: 0; padding: 12px var(--gutter) 0; pointer-events: none; }
-    .case-bar > *, .case-bar .nav { pointer-events: auto; }
-    .case-bar .nav { position: static; translate: none; }
-    .case-frame { margin-top: 0; }
-    @media (max-width: 720px) { .case-bar { padding: 16px 8px 0; } }
-  </style>
+  <link rel="stylesheet" href="/cx.css?v=24" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
+  <style>
+    .al-hero { background: linear-gradient(180deg, #17816d 0%, #2a9883 55%, #4cb29d 100%); padding-bottom: 0; }
+    .al-hero .sc-hero-mock { width: calc(100% + 2 * var(--gutter)); max-width: none; margin: 40px calc(-1 * var(--gutter)) 0; }
+    .al-badge { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; margin-bottom: 24px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); font-size: var(--fs-label); font-weight: 500; }
+    .al-white .sc-card { background: #fff; }
+    .al-focus .sc-tag { margin-bottom: 16px; }
+    .al-ideaimg { display: block; width: 100%; height: auto; border-radius: 20px; }
+    .sc-video.al-gap { margin-top: 48px; }
+    .al-dec { margin-top: 40px; }
+    .al-dec + .al-dec { margin-top: 120px; }
+    .al-dec .sc-h3 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); }
+    .al-dl { font-size: var(--fs-lead); line-height: var(--lh-lead); }
+    .al-why, .al-con { font-size: var(--fs-body); line-height: var(--lh-body); }
+    .al-steps b { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+    .al-dl { margin: 16px 0 0; color: rgba(0,0,0,.5); max-width: none; }
+    .al-why, .al-con { position: relative; margin: 40px 0 0; padding: 24px; background: var(--sc-tint); color: var(--brand); }
+    .al-con { margin-top: 16px; padding: 24px; background: #fafafa; color: #4a4a4a; }
+    .al-why::after, .al-con::after { content: ""; position: absolute; inset: 0; border-left: 3px solid var(--brand); pointer-events: none; }
+    .al-con::after { border-color: #4a4a4a; }
+    .al-why b, .al-con b { font-weight: 600; }
+    .al-fig { margin: 0; }
+    .al-fig.full { grid-column: 1 / -1; }
+    .al-fig figcaption { margin-top: 16px; font-size: var(--fs-small); line-height: var(--lh-small); font-style: italic; color: var(--sc-soft); max-width: 560px; }
+    .al-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+    .al-panel { position: relative; aspect-ratio: 586 / 400; container-type: size; background: #f5f7ff; overflow: clip; }
+    .al-panel::after { content: ""; position: absolute; inset: 0; border: .5px solid var(--brand); pointer-events: none; z-index: 3; }
+    .al-panel.full { aspect-ratio: 1204 / 400; }
+    .al-panel.full.d1 { aspect-ratio: 1204 / 560; }
+    .al-panel.tall { aspect-ratio: 586 / 733; }
+    .al-panel > img, .al-panel > video { position: absolute; display: block; height: auto; max-width: none; }
+    .al-panel > img + img { z-index: 1; }
+    .al-panel > video { aspect-ratio: 4 / 5; object-fit: cover; }
+    .al-panel .fill { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+    .al-v6 { position: absolute; left: 0; right: 0; top: 3cqh; height: 95cqh; }
+    .al-v6 .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .al-opt .sc-t { margin-top: 16px; }
+    .al-muted { background: #eef0f3; color: rgba(0,0,0,.55); }
+    .al-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: var(--fs-body); }
+    .al-steps b { width: 100%; font-weight: 600; margin-bottom: 8px; }
+    .al-steps span { padding: 8px 16px; border-radius: 999px; background: var(--sc-tint); color: var(--brand); font-weight: 500; }
+    .al-steps i { font-style: normal; color: var(--sc-soft); }
+    .al-tabimg { margin-top: 24px; }
+    .al-stats .sc-card { padding: 40px; }
+    .al-stats .sc-num { display: block; margin: 32px 0 32px; color: var(--brand); }
+    .al-stats .sc-t + .sc-p { margin-top: 16px; }
+    .al-list { margin: 16px 0 0; padding-left: 24px; font-size: var(--fs-body); line-height: 32px; }
+    .al-focus .sc-tag { margin-bottom: 16px; }
+    @media (max-width: 600px) {
+      .al-dec + .al-dec { margin-top: 80px; }
+      .sc-video.al-gap { margin-top: 32px; }
+      .al-ideaimg { border-radius: 14px; }
+      .al-why { margin-top: 32px; padding: 16px 24px; }
+      .al-con { padding: 16px 24px; }
+      .al-panels { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+      .al-panel.full.d1 { aspect-ratio: 586 / 480; }
+      .al-stats .sc-card { padding: 32px 24px; }
+      .al-stats .sc-num { margin: 24px 0 24px; }
+
+      .al-panel.full { aspect-ratio: 586 / 400; }
+      .al-badge { display: none; }
+      .al-hero .sc-hero-mock { margin-top: 24px; }
+    }
+  </style>
 </head>
-<body id="top">
-  <div class="case-wrap">
+<body id="top" class="page-case">
   <header class="case-bar">
     <nav class="pill nav one" aria-label="Main">
       <a href="/work" class="ic" data-back aria-label="Back to work"><span class="arr">←</span></a>
@@ -106,50 +106,238 @@
       <a href="/karbon" class="nx" aria-label="Next: Karbon"><span class="label">Next: Karbon</span> <span class="arr">→</span></a>
     </nav>
   </header>
-  <main class="case-frame">
+
+  <main class="sc">
     <h1 class="sr-only">Alfred native app case study</h1>
-    <div class="case-load">Loading case study…</div>
-    <iframe src="https://idmonk.framer.website/latest-case-studies/alfred-case-main-done" title="Alfred native app case study" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+
+    <section class="sc-hero al-hero">
+      <span class="al-badge">Alfred · Stanza Living native app</span>
+      <h2 class="sc-hero-h">I designed Alfred for house hunters, because a residents-only app <span class="serif">was turning away free demand.</span></h2>
+      <p class="sc-result"><b>The result:</b> 76,310 leads and 2,175 beds booked through the app, worth ₹58.6 Cr in bookings.</p>
+      <div class="sc-pills"><span class="sc-pill">Sole product designer</span><i class="brk" aria-hidden="true"></i><span class="sc-pill">Research → UAT</span><span class="sc-pill">Shipped 2025</span></div>
+      <picture>
+        <source media="(max-width: 600px)" srcset="/img/alfred/hero-mock-sm-ac796e9a-800.webp 800w, /img/alfred/hero-mock-sm-ac796e9a-1300.webp 1300w" sizes="100vw" width="2160" height="1120" />
+        <img class="sc-hero-mock" src="/img/alfred/hero-mock-56cf0385-1800.webp" srcset="/img/alfred/hero-mock-56cf0385-1000.webp 1000w, /img/alfred/hero-mock-56cf0385-1800.webp 1800w, /img/alfred/hero-mock-56cf0385-2880.webp 2880w" sizes="100vw" width="2880" height="1120" alt="Alfred app screens: property listing, home details and a booked visit" decoding="async" fetchpriority="high" />
+      </picture>
+    </section>
+    <div class="sc-meta sc-wrap al-meta">
+      <div><span>Role</span>Sole product designer</div>
+      <div><span>Platform</span>Native app (Alfred)</div>
+      <div><span>Scope</span>Research → UAT</div>
+      <div><span>Shipped</span>2025</div>
+    </div>
+
+    <section class="sc-sec al-over" style="padding-bottom: 0">
+      <div class="sc-wrap sc-over">
+        <div>
+          <h2 class="sc-h3">Overview</h2>
+          <p class="sc-lead">Alfred was Stanza Living’s app for residents: the place to handle services and support once you’d moved in. But residents weren’t the only people downloading it. House hunters found it too, and opened an app with nothing built for someone who hadn’t moved in yet.</p>
+        </div>
+        <div>
+          <h2 class="sc-h3">My Role</h2>
+          <p class="sc-lead">I designed the journey for them, from picking a city and browsing homes to understanding rent, booking a visit and reserving a bed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sc-sec">
+      <div class="sc-wrap">
+        <span class="sc-label">01: The Opportunity</span>
+        <h2 class="sc-h">Prospective residents were downloading an app <span class="serif">that had nothing for them.</span></h2>
+        <div class="sc-body">
+          <img class="sc-shot bleed" src="/img/alfred/opportunity-e25ddd71-2126.webp" srcset="/img/alfred/opportunity-e25ddd71-1200.webp 1200w, /img/alfred/opportunity-e25ddd71-2126.webp 2126w" sizes="(max-width: 1248px) 100vw, 1200px" width="2126" height="740" alt="A house hunter who downloaded the app to find a PG, but finds only resident features and uninstalls it" decoding="async" loading="lazy" />
+          <div class="sc-grid-2 al-white">
+            <div class="sc-card sc-edge"><h3 class="sc-t">Why this problem mattered</h3><p class="sc-p">Prospects were finding Stanza on their own. Sales capacity was limited, and every conversation took a person’s time. The opportunity wasn’t more leads. It was helping the people who already showed up understand Stanza well enough to take the next step, without needing sales at every step.</p></div>
+            <div class="sc-card sc-edge"><h3 class="sc-t">Why native, with a website already live?</h3><p class="sc-p">Prospects were already downloading Alfred, and the app gave us nothing to offer them. A native journey met that interest where it was arriving. Because Alfred lists only Stanza’s own residences, it could go deeper on each home than an open marketplace.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sc-sec alt">
+      <div class="sc-wrap">
+        <span class="sc-label">02: Research</span>
+        <h2 class="sc-h">Listening first, then looking at <span class="serif">what prospects already use.</span></h2>
+        <p class="sc-lead">I talked to prospects about how they shortlist a PG and what comes before booking a visit. I also looked at Housing and NoBroker as references for how listings and details are presented. Both were inputs to my thinking; I’m not claiming specific findings from either.</p>
+        <div class="sc-body">
+          <div>
+            <h3 class="sc-sub">What I designed around</h3>
+            <div class="sc-grid-4"><div class="sc-card al-focus"><span class="sc-tag">Focus 01</span><p class="sc-p">A newcomer needs an obvious first step, separate from resident features.</p></div><div class="sc-card al-focus"><span class="sc-tag">Focus 02</span><p class="sc-p">Asking who someone is before showing a single home risks feeling like a sales funnel.</p></div><div class="sc-card al-focus"><span class="sc-tag">Focus 03</span><p class="sc-p">Rent by sharing type, distance and what’s included decide whether a home is even worth a visit.</p></div><div class="sc-card al-focus"><span class="sc-tag">Focus 04</span><p class="sc-p">A visit is a real step up, especially for someone moving from another city.</p></div></div>
+          </div>
+          <div class="sc-brief"><span>Design Brief</span><q>How might we turn a curious download into a booked visit, without waiting on a sales call?</q></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">03: The Central Trade-Off</span>
+        <h2 class="sc-h">Chat first, <span class="serif">or browse first?</span></h2>
+        <div class="sc-body">
+          <div class="sc-grid-2">
+            <div class="sc-card al-opt"><span class="sc-tag al-muted">Option A · Not chosen</span><h3 class="sc-t">Chat-first</h3><p class="sc-p">Kept conversation at the centre: tell the app what you need, and the team helps from there.</p></div>
+            <div class="sc-card sc-edge al-opt"><span class="sc-tag">Option B · Chosen</span><h3 class="sc-t">Browse-first + guest mode</h3><p class="sc-p">Gave people homes, prices and sharing options to explore on their own.</p></div>
+          </div>
+          <div class="al-steps"><b>Login moves to the moment of intent</b><span>Save a home</span><i aria-hidden="true">→</i><span>Book a visit</span><i aria-hidden="true">→</i><span>Reserve a bed</span></div>
+          <p class="sc-lead">I chose browse-first with guest mode. With limited sales capacity, a chat-first journey would put a conversation at the centre before someone had explored much. Browse-first changes the question from “how soon can we capture a lead?” to “how much can someone understand before they reach out?” My hypothesis was that sales would then meet people later, with clearer intent. Chat stays one tap away for anyone who gets stuck.</p>
+          <p class="sc-callout"><b>The trade-off:</b> asking for details later may mean collecting fewer of them early. In exchange, people arrive with more context. Both sides are design reasoning; the two directions weren’t formally tested against each other.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">04: Ideations</span>
+        <h2 class="sc-h">Every module was a bet. <span class="serif">Here’s how I chose.</span></h2>
+        <p class="sc-lead">Browse-first set the direction, but each module still had real alternatives. Rather than picking them by taste, I judged every direction against the same four tests, drawn straight from the research focus points.</p>
+        <div class="sc-body">
+          <div>
+            <h3 class="sc-sub">How every direction was judged</h3>
+            <div class="sc-grid-4"><div class="sc-card sc-edge"><h4 class="sc-t">Trust</h4><p class="sc-p">Does it provide value before it asks anything from the user?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Clarity</h4><p class="sc-p">Can someone decide if a home is worth the visit?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Signal</h4><p class="sc-p">Does sales learn enough to act, without chasing?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Effort</h4><p class="sc-p">Is the next step small enough from another city?</p></div></div>
+          </div>
+          <div>
+            <div class="sc-chips" role="tablist" aria-label="Explorations"><button class="sc-chip" role="tab" aria-selected="true" aria-controls="al-ideation" data-k="flow">Flow iteration</button><button class="sc-chip" role="tab" aria-selected="false" aria-controls="al-ideation" data-k="city">Pick a city</button><button class="sc-chip" role="tab" aria-selected="false" aria-controls="al-ideation" data-k="listing">Listing screen</button><button class="sc-chip" role="tab" aria-selected="false" aria-controls="al-ideation" data-k="details">Details screen</button><button class="sc-chip" role="tab" aria-selected="false" aria-controls="al-ideation" data-k="components">Components</button></div>
+            <div id="al-ideation" class="al-tabimg" role="tabpanel"><img class="al-ideaimg" src="/img/alfred/flow-d0e1f779-2400.webp" srcset="/img/alfred/flow-d0e1f779-1200.webp 1200w, /img/alfred/flow-d0e1f779-2400.webp 2400w" sizes="(max-width: 1248px) 100vw, 1200px" width="3456" height="2132" alt="Flow iterations for the prospect journey" decoding="async" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">05: The Final Product</span>
+        <h2 class="sc-h">Launching the <span class="serif">Alfred native journey.</span></h2>
+        <video class="sc-video al-gap" src="https://framerusercontent.com/assets/Up4WNzZQs3Zv4OKIcSyJsU3KKMs.mp4#t=0.1" preload="metadata" controls playsinline width="1200" height="675" aria-label="Alfred native journey walkthrough"></video>
+      </div>
+    </section>
+
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">06: Design Decisions</span>
+        <article class="al-dec">
+          <h3 class="sc-h3">01. Let users browse before asking them for <span class="serif">login commitment</span></h3>
+          <p class="al-dl">Asking for a phone number before showing a single home felt like a sales trap, so I moved login to the moment someone wants to act.</p>
+          <p class="al-why"><b>Why:</b> Someone should be able to judge whether a home fits before we ask who they are.</p>
+          <div class="al-panels"><figure class="al-fig full"><div class="al-panel full d1"><video class="" data-src="https://framerusercontent.com/assets/SGfqhWhuEJFnE8AnisFaDoX3Vk.mp4" muted loop playsinline preload="none" aria-label="Browsing homes as a guest, with login only when acting" style="left:calc(50% + -39.875cqh);top:0cqh;width:79.75cqh"></video></div><figcaption>Guest home screen: pick a city, search by landmark and scroll real listings with prices. No phone number asked.</figcaption></figure></div>
+        </article>
+        <article class="al-dec">
+          <h3 class="sc-h3">02. Put price and food at the <span class="serif">centre of the choice</span></h3>
+          <p class="al-dl">Conversations with prospective residents revealed that students were particularly sensitive to price and food. I reworked the information hierarchy to bring both upfront: clear rent by sharing type, rather than a starting price alone, and more prominent food information.</p>
+          <p class="al-why"><b>Why:</b> Before asking students to book a visit, help them answer what matters: can I afford this home, and does it meet my everyday needs?</p>
+          <div class="al-panels"><figure class="al-fig"><div class="al-panel "><img src="/img/alfred/phone-details-5fc94242-1000.webp" srcset="/img/alfred/phone-details-5fc94242-640.webp 640w, /img/alfred/phone-details-5fc94242-1000.webp 1000w" sizes="312px" width="1266" height="2590" alt="Home details screen with rent by sharing type" decoding="async" loading="lazy" style="left:42cqh;top:8.25cqh;width:62.5cqh" /><img src="/img/alfred/pricing-91d72639-1000.webp" srcset="/img/alfred/pricing-91d72639-640.webp 640w, /img/alfred/pricing-91d72639-1000.webp 1000w" sizes="351px" width="1170" height="513" alt="Pricing card showing rent for 2, 3, 5, 7 and 10 sharing" decoding="async" loading="lazy" style="left:38.25cqh;top:67.5cqh;width:70.25cqh" /></div><figcaption>Home details lead with rent for every sharing type, from 2 to 10 sharing, instead of a single “starts from” price.</figcaption></figure><figure class="al-fig"><div class="al-panel "><img src="/img/alfred/phone-food-6fd8cbb9-1000.webp" srcset="/img/alfred/phone-food-6fd8cbb9-640.webp 640w, /img/alfred/phone-food-6fd8cbb9-1000.webp 1000w" sizes="310px" width="1266" height="2497" alt="Weekly food menu screen" decoding="async" loading="lazy" style="left:42.25cqh;top:8.25cqh;width:62cqh" /></div><figcaption>A day-by-day food menu, from breakfast to dinner, answers the everyday question before anyone books a visit.</figcaption></figure></div>
+        </article>
+        <article class="al-dec">
+          <h3 class="sc-h3">03. Let the prospect see the property thoroughly <span class="serif">without travelling</span></h3>
+          <p class="al-dl">Prospects told me the real property often didn’t match the photos, and many were choosing from another city. So I added a second way to visit.</p>
+          <p class="al-why"><b>Why:</b> For someone deciding from another city, a visit is a big step. This stayed a concept; in-person visits are what shipped.</p>
+          <p class="al-con"><b>Constraints:</b> House RE already had lots of daily tasks, and getting multiple video calls per day wasn’t practical enough to scale.</p>
+          <div class="al-panels"><figure class="al-fig"><div class="al-panel tall"><video class="fill" data-src="https://framerusercontent.com/assets/8O1avuPvGWErMNtHGNANTwqYcGo.mp4" muted loop playsinline preload="none" aria-label="Scheduling a video visit"></video></div><figcaption>Scheduling a visit explains what happens on a live video call versus an in-person visit, so the choice is an informed one.</figcaption></figure><figure class="al-fig"><div class="al-panel tall"><video class="fill" data-src="https://framerusercontent.com/assets/Fyrmwpu09Tj3GdcE6zkzH24.mp4" muted loop playsinline preload="none" aria-label="Picking a visit time"></video></div><figcaption>Picking a slot: available times for the chosen day, with taken slots struck through.</figcaption></figure></div>
+        </article>
+        <article class="al-dec">
+          <h3 class="sc-h3">04. Capture stronger intent <span class="serif">without demanding a final commitment</span></h3>
+          <p class="al-dl">We needed a stronger purchase-intent signal than an enquiry alone. I designed a refundable bed reservation to help identify prospects closer to a decision, so sales could focus its effort on converting interest rather than repeatedly qualifying it. Keeping the reservation refundable was intended to reduce hesitation without removing the commitment signal.</p>
+          <p class="al-why"><b>Why:</b> Give sales a clearer signal of buying intent, while giving prospects the confidence to take the next step without feeling locked in.</p>
+          <div class="al-panels"><figure class="al-fig full"><div class="al-panel full"><img src="/img/alfred/phone-details-5fc94242-1000.webp" srcset="/img/alfred/phone-details-5fc94242-640.webp 640w, /img/alfred/phone-details-5fc94242-1000.webp 1000w" sizes="206px" width="1266" height="2590" alt="Home details screen with Reserve Now" decoding="async" loading="lazy" style="left:calc(50% + -46.5cqh);top:7.75cqh;width:41.25cqh" /><img src="/img/alfred/phone-reserve-af82bf2c-1000.webp" srcset="/img/alfred/phone-reserve-af82bf2c-640.webp 640w, /img/alfred/phone-reserve-af82bf2c-1000.webp 1000w" sizes="210px" width="1266" height="2588" alt="Refundable bed reservation form" decoding="async" loading="lazy" style="left:calc(50% + 4.75cqh);top:7cqh;width:42cqh" /></div><figcaption>Reserve Now on the details page opens a short form: how the refundable reservation works, occupancy type and contact details, then pay.</figcaption></figure></div>
+        </article>
+        <article class="al-dec">
+          <h3 class="sc-h3">05. Bring visits and conversations together to <span class="serif">make follow-up easier</span></h3>
+          <p class="al-dl">I brought scheduled visits, past visits, and active chats into a dedicated Visits &amp; Chats section. Prospects could revisit conversations, check visit details, modify a scheduled visit, or move towards a reservation, keeping follow-up actions connected to the property they were considering.</p>
+          <p class="al-why"><b>Why:</b> Choosing a home can take several interactions. The experience should preserve that progress and make the next action clear, rather than sending people back into discovery.</p>
+          <div class="al-panels"><figure class="al-fig"><div class="al-panel "><video class="fill" data-src="https://framerusercontent.com/assets/aDlzh1uMRxdCShukQ8gGYtAg0.mp4" muted loop playsinline preload="none" aria-label="Visits and chats section"></video></div><figcaption>Visits &amp; Chats keeps scheduled visits and active conversations in one place, each tied to its property.</figcaption></figure><figure class="al-fig"><div class="al-panel "><video class="fill" data-src="https://framerusercontent.com/assets/qv0PI11LqB9X9wehQaE1Mkle0QI.mp4" muted loop playsinline preload="none" aria-label="Chat opened from a property"></video></div><figcaption>Chat opens from the property itself, so a question about budget or availability is answered in context.</figcaption></figure></div>
+        </article>
+        <article class="al-dec">
+          <h3 class="sc-h3">06. Build on past interest instead of <span class="serif">restarting discovery again</span></h3>
+          <p class="al-dl">I deliberately kept homes in Favourites and designed periodic suggestion nudges for logged-in prospects who had explored a few properties. Based on their past searches, these suggestions presented relevant options in a left-and-right swipe format, keeping further discovery distinct from their saved shortlist.</p>
+          <p class="al-why"><b>Why:</b> Help prospects pick up from their existing interest, revisit homes they chose and consider relevant alternatives without starting from scratch.</p>
+          <div class="al-panels"><figure class="al-fig"><div class="al-panel "><img src="/img/alfred/phone-favourites-976b62fa-1000.webp" srcset="/img/alfred/phone-favourites-976b62fa-640.webp 640w, /img/alfred/phone-favourites-976b62fa-1000.webp 1000w" sizes="295px" width="1266" height="2768" alt="Favourites screen with saved homes" decoding="async" loading="lazy" style="left:42.25cqh;top:12cqh;width:59cqh;border-radius:8.75cqh" /></div><figcaption>Favourites keeps the shortlist intact, with rent and key amenities visible at a glance.</figcaption></figure><figure class="al-fig"><div class="al-panel "><div class="al-v6"><video class="fill" data-src="https://framerusercontent.com/assets/y7H85g0g6J7VrH0KaSBTy2lRmo.mp4" muted loop playsinline preload="none" aria-label="Swipe suggestions based on past searches"></video></div></div><figcaption>Suggestions based on past searches, in a swipe format kept separate from saved homes.</figcaption></figure></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sc-sec alt" style="padding-top: 0">
+      <div class="sc-wrap">
+        <span class="sc-label">07: Impact &amp; Metrics</span>
+        <h2 class="sc-h">What the numbers show, <span class="serif">and what they don’t.</span></h2>
+        <div class="sc-body">
+          <div class="sc-grid-3 al-stats">
+            <div class="sc-card sc-edge"><span class="sc-tag">Measured</span><b class="sc-num">76,310</b><h3 class="sc-t">Leads from the app</h3><p class="sc-p">Prospects who came in through the app, Jul 2025 to Nov 2026.</p></div>
+            <div class="sc-card sc-edge"><span class="sc-tag">Measured</span><b class="sc-num">2,175</b><h3 class="sc-t">Beds booked from app leads</h3><p class="sc-p">Nearly half of those who scheduled a visit went on to book.</p></div>
+            <div class="sc-card sc-edge"><span class="sc-tag">Business</span><b class="sc-num">₹58.6 Cr</b><h3 class="sc-t">Revenue from app-led bookings</h3><p class="sc-p">Booking value from beds reserved by prospects who came in through the app.</p></div>
+          </div>
+          <div class="sc-card"><h3 class="sc-sub">What I’d measure next</h3><ol class="al-list"><li>Discovery → visit booked</li><li>Visit booked → attended</li><li>Lead quality at handoff to sales, defined with sales before measuring</li></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sc-sec">
+      <div class="sc-wrap">
+        <span class="sc-label">08: Learnings &amp; Reflections</span>
+        <h2 class="sc-h">What I’d carry <span class="serif">into the next project.</span></h2>
+        <div class="sc-body sc-grid-2">
+          <div class="sc-card"><h3 class="sc-t">01. Ask why before what</h3><p class="sc-p">“We already have a website” was the first pushback. Answering it, by showing that interest was already arriving in the app, shaped the brief.</p></div>
+          <div class="sc-card"><h3 class="sc-t">02. Earn the login</h3><p class="sc-p">Moving login to the moment of intent made trust a design question, not just a sign-up step.</p></div>
+          <div class="sc-card"><h3 class="sc-t">03. Keep the versions honest</h3><p class="sc-p">Labelling explorations and concepts clearly lets the final journey stand on what actually shipped.</p></div>
+          <div class="sc-card"><h3 class="sc-t">04. Plan the measurement with the design</h3><p class="sc-p">Funnel steps and lead-quality definitions should be agreed before launch, so outcomes can be read, not just counted.</p></div>
+        </div>
+      </div>
+    </section>
   </main>
-  </div>
 
+  <!-- ───────── Contact ───────── -->
+  <footer id="contact" class="contact">
+    <div class="contact-inner">
+      <div class="contact-top">
+        <div>
+          <h2 class="contact-title">Let's build <span class="serif">something.</span><br /><span class="soft">Open to freelance, full&#8209;time &amp; side projects.</span></h2>
+          <div class="contact-links">
+            <a class="pill pill-white" href="https://wa.me/917992202687" target="_blank" rel="noopener" aria-label="WhatsApp +91 79922 02687">WhatsApp <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+            <a class="pill pill-white" href="#" target="_blank" rel="noopener" data-linkedin>LinkedIn <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+            <a class="pill pill-white" href="#" target="_blank" rel="noopener" data-resume>Résumé <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+            <a class="pill pill-white" href="#" data-mailto>Email <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="clock-card">
+          <span class="clock-badge">local time</span>
+          <span class="clock-city" data-city>Gurugram, India</span>
+          <span class="clock-time mono" data-clock>--:--</span>
+          <span class="clock-status"><i></i><span data-status>online</span></span>
+        </div>
+      </div>
+      <p class="giant" aria-hidden="true">Animesh C</p>
+      <div class="contact-foot">
+        <span>© <span data-year></span> <span data-footer-name>Animesh C</span></span>
+        <span class="mono">designed &amp; coded by hand</span>
+      </div>
+    </div>
+  </footer>
 
+  <a class="to-top" href="#top" data-to-top aria-label="Back to top"><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-label">Back to top</span></a>
+
+  <!-- sound + custom cursor: desktop with a mouse only; phones and tablets skip both downloads -->
+  <script>if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches) ["/cursor.js?v=3", "/sound.js?v=3"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); });</script>
   <script>
-    var f = document.querySelector(".case-frame");
-    f.querySelector("iframe").addEventListener("load", function () { f.classList.add("ready"); });
-    // Go back to the exact spot on the homepage when we came from it.
-    document.querySelector("[data-back]").addEventListener("click", function (e) {
-      try {
-        var r = document.referrer && new URL(document.referrer);
-        if (r && r.origin === location.origin && (r.pathname === "/" || r.pathname === "/index.html" || r.pathname === "/work" || r.pathname === "/work.html") && history.length > 1) {
-          e.preventDefault(); history.back();
-        }
-      } catch (_) {}
-    });
-  </script>
-  <script>
-    /* Back/Next bar: shown at the top, slides away while you read down, slides back when you scroll up.
-       The case study lives in a Framer iframe, which reports its scroll position with postMessage. */
     (function () {
-      var w = document.querySelector(".case-wrap"), bar = w.querySelector(".case-bar"), last = 0;
-      function setH() { w.style.setProperty("--bar-h", bar.offsetHeight + "px"); }
-      setH(); addEventListener("resize", setH);
-      var frame = w.querySelector(".case-frame");
-      function park() { frame.classList.toggle("is-parked", scrollY > 2); }
-      park(); addEventListener("scroll", park, { passive: true });
-      addEventListener("message", function (e) {
-        if (e.origin !== "https://idmonk.framer.website") return;
-        var y = e.data && e.data.acScroll;
-        if (typeof y !== "number") return;
-        var d = y - last;
-        if (y < 8) w.classList.remove("is-scrolled", "bar-hidden");
-        else {
-          w.classList.add("is-scrolled");
-          if (d > 4) w.classList.add("bar-hidden");
-          else if (d < -4) w.classList.remove("bar-hidden");
-        }
-        last = y;
+      // Back: return to the exact spot on the homepage or work page when we came from it.
+      document.querySelector("[data-back]").addEventListener("click", function (e) {
+        try {
+          var r = document.referrer && new URL(document.referrer);
+          if (r && r.origin === location.origin && /^\/(index\.html|work(\.html)?)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+        } catch (_) {}
       });
+      // Bar slides away while reading down, back when scrolling up.
+      var bar = document.querySelector(".case-bar"), last = scrollY;
+      addEventListener("scroll", function () {
+        var y = scrollY, d = y - last;
+        if (y < 80 || d < -4) bar.classList.remove("bar-hidden");
+        else if (d > 4) bar.classList.add("bar-hidden");
+        last = y;
+      }, { passive: true });
+      // Ideation tabs swap the image
+      var tabs = {"flow": {"src": "/img/alfred/flow-d0e1f779-2400.webp", "srcset": "/img/alfred/flow-d0e1f779-1200.webp 1200w, /img/alfred/flow-d0e1f779-2400.webp 2400w", "w": 3456, "h": 2132, "alt": "Flow iterations for the prospect journey"}, "city": {"src": "/img/alfred/city-b225c641-2400.webp", "srcset": "/img/alfred/city-b225c641-1200.webp 1200w, /img/alfred/city-b225c641-2400.webp 2400w", "w": 2572, "h": 1670, "alt": "Explorations for the pick-a-city screen"}, "listing": {"src": "/img/alfred/listing-4f33c173-2400.webp", "srcset": "/img/alfred/listing-4f33c173-1200.webp 1200w, /img/alfred/listing-4f33c173-2400.webp 2400w", "w": 3182, "h": 1670, "alt": "Explorations for the listing screen"}, "details": {"src": "/img/alfred/details-3aeeb152-2400.webp", "srcset": "/img/alfred/details-3aeeb152-1200.webp 1200w, /img/alfred/details-3aeeb152-2400.webp 2400w", "w": 2534, "h": 1732, "alt": "Explorations for the property details screen"}, "components": {"src": "/img/alfred/components-58bff0f8-2400.webp", "srcset": "/img/alfred/components-58bff0f8-1200.webp 1200w, /img/alfred/components-58bff0f8-2400.webp 2400w", "w": 2580, "h": 1764, "alt": "Component explorations"}}, chips = document.querySelectorAll(".sc-chip"), box = document.getElementById("al-ideation");
+      chips.forEach(function (c) { c.addEventListener("click", function () { if (c.getAttribute("aria-selected") === "true") return; chips.forEach(function (o) { o.setAttribute("aria-selected", o === c ? "true" : "false"); }); var t = tabs[c.dataset.k], im = box.querySelector("img"); im.srcset = t.srcset; im.src = t.src; im.width = t.w; im.height = t.h; im.alt = t.alt; }); });
+      // Phone videos load and play only while on screen
+      var vids = document.querySelectorAll("video[data-src]");
+      if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); } else if (v.src) v.pause(); }); }, { rootMargin: "200px" }); vids.forEach(function (v) { io.observe(v); }); } else vids.forEach(function (v) { v.src = v.dataset.src; v.autoplay = true; });
     })();
   </script>
   <script src="/about.js?v=23" defer></script>
