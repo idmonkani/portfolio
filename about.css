@@ -457,3 +457,6 @@
 }
 .ab-title, .ab-lead, .wk-h { text-wrap: balance; }
 .ab-portrait { padding-bottom: 30px; }
+
+/* About on phone: the lead fills up to 90% of the width instead of short balanced lines */
+@media (max-width: 600px) { .ab-lead.ab-lead { text-wrap: wrap; max-width: 90%; } }
