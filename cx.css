@@ -445,3 +445,43 @@
 
 /* phone: hero pills hidden; headline + result carry the opener */
 @media (max-width: 600px) { .sc-hero .sc-pills { display: none; } }
+
+/* ── CX on phone: tighter, calmer rhythm (8px steps), smaller type, clearer hero ── */
+@media (max-width: 600px) {
+  /* type: smaller headline, paragraphs 2px down */
+  .sc-cx { --fs-display: 24px; --lh-display: 32px; --fs-lead: 14px; --lh-lead: 24px; --fs-body: 13px; --lh-body: 20px; }
+  .sc-cx .sc-p, .sc-cx .sc-ins p, .sc-cx .sc-callout { font-size: var(--fs-body); line-height: var(--lh-body); }
+  .sc-cx .sc-roles .sc-role .sc-p { font-size: 13px; line-height: 20px; }
+  /* hero: deeper blue behind the words, clouds kept low and to the side */
+  .sc-cx .sc-hero {
+    background:
+      linear-gradient(180deg, rgba(20, 84, 214, .62) 0%, rgba(20, 84, 214, .46) 46%, rgba(20, 84, 214, 0) 64%),
+      #2f8ffa url("/img/cx/hero-bg-72f3f981-1600.webp") 12% top / cover no-repeat;
+  }
+  .sc-cx .sc-hero .sc-result { text-shadow: 0 1px 8px rgba(10, 40, 130, .45); }
+  /* rhythm between and inside sections */
+  .sc-cx .sc-sec { padding: 56px 0; }
+  .sc-cx .sc-sec.tight { padding-top: 0; }
+  .sc-cx .sc-meta + .sc-sec { padding-top: 56px; }
+  .sc-cx .sc-label { margin-bottom: 16px; }
+  .sc-cx .sc-body { margin-top: 32px; }
+  .sc-cx .sc-body > * + * { margin-top: 32px; }
+  .sc-cx .sc-sub { margin-bottom: 16px; }
+  .sc-cx .sc-lead + .sc-lead, .sc-cx .sc-p + .sc-p { margin-top: 16px; }
+  .sc-cx .sc-vid-tag { margin-bottom: 16px; }
+  .sc-cx .sc-dec + .sc-dec { margin-top: 56px; }
+  .sc-cx .sc-dec .sc-lead { margin-top: 16px; }
+  .sc-cx .sc-dec > * + * { margin-top: 24px; }
+  /* business problem: one column of four */
+  .sc-cx .sc-stats { grid-template-columns: 1fr; gap: 16px; }
+  /* "I found 4 systemic gaps": let it run 90% wide instead of balancing into two short lines */
+  .sc-cx .sc-sub { text-wrap: wrap; max-width: 90%; }
+  /* decision images sit inside the page gutter like every other section */
+  .sc-cx .sc-dec .sc-shot { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
+  /* impact rows: arrows as small brand chips pointing to the next step */
+  .sc-cx .sc-pt-row { gap: 16px; }
+  .sc-cx .sc-body > .sc-pt-row + .sc-pt-row { margin-top: 16px; }
+  .sc-cx .sc-grid-2, .sc-cx .sc-grid-3, .sc-cx .sc-grid-4, .sc-cx .sc-ba, .sc-cx .sc-rgrid { gap: 16px; }
+  .sc-cx .sc-card { min-height: 0; }
+  .sc-cx .sc-arr { width: 32px; height: 32px; border-radius: 50%; background: var(--sc-tint, #eef1ff); color: var(--brand); font-size: 16px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(31, 61, 255, .16); }
+}
