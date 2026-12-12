@@ -533,3 +533,9 @@
 
 /* ── CX on phone: business problem card titles one weight lighter ── */
 @media (max-width: 600px) { .sc-cx .sc-stat b { font-weight: 500; } }
+
+/* ── Section label → first content: one gap on both case studies (32 / 24 / 24) ── */
+.sc .sc-label { margin-bottom: 32px; }
+.sc .sc-label + * { margin-top: 0; }
+@media (max-width: 1024px) { .sc .sc-label { margin-bottom: 24px; } }
+@media (max-width: 600px) { .sc.sc-m .sc-label { margin-bottom: 24px; } }
