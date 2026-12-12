@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/(style|about|work).css",
+      "source": "/(style|about|work|cx).css",
       "headers": [
         {
           "key": "Cache-Control",
