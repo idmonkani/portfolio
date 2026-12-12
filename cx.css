@@ -608,3 +608,46 @@
   .sc-role-tags { margin-top: 10px; }
   .sc-role-tags li { font-size: 12px; }
 }
+/* Phone: crisp, compact PRD blocks */
+@media (max-width: 600px) {
+  .sc .sc-dec .sc-how { padding: 20px; border-radius: 16px; margin-top: 16px; }
+  .sc .sc-card.sc-how .sc-sub { font-size: 17px; line-height: 24px; margin-bottom: 16px; }
+  .sc-how .sc-q-k { font-size: 11px; margin-bottom: 10px; gap: 8px; }
+  .sc-how .sc-q-k i { width: 20px; height: 20px; font-size: 11px; }
+  .sc-how .sc-q-flow { gap: 16px; }
+  .sc-how .sc-q-step + .sc-q-step { padding-top: 16px; }
+  .sc-how .sc-tags { gap: 6px; }
+  .sc-how .sc-tags li { font-size: 13px; padding: 6px 10px; border-radius: 10px; }
+  .sc-how .sc-route { gap: 6px; }
+  .sc-how .sc-route li { font-size: 13px; padding: 9px 12px; border-radius: 10px; }
+  .sc-how .sc-how-note { font-size: 13px; line-height: 1.5; margin-top: 16px; padding-top: 14px; }
+  .sc-how .sc-ai-cols { gap: 10px; }
+  .sc-how .sc-ai-col { padding: 16px; border-radius: 14px; }
+  .sc-how .sc-checks { gap: 10px; }
+  .sc .sc-how .sc-checks li { font-size: 14px; line-height: 1.4; }
+  .sc-how .sc-checks svg { width: 16px; height: 16px; margin-top: 2px; }
+  .sc-how .sc-tiles { gap: 8px; }
+  .sc-how .sc-tiles li { padding: 14px; border-radius: 14px; column-gap: 12px; grid-template-columns: 36px 1fr; }
+  .sc-how .sc-ico { width: 36px; height: 36px; border-radius: 10px; }
+  .sc-how .sc-ico svg { width: 20px; height: 20px; }
+  .sc .sc-roles, .sc-m .sc-roles { gap: 12px; }
+  .sc .sc-roles .sc-role, .sc-m .sc-roles .sc-role { padding: 16px; border-radius: 16px; gap: 14px; }
+  .sc .sc-roles .sc-role img, .sc-m .sc-roles .sc-role img { width: 44px; padding: 8px; border-radius: 12px; }
+  .sc-role-n { font-size: 11px; margin-bottom: 2px; }
+  .sc .sc-roles .sc-role .sc-t, .sc-m .sc-roles .sc-role .sc-t { font-size: 16px; line-height: 22px; }
+  .sc .sc-roles .sc-role .sc-p, .sc-m .sc-roles .sc-role .sc-p { font-size: 13px; line-height: 19px; }
+  .sc-role-tags { margin-top: 8px; gap: 4px; }
+  .sc-role-tags li { font-size: 11.5px; padding: 4px 8px; border-radius: 6px; }
+}
+/* Workflow diagram: its corners are baked into the image, so the clip radius scales with it */
+.sc .sc-shot.bleed.sc-wf { border-radius: clamp(4px, 1.6vw, 20px); }
+/* Phone: role tabs above the video fit two per row */
+@media (max-width: 600px) {
+  .sc .sc-chips { gap: 8px; }
+  .sc .sc-chips .sc-chip { height: 38px; padding: 0 14px; font-size: 13px; }
+}
+@media (max-width: 600px) {
+  .sc .sc-roles .sc-role img, .sc-m .sc-roles .sc-role img { width: 36px; padding: 7px; border-radius: 10px; }
+  .sc .sc-roles .sc-role, .sc-m .sc-roles .sc-role { gap: 12px; }
+  .sc-role-tags li { padding: 4px 7px; white-space: nowrap; }
+}
