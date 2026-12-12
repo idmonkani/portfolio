@@ -22,71 +22,15 @@
   <meta property="og:image:alt" content="CX Operations by Animesh Chandra" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://idmonk.framer.website" />
   <link rel="preconnect" href="https://framerusercontent.com" />
-  <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="/img/cx/hero-mock-ef6e25a6-1600.webp" imagesrcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" imagesizes="(max-width: 1200px) 100vw, 1152px" />
   <link rel="stylesheet" href="/style.css?v=57" />
-  <style>
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-    body { background: #fff; }
-    /* the case study fills one screen; scrolling past its end carries on into the footer */
-    .case-wrap { height: 100vh; height: 100svh; display: flex; flex-direction: column; }
-    .case-bar {
-      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
-      transition: transform .4s var(--ease); will-change: transform;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px var(--gutter) 16px; background: #fff; border-bottom: 2px solid var(--ink);
-    }
-    .case-bar .left, .case-bar .right { display: flex; align-items: center; gap: 10px; }
-    .case-back { padding: 0 18px 0 12px; font-weight: 600; }
-    .case-back .arr { display: inline-block; transition: transform .3s var(--spring); }
-    .case-back:hover .arr { transform: translateX(-4px); }
-    .next { font-weight: 600; }
-    .next .arr { display: inline-block; transition: transform .3s var(--spring); }
-    .next:hover .arr { transform: translateX(4px); }
-    .case-wrap { position: relative; overflow: hidden; }
-    /* at the top the case study sits below the bar; once you scroll it takes the full screen */
-    .case-frame { flex: 1; min-height: 0; position: relative; background: var(--p1); margin-top: var(--bar-h, 72px); transition: margin-top .4s var(--ease); }
-    .case-wrap.is-scrolled .case-frame { margin-top: 0; }
-    /* while the footer is in view, the page (not the case study) takes the scroll, so scrolling up returns past the footer */
-    .case-frame.is-parked iframe { pointer-events: none; }
-    .case-wrap ~ .contact { margin-top: 0; }   /* footer sits right where the case study ends: no gap */
-    .case-wrap.bar-hidden .case-bar { transform: translateY(-102%); }
-    @media (prefers-reduced-motion: reduce) { .case-bar, .case-frame { transition: none; } }
-    .case-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-    .case-load {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      font-family: var(--display); font-weight: 720; font-size: 20px; color: var(--g);
-      transition: opacity .4s var(--ease);
-    }
-    .case-frame.ready .case-load { opacity: 0; pointer-events: none; }
-    @media (max-width: 520px) {
-      .case-bar { padding: 10px 12px 12px; }
-      .next .label { display: none; }
-      .pill { height: 40px; }
-    }
-    /* ── navbar: one pill with back, site links and next ── */
-    .case-bar { border-bottom: 0; background: #fff; padding: 14px var(--gutter) 18px; }
-    .case-bar .nav { position: absolute; left: 50%; top: 50%; translate: -50% calc(-50% - 2px); }
-    @media (max-width: 1000px) { .case-bar .nav a { padding: 0 14px; } }
-
-    .case-bar { justify-content: center; min-height: 88px; }
-    .nav.one .ic { width: 46px; padding: 0; justify-content: center; font-size: 17px; }
-    .nav.one .sep { align-self: center; width: 1.5px; height: 22px; background: rgba(20,20,20,.18); margin: 0 6px; }
-    .nav.one .nx { font-weight: 600; gap: 6px; }
-    .nav.one .arr { display: inline-block; transition: transform .3s var(--spring); }
-    .nav.one .ic:hover .arr { transform: translateX(-3px); }
-    .nav.one .nx:hover .arr { transform: translateX(3px); }
-    @media ((max-width: 1600px) or (max-height: 860px)) and (min-width: 1001px) { .case-bar { min-height: 78px; } }
-    @media (max-width: 720px) { .case-bar .nav.one { position: static; translate: none; } .nav.one .nx .label, .nav.one a[href="/"] { display: none; } .nav.one .sep { margin: 0 2px; } }
-  </style>
+  <link rel="stylesheet" href="/cx.css?v=17" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
 </head>
-<body id="top">
-  <div class="case-wrap">
+<body id="top" class="page-case">
   <header class="case-bar">
     <nav class="pill nav one" aria-label="Main">
       <a href="/work" class="ic" data-back aria-label="Back to work"><span class="arr">←</span></a>
@@ -99,50 +43,312 @@
       <a href="/alfred" class="nx" aria-label="Next: Alfred"><span class="label">Next: Alfred</span> <span class="arr">→</span></a>
     </nav>
   </header>
-  <main class="case-frame">
+
+  <main class="sc">
     <h1 class="sr-only">CX Operations case study</h1>
-    <div class="case-load">Loading case study…</div>
-    <iframe src="https://idmonk.framer.website/latest-case-studies/cx-case-main-done" title="CX Operations case study" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+
+    <!-- ───────── Hero ───────── -->
+    <section class="sc-hero">
+      <h2 class="sc-hero-h">1 lakh+ tickets, and managers losing <span class="nw">60–90</span> minutes every morning just <span class="serif">deciding who handles what.</span> So I redesigned Stanza Living’s CX tool to decide for them.</h2>
+      <p class="sc-result"><b>The result:</b> urgent tickets now take 61% less agent time, down from 18 hours to 7.</p>
+      <div class="sc-pills"><span class="sc-pill">End-to-end design owner</span><i class="brk" aria-hidden="true"></i><span class="sc-pill">Research → Rollout</span><span class="sc-pill">4 roles, 4 workspaces</span></div>
+      <img class="sc-hero-mock" src="/img/cx/hero-mock-ef6e25a6-1600.webp" srcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" sizes="(max-width: 1200px) 100vw, 1152px" width="1600" height="835" alt="Redesigned CX Operations dashboard for Stanza Living" decoding="async" fetchpriority="high" />
+    </section>
+    <div class="sc-meta sc-wrap">
+      <div><span>Role</span>Product Designer</div>
+      <div><span>Team</span>1 PM + Product, CX, Business &amp; Engineering</div>
+      <div><span>Scope</span>End-to-end product design</div>
+      <div><span>Timeline</span>2 months design</div>
+    </div>
+
+    <!-- ───────── Overview ───────── -->
+    <section class="sc-sec" style="padding-bottom: 0">
+      <div class="sc-wrap sc-over">
+        <div>
+          <h2 class="sc-h3">Overview</h2>
+          <p class="sc-lead">Stanza’s CX tool was built to log tickets, not to run an operation. Calling agents, CX managers, CXMs and their managers all worked from one queue with no priority, no ownership and no shared context.</p>
+          <p class="sc-lead">I shadowed the team, mapped how a ticket really moved, and rebuilt the tool around the one decision each role makes: what to pick next, who to assign, and which issue is bigger than a single ticket.</p>
+        </div>
+        <div>
+          <h2 class="sc-h3">My Role</h2>
+          <p class="sc-lead">I owned the design end to end: research, role definition, workflows and UI. I worked closely with the PM, engineering and CX leadership.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Video ───────── -->
+    <section class="sc-sec">
+      <div class="sc-wrap">
+        <p class="sc-vid-tag"><img src="/img/cx/video-icon-eb4a7c5f-256.webp" width="48" height="48" alt="" loading="lazy" decoding="async" />Video case study · 2:38 mins</p>
+        <h2 class="sc-h">Too long; didn’t read? Watch it <span class="serif">in under 3 minutes.</span></h2>
+        <div class="sc-body">
+          <video class="sc-video" src="https://framerusercontent.com/assets/0s27zAjiXCpWJ4pBrFEFfpwUfbs.mp4" poster="/img/cx/video-poster-18b0a0ac-1600.webp" preload="none" controls playsinline width="1200" height="675"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 01 Problem ───────── -->
+    <section class="sc-sec tight">
+      <div class="sc-wrap">
+        <span class="sc-label">01: The Problem</span>
+        <h2 class="sc-h">CX was scaling faster than <span class="serif">the system behind it.</span></h2>
+        <p class="sc-lead">Stanza’s CX team was handling a growing number of resident issues, but the platform had become more of a ticket repository than an operating system for CX. Managers started every day by distributing tickets manually. Agents then had to decide what to handle first. When a ticket changed hands, the next agent often had to reconstruct the history before taking action. A single ticket could take <span class="nw">15–20</span> minutes of agent effort, while managers spent around <span class="nw">60–90</span> minutes every morning assigning work.</p>
+        <div class="sc-body">
+          <div>
+            <h3 class="sc-sub">Business Problem</h3>
+            <div class="sc-grid-4 sc-stats">
+              <div class="sc-card sc-stat"><b>1 Lakh+ Tickets</b><p class="sc-p">Support tickets piling up across categories</p></div>
+              <div class="sc-card sc-stat"><b><span class="nw">60–90</span> Mins</b><p class="sc-p">Managers spent every morning on manual assignment</p></div>
+              <div class="sc-card sc-stat"><b>Low CSAT</b><p class="sc-p">Leading to poor customer experience and negative reviews</p></div>
+              <div class="sc-card sc-stat"><b>Escalations</b><p class="sc-p">Very frequent L1/L2 escalations for complex issues</p></div>
+            </div>
+          </div>
+          <p class="sc-callout">The problem wasn’t simply that the dashboard looked outdated. The CX operation was relying on people to perform work that the system should have been orchestrating.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 02 Existing system ───────── -->
+    <section class="sc-sec alt">
+      <div class="sc-wrap">
+        <span class="sc-label">02: Understanding Existing System</span>
+        <h2 class="sc-h">Before redesigning it, <span class="serif">I worked inside it.</span></h2>
+        <p class="sc-lead">Before redesigning the experience, I mapped how a ticket moved through the existing system from creation to resolution and studied where agents and managers were losing context, time and control.</p>
+        <div class="sc-body">
+          <img class="sc-shot bleed" src="/img/cx/ticket-flow-67b013d3-1600.webp" srcset="/img/cx/ticket-flow-67b013d3-800.webp 800w, /img/cx/ticket-flow-67b013d3-1600.webp 1600w" sizes="(max-width: 1248px) 100vw, 1200px" width="1600" height="963" alt="Map of how a ticket moved through the old system, from creation to resolution" decoding="async" loading="lazy" />
+          <div>
+            <h3 class="sc-sub">I found 4 systemic gaps in the existing system:</h3>
+            <div class="sc-grid-4">
+              <div class="sc-card sc-edge"><h4 class="sc-t">01. Fragmented ticket context</h4><p class="sc-p">Important information was missing or scattered across different fields and tools. Agents often had to reconstruct the customer’s story.</p></div>
+              <div class="sc-card sc-edge"><h4 class="sc-t">02. No prioritization or queue intelligence</h4><p class="sc-p">Every ticket entered the same queue regardless of severity, category or source. Individual and group level tickets were not differentiated.</p></div>
+              <div class="sc-card sc-edge"><h4 class="sc-t">03. Limited operational visibility for managers</h4><p class="sc-p">Managers had little oversight on agent workload, status or performance. Assignment and monitoring were largely manual.</p></div>
+              <div class="sc-card sc-edge"><h4 class="sc-t">04. Escalation became part of the flow</h4><p class="sc-p">Complex tickets frequently reached L1/L2, with repeated handoffs between teams instead of being resolved at the right level.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 03 Research ───────── -->
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">03: Research &amp; Discovery</span>
+        <h2 class="sc-h">I went where <span class="serif">the work actually happened.</span></h2>
+        <p class="sc-lead">I spoke with CX leadership, agents, managers, Product, Business and Ground Operations. I also shadowed agents, observed manual assignment and reviewed existing tickets.</p>
+        <div class="sc-body">
+          <div class="sc-rgrid">
+            <div class="sc-rcard"><img src="/img/cx/research-r1-4b869114-800.webp" width="800" height="540" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t">Agents had tickets, but <em class="hl">not enough guidance</em></h3><p class="sc-p">The system gave them work, but did not sufficiently help them decide what deserved attention first.</p></div></div>
+            <div class="sc-rcard"><img src="/img/cx/research-r2-cb8f856b-800.webp" width="800" height="540" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t">Managers had become the <em class="hl">routing system</em></h3><p class="sc-p">Manual assignment created a daily dependency and consumed roughly <span class="nw">60–90</span> minutes.</p></div></div>
+            <div class="sc-rcard"><img src="/img/cx/research-r3-da7177b6-800.webp" width="800" height="540" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t"><em class="hl">Context stayed with agents</em>, not tickets</h3><p class="sc-p">Reassignment meant reconstructing the story again.</p></div></div>
+            <div class="sc-rcard"><img src="/img/cx/research-r4-4e8b83d3-800.webp" width="800" height="534" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t">One issue could create <em class="hl">many tickets</em></h3><p class="sc-p">Property-level problems needed a broader operational view.</p></div></div>
+            <div class="sc-rcard wide"><img src="/img/cx/research-r5-3c9198f7-800.webp" srcset="/img/cx/research-r5-3c9198f7-800.webp 800w, /img/cx/research-r5-3c9198f7-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 800px" width="800" height="364" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t">The dashboard showed information, <em class="hl">not always the next action</em></h3><p class="sc-p">The product needed to become more action-oriented.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 04 Insights ───────── -->
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">04: Derived Insights</span>
+        <h2 class="sc-h">Five insights that <span class="serif">rewrote the brief.</span></h2>
+        <p class="sc-lead">These insights reframed the problem from “better ticket handling” to designing an operational decision system.</p>
+        <div class="sc-body">
+          <div class="sc-insights">
+            <div class="sc-ins"><div class="sc-ins-top"><img src="/img/cx/insight-1-44a3481a-480.webp" width="96" height="96" alt="" loading="lazy" decoding="async" /><b>INSIGHT 01</b></div><p>The problem wasn't finding tickets. It was deciding which ticket deserved attention first.</p></div>
+            <div class="sc-ins"><div class="sc-ins-top"><img src="/img/cx/insight-2-fdde31a7-480.webp" width="96" height="96" alt="" loading="lazy" decoding="async" /><b>INSIGHT 02</b></div><p>Managers were spending time routing work instead of managing the operation.</p></div>
+            <div class="sc-ins"><div class="sc-ins-top"><img src="/img/cx/insight-3-006a710d-480.webp" width="96" height="96" alt="" loading="lazy" decoding="async" /><b>INSIGHT 03</b></div><p>Context should travel with the ticket, not with the person.</p></div>
+            <div class="sc-ins"><div class="sc-ins-top"><img src="/img/cx/insight-4-ed7b33b5-480.webp" width="96" height="96" alt="" loading="lazy" decoding="async" /><b>INSIGHT 04</b></div><p>The ticket wasn't always the real unit of the problem. Sometimes the underlying operational issue was.</p></div>
+            <div class="sc-ins"><div class="sc-ins-top"><img src="/img/cx/insight-5-27db7cff-480.webp" width="96" height="96" alt="" loading="lazy" decoding="async" /><b>INSIGHT 05</b></div><p>The system recorded tickets, but didn’t help drive their resolution effectively.</p></div>
+          </div>
+          <div class="sc-brief"><span>Design Brief</span><q>How might we help every CX role take timely, accountable action, while improving visibility and resolution?</q></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 05 Redefining ───────── -->
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">05: Redefining the System</span>
+        <h2 class="sc-h">Not a better dashboard. <span class="serif">A system that runs the operation.</span></h2>
+        <p class="sc-lead">It would have been easy to treat this as a dashboard redesign. But different people were solving different problems, so the product needed to be organized around the decisions each role had to make.</p>
+        <div class="sc-body">
+          <div class="sc-grid-2 sc-roles">
+            <div class="sc-card sc-role"><img src="/img/cx/role-agent-02866b9c.webp" width="278" height="179" alt="" loading="lazy" decoding="async" /><div><h3 class="sc-t">1. Calling Agent</h3><p class="sc-p">Resolve individual resident issues.</p></div></div>
+            <div class="sc-card sc-role"><img src="/img/cx/role-manager-26975b33.webp" width="289" height="183" alt="" loading="lazy" decoding="async" /><div><h3 class="sc-t">2. CX Manager</h3><p class="sc-p">Monitor people, queues and exceptions.</p></div></div>
+            <div class="sc-card sc-role"><img src="/img/cx/role-cxm-fb7dcb3a.webp" width="291" height="169" alt="" loading="lazy" decoding="async" /><div><h3 class="sc-t">3. CXM</h3><p class="sc-p">Coordinate property-level, similar issues.</p></div></div>
+            <div class="sc-card sc-role"><img src="/img/cx/role-cxm-manager-b2fa49b8.webp" width="284" height="168" alt="" loading="lazy" decoding="async" /><div><h3 class="sc-t">4. CXM Manager</h3><p class="sc-p">Manage resources, budgets, configurations.</p></div></div>
+          </div>
+          <p class="sc-statement">The product was designed around what each role needed to decide, not just the tickets each role needed to see.</p>
+          <img class="sc-shot bleed" src="/img/cx/workflow-6cf4e462-1600.webp" srcset="/img/cx/workflow-6cf4e462-800.webp 800w, /img/cx/workflow-6cf4e462-1600.webp 1600w, /img/cx/workflow-6cf4e462-2480.webp 2480w" sizes="(max-width: 1248px) 100vw, 1200px" width="2480" height="1258" alt="Workflow: tickets come in from calls, chats, app requests and emails, a smart queue prioritises and assigns them, resident issues go to calling agents and property issues to CXMs, with their managers overseeing each side" decoding="async" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 06 Designs at a glance ───────── -->
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">06: Designs at a glance</span>
+        <h2 class="sc-h">Four roles, <span class="serif">four workspaces.</span></h2>
+        <p class="sc-lead">Each role sees only what it needs to act on. Pick a role to watch a short walkthrough.</p>
+        <div class="sc-body">
+          <div>
+            <div class="sc-chips" role="tablist" aria-label="Roles">
+              <button class="sc-chip" role="tab" aria-selected="true" aria-controls="sc-role-video" data-src="https://framerusercontent.com/assets/1NS3Mg3pDLKKJJJE54DhzJ2c4J8.mp4">Calling Agent</button>
+              <button class="sc-chip" role="tab" aria-selected="false" aria-controls="sc-role-video" data-src="https://framerusercontent.com/assets/i0CqUESOIydHTa95YddlN8ZP1Q.mp4">CX Manager</button>
+              <button class="sc-chip" role="tab" aria-selected="false" aria-controls="sc-role-video" data-src="https://framerusercontent.com/assets/XKO4JaNEJwP6qUZyPzILXjCxvEw.mp4">CXM</button>
+              <button class="sc-chip" role="tab" aria-selected="false" aria-controls="sc-role-video" data-src="https://framerusercontent.com/assets/pbEpDBpyrTcfDi3mA6I7P3jnewk.mp4">CXM Manager</button>
+            </div>
+            <video id="sc-role-video" class="sc-video" src="https://framerusercontent.com/assets/1NS3Mg3pDLKKJJJE54DhzJ2c4J8.mp4" preload="metadata" controls playsinline loop width="1200" height="675" aria-label="Role walkthrough"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 07 Design decisions ───────── -->
+    <section class="sc-sec alt tight">
+      <div class="sc-wrap">
+        <span class="sc-label">07: Design Decisions</span>
+        <article class="sc-dec">
+          <h3 class="sc-h3">01. Let the system decide <span class="serif">what agents pick next.</span></h3>
+          <p class="sc-lead">We chose a priority queue with round-robin assignment because managers spent <span class="nw">60–90</span> minutes every morning routing tickets by hand. It helped calling agents always know their next ticket.</p>
+          <div class="sc-ba">
+            <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">Managers manually distributed tickets and agents decided what to pick up first.</p></div>
+            <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">A priority-driven queue and round-robin assignment gave agents a clear next ticket.</p></div>
+          </div>
+          <img class="sc-shot raw" src="/img/cx/decision-1-55d80655-1600.webp" srcset="/img/cx/decision-1-55d80655-800.webp 800w, /img/cx/decision-1-55d80655-1600.webp 1600w, /img/cx/decision-1-55d80655-2480.webp 2480w" sizes="(max-width: 1248px) 100vw, 1200px" width="2480" height="1096" alt="Calling agent queue sorted by priority, with the next ticket assigned automatically" decoding="async" loading="lazy" />
+        </article>
+        <article class="sc-dec">
+          <h3 class="sc-h3">02. Make every ticket <span class="serif">carry its own story.</span></h3>
+          <p class="sc-lead">We made the ticket carry its own history because agents spent <span class="nw">15–20</span> minutes rebuilding context on every handover. It helped agents call residents already prepared.</p>
+          <div class="sc-ba">
+            <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">When a ticket changed hands, agents previously had to piece together the history themselves.</p></div>
+            <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">The new workspace brought together customer context, ownership, severity, escalation, conversations, call logs, remarks, timeline and available actions.</p></div>
+          </div>
+          <img class="sc-shot raw" src="/img/cx/decision-2-db518a01-1600.webp" srcset="/img/cx/decision-2-db518a01-800.webp 800w, /img/cx/decision-2-db518a01-1600.webp 1600w, /img/cx/decision-2-db518a01-2480.webp 2480w" sizes="(max-width: 1248px) 100vw, 1200px" width="2480" height="2168" alt="Ticket workspace showing resident context, ownership, severity, conversations and actions in one view" decoding="async" loading="lazy" />
+        </article>
+        <article class="sc-dec">
+          <h3 class="sc-h3">03. One property issue, <span class="serif">one owner.</span></h3>
+          <p class="sc-lead">A common problem in one property could affect many residents and create multiple tickets. Treating each ticket separately made it easy to miss the bigger issue. CXM brought related tickets together so teams could see and address the underlying problem.</p>
+          <div class="sc-ba">
+            <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">Resident → Individual ticket → Resolution</p></div>
+            <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">Related residents → Related tickets → Underlying issue → Coordinated resolution</p></div>
+          </div>
+          <img class="sc-shot raw" src="/img/cx/decision-3-aed5b0e8-1600.webp" srcset="/img/cx/decision-3-aed5b0e8-800.webp 800w, /img/cx/decision-3-aed5b0e8-1600.webp 1600w, /img/cx/decision-3-aed5b0e8-2480.webp 2480w" sizes="(max-width: 1248px) 100vw, 1200px" width="2480" height="2876" alt="CXM workspace grouping related tickets from one property under a single issue" decoding="async" loading="lazy" />
+        </article>
+        <article class="sc-dec">
+          <h3 class="sc-h3">04. One timeline, <span class="serif">so ownership never slips.</span></h3>
+          <p class="sc-lead">I introduced a timeline that brought key events, ownership changes, actions, escalations, SLA breaches and remarks into one shared history.</p>
+          <div class="sc-ba">
+            <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">The ticket had a state, but its journey was hard to reconstruct.</p></div>
+            <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">The ticket tells its story chronologically.<br />“What happened → who acted → what happened next?”</p></div>
+          </div>
+          <img class="sc-shot raw" src="/img/cx/decision-4-aaf8ff24-1600.webp" srcset="/img/cx/decision-4-aaf8ff24-800.webp 800w, /img/cx/decision-4-aaf8ff24-1600.webp 1600w, /img/cx/decision-4-aaf8ff24-2480.webp 2472w" sizes="(max-width: 1248px) 100vw, 1200px" width="2472" height="2192" alt="Chronological ticket timeline with ownership changes, escalations and remarks" decoding="async" loading="lazy" />
+        </article>
+        <article class="sc-dec">
+          <h3 class="sc-h3">05. Managers stop routing tickets and <span class="serif">start running the floor.</span></h3>
+          <p class="sc-lead">With routing automated, managers no longer sat in the middle of every ticket. Their job became watching the operation and stepping in when something broke.</p>
+          <div class="sc-ba">
+            <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">Managers were part of the routing mechanism. They lost <span class="nw">60–90</span> mins every day to manual routing.</p></div>
+            <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">Managers oversee exceptions, not every ticket.</p></div>
+          </div>
+          <img class="sc-shot raw" src="/img/cx/decision-5-e5dfb146-1600.webp" srcset="/img/cx/decision-5-e5dfb146-800.webp 800w, /img/cx/decision-5-e5dfb146-1600.webp 1600w, /img/cx/decision-5-e5dfb146-2480.webp 2480w" sizes="(max-width: 1248px) 100vw, 1200px" width="2480" height="2952" alt="CX manager dashboard showing live agent workload, SLA risks and exceptions" decoding="async" loading="lazy" />
+        </article>
+        <article class="sc-dec">
+          <h3 class="sc-h3">06. Put the fix <span class="serif">next to the person who can make it.</span></h3>
+          <p class="sc-lead">Some tickets required money or petty procurement to resolve. Previously, waiting for approvals could slow down resolution.</p>
+          <div class="sc-ba">
+            <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">Small operational expenses often became blockers because resolution depended on lengthy approval processes.</p></div>
+            <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">Resolvers get a petty-cash budget, so a small purchase can fix the problem right away.</p></div>
+          </div>
+          <img class="sc-shot raw" src="/img/cx/decision-6-404ac58d-1600.webp" srcset="/img/cx/decision-6-404ac58d-800.webp 800w, /img/cx/decision-6-404ac58d-1600.webp 1600w, /img/cx/decision-6-404ac58d-2480.webp 2480w" sizes="(max-width: 1248px) 100vw, 1200px" width="2480" height="2754" alt="Resolver view with a petty-cash budget for small purchases on a ticket" decoding="async" loading="lazy" />
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── 08 Impact ───────── -->
+    <section class="sc-sec alt" style="padding-top: 0">
+      <div class="sc-wrap">
+        <span class="sc-label">08: Impact &amp; Metrics</span>
+        <h2 class="sc-h">Every problem I set out to solve, <span class="serif">and what changed.</span></h2>
+        <div class="sc-body sc-pt">
+          <div class="sc-pt-head" aria-hidden="true"><span>The problem</span><span></span><span>What I designed</span><span></span><span>The result</span></div>
+          <div class="sc-pt-row"><div class="sc-pt-prob"><small>Problem 01</small><p>Managers spent <span class="nw">60–90</span> mins every morning assigning tickets by hand.</p></div><i class="sc-arr" aria-hidden="true">→</i><p class="sc-pt-des">A priority-driven queue with round-robin assignment gives agents a clear next ticket.</p><i class="sc-arr" aria-hidden="true">→</i><div class="sc-pt-res"><small>Qualitative</small><p class="sc-pt-pill">Routing moved from managers to the system</p><span>Managers oversee exceptions, not every ticket</span></div></div>
+          <div class="sc-pt-row"><div class="sc-pt-prob"><small>Problem 02</small><p>Agents rebuilt the customer’s story on every handoff, before every call.</p></div><i class="sc-arr" aria-hidden="true">→</i><p class="sc-pt-des">A ticket timeline and AI-generated transcripts make context travel with the ticket.</p><i class="sc-arr" aria-hidden="true">→</i><div class="sc-pt-res"><small>Measured</small><p class="sc-pt-num">62.5%</p><p class="sc-pt-big">less pre-call time</p><span>4 mins → 1.5 mins per ticket</span></div></div>
+          <div class="sc-pt-row"><div class="sc-pt-prob"><small>Problem 03</small><p>Every ticket sat in the same queue, regardless of severity or source.</p></div><i class="sc-arr" aria-hidden="true">→</i><p class="sc-pt-des">Contextual classification and assignment to the right owner, with a human in the loop.</p><i class="sc-arr" aria-hidden="true">→</i><div class="sc-pt-res"><small>Measured</small><p class="sc-pt-num">61%</p><p class="sc-pt-big">less agent intervention time</p><span>18 hrs → 7 hrs on high-priority tickets</span></div></div>
+          <div class="sc-pt-row"><div class="sc-pt-prob"><small>Problem 04</small><p>One property issue created many separate tickets, so the bigger problem was missed.</p></div><i class="sc-arr" aria-hidden="true">→</i><p class="sc-pt-des">A CXM role groups related tickets into one underlying issue.</p><i class="sc-arr" aria-hidden="true">→</i><div class="sc-pt-res"><small>Qualitative</small><p class="sc-pt-pill">One coordinated resolution</p><span>instead of ticket-by-ticket handling</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 09 Learnings ───────── -->
+    <section class="sc-sec">
+      <div class="sc-wrap">
+        <span class="sc-label">09: Learnings &amp; Reflections</span>
+        <h2 class="sc-h">What I’d carry <span class="serif">into the next project.</span></h2>
+        <div class="sc-body sc-grid-2">
+          <div class="sc-card"><h3 class="sc-t">01. Question the brief</h3><p class="sc-p">I was asked to redesign a dashboard. The real fix was changing who decides what happens next.</p></div>
+          <div class="sc-card"><h3 class="sc-t">02. Design for decisions, not data</h3><p class="sc-p">Every screen got simpler once I asked what each role needed to decide.</p></div>
+          <div class="sc-card"><h3 class="sc-t">03. Small fixes, big wins</h3><p class="sc-p">Putting context inside the ticket cut call prep from 4 minutes to 1.5.</p></div>
+          <div class="sc-card"><h3 class="sc-t">04. Measure routing from day one</h3><p class="sc-p">Next time I’d track routing impact from launch, so the time managers save shows up in numbers, not just feedback.</p></div>
+        </div>
+      </div>
+    </section>
   </main>
-  </div>
 
+  <!-- ───────── Contact ───────── -->
+  <footer id="contact" class="contact">
+    <div class="contact-inner">
+      <div class="contact-top">
+        <div>
+          <h2 class="contact-title">Let's build <span class="serif">something.</span><br /><span class="soft">Open to freelance, full&#8209;time &amp; side projects.</span></h2>
+          <div class="contact-links">
+            <a class="pill pill-white" href="https://wa.me/917992202687" target="_blank" rel="noopener" aria-label="WhatsApp +91 79922 02687">WhatsApp <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+            <a class="pill pill-white" href="#" target="_blank" rel="noopener" data-linkedin>LinkedIn <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+            <a class="pill pill-white" href="#" target="_blank" rel="noopener" data-resume>Résumé <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+            <a class="pill pill-white" href="#" data-mailto>Email <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="clock-card">
+          <span class="clock-badge">local time</span>
+          <span class="clock-city" data-city>Gurugram, India</span>
+          <span class="clock-time mono" data-clock>--:--</span>
+          <span class="clock-status"><i></i><span data-status>online</span></span>
+        </div>
+      </div>
+      <p class="giant" aria-hidden="true">Animesh C</p>
+      <div class="contact-foot">
+        <span>© <span data-year></span> <span data-footer-name>Animesh C</span></span>
+        <span class="mono">designed &amp; coded by hand</span>
+      </div>
+    </div>
+  </footer>
 
+  <a class="to-top" href="#top" data-to-top aria-label="Back to top"><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-label">Back to top</span></a>
+
+  <!-- sound + custom cursor: desktop with a mouse only; phones and tablets skip both downloads -->
+  <script>if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches) ["/cursor.js?v=3", "/sound.js?v=3"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); });</script>
   <script>
-    var f = document.querySelector(".case-frame");
-    f.querySelector("iframe").addEventListener("load", function () { f.classList.add("ready"); });
-    // Go back to the exact spot on the homepage when we came from it.
-    document.querySelector("[data-back]").addEventListener("click", function (e) {
-      try {
-        var r = document.referrer && new URL(document.referrer);
-        if (r && r.origin === location.origin && (r.pathname === "/" || r.pathname === "/index.html" || r.pathname === "/work" || r.pathname === "/work.html") && history.length > 1) {
-          e.preventDefault(); history.back();
-        }
-      } catch (_) {}
-    });
-  </script>
-  <script>
-    /* Back/Next bar: shown at the top, slides away while you read down, slides back when you scroll up.
-       The case study lives in a Framer iframe, which reports its scroll position with postMessage. */
     (function () {
-      var w = document.querySelector(".case-wrap"), bar = w.querySelector(".case-bar"), last = 0;
-      function setH() { w.style.setProperty("--bar-h", bar.offsetHeight + "px"); }
-      setH(); addEventListener("resize", setH);
-      var frame = w.querySelector(".case-frame");
-      function park() { frame.classList.toggle("is-parked", scrollY > 2); }
-      park(); addEventListener("scroll", park, { passive: true });
-      addEventListener("message", function (e) {
-        if (e.origin !== "https://idmonk.framer.website") return;
-        var y = e.data && e.data.acScroll;
-        if (typeof y !== "number") return;
-        var d = y - last;
-        if (y < 8) w.classList.remove("is-scrolled", "bar-hidden");
-        else {
-          w.classList.add("is-scrolled");
-          if (d > 4) w.classList.add("bar-hidden");
-          else if (d < -4) w.classList.remove("bar-hidden");
-        }
-        last = y;
+      // Back: return to the exact spot on the homepage or work page when we came from it.
+      document.querySelector("[data-back]").addEventListener("click", function (e) {
+        try {
+          var r = document.referrer && new URL(document.referrer);
+          if (r && r.origin === location.origin && /^\/(index\.html|work(\.html)?)?$/.test(r.pathname) && history.length > 1) { e.preventDefault(); history.back(); }
+        } catch (_) {}
       });
+      // Bar slides away while reading down, back when scrolling up.
+      var bar = document.querySelector(".case-bar"), last = scrollY;
+      addEventListener("scroll", function () {
+        var y = scrollY, d = y - last;
+        if (y < 80 || d < -4) bar.classList.remove("bar-hidden");
+        else if (d > 4) bar.classList.add("bar-hidden");
+        last = y;
+      }, { passive: true });
+      // Role chips
+      var chips = document.querySelectorAll(".sc-chip");
+      var rv = document.getElementById("sc-role-video");
+      chips.forEach(function (c) { c.addEventListener("click", function () { if (c.getAttribute("aria-selected") === "true") return; chips.forEach(function (o) { o.setAttribute("aria-selected", o === c ? "true" : "false"); }); var was = rv && !rv.paused; rv.src = c.dataset.src; rv.load(); if (was) rv.play().catch(function () {}); rv.setAttribute("aria-label", c.textContent + " walkthrough"); }); });
     })();
   </script>
   <script src="/about.js?v=23" defer></script>
