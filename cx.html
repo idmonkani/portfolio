@@ -351,7 +351,7 @@
       chips.forEach(function (c) { c.addEventListener("click", function () { if (c.getAttribute("aria-selected") === "true") return; chips.forEach(function (o) { o.setAttribute("aria-selected", o === c ? "true" : "false"); }); var was = rv && !rv.paused; rv.src = c.dataset.src; rv.load(); if (was) rv.play().catch(function () {}); rv.setAttribute("aria-label", c.textContent + " walkthrough"); }); });
     })();
   </script>
-  <script src="/about.js?v=23" defer></script>
+  <script src="/about.js?v=24" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>

@@ -347,7 +347,7 @@
       if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target, hv = v.closest(".al-dec"); if (e.isIntersecting) { if (!v.src) { if (hv) v.preload = "metadata"; v.src = v.dataset.src + (hv ? "#t=0.1" : ""); } if (!hv) v.play().catch(function () {}); } else if (v.src) v.pause(); }); }, { rootMargin: "200px" }); vids.forEach(function (v) { io.observe(v); }); } else vids.forEach(function (v) { v.src = v.dataset.src; v.autoplay = true; });
     })();
   </script>
-  <script src="/about.js?v=23" defer></script>
+  <script src="/about.js?v=24" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>

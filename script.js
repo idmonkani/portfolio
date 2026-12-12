@@ -351,3 +351,26 @@ setInterval(tick, 15000);
   // late images can grow the page: settle once more
   setTimeout(toFooter, 900);
 })();
+
+/* ── Faster page switches: fetch the next page's HTML before the click ──
+   Main nav pages warm up once this page is idle; any other internal link warms
+   on hover or touch. The browser keeps that HTML for a minute (vercel.json),
+   so the click is answered from cache instead of a fresh trip to the server. */
+(() => {
+  const seen = new Set([location.pathname]);
+  const warm = (href) => {
+    let u; try { u = new URL(href, location.href); } catch (_) { return; }
+    if (u.origin !== location.origin || /\.[a-z0-9]+$/i.test(u.pathname) || seen.has(u.pathname)) return;
+    seen.add(u.pathname);
+    fetch(u.pathname, { credentials: "same-origin", priority: "low" }).catch(() => {});
+  };
+  const c = navigator.connection;
+  if (!(c && (c.saveData || /2g/.test(c.effectiveType || "")))) {
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1200));
+    const go = () => idle(() => document.querySelectorAll('nav a[href^="/"]').forEach((a) => warm(a.href)));
+    document.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
+  }
+  const intent = (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) warm(a.href); };
+  addEventListener("pointerover", intent, { passive: true });
+  addEventListener("touchstart", intent, { passive: true });
+})();
