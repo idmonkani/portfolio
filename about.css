@@ -460,3 +460,25 @@
 
 /* About on phone: the lead fills up to 90% of the width instead of short balanced lines */
 @media (max-width: 600px) { .ab-lead.ab-lead { text-wrap: wrap; max-width: 90%; } }
+
+/* Work & education on phone: slim rail, full-width cards, logo as a corner badge */
+@media (max-width: 600px) {
+  .tl::before { left: 7px; top: 8px; bottom: 40px; }
+  .tl-row:last-child::after { left: 2px; top: 30px; }
+  .tl-sep, .tl-row { grid-template-columns: 16px minmax(0, 1fr); column-gap: 16px; }
+  .tl-sep { padding: 24px 0 8px; }
+  .tl-sep i { width: 6px; height: 6px; box-shadow: 0 0 0 4px #fff; }
+  .tl-row { padding: 8px 0; }
+  .tl-dot { width: 14px; height: 14px; border-width: 3px; box-shadow: 0 0 0 4px #fff; margin-top: 6px; }
+  .tl-yr { margin-bottom: 8px; gap: 8px; }
+  .tl-yr .serif { font-size: 26px; }
+  .tl-yr small { font-size: 10px; }
+  .tl-card { display: block; position: relative; padding: 20px; border-radius: 20px; }
+  .tl-logo { position: absolute; top: 16px; right: 16px; width: 56px; height: 30px; }
+  .tl-logo.lg-nid { width: 30px; height: 40px; }
+  .tl-co { font-size: 20px; line-height: 1.2; padding-right: 64px; text-wrap: wrap; }
+  .tl-role { margin-top: 4px; font-size: 13px; line-height: 1.4; }
+  .tl-desc { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+  .tl-list { margin-top: 8px; gap: 6px; font-size: 14px; line-height: 1.45; }
+  .tl-list li { padding-left: 14px; }
+}
