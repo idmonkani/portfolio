@@ -530,3 +530,6 @@
 .sc-label { margin-bottom: 16px; }
 .sc-body { margin-top: 40px; }
 @media (max-width: 1024px) { .sc-body { margin-top: 32px; } }
+
+/* ── CX on phone: business problem card titles one weight lighter ── */
+@media (max-width: 600px) { .sc-cx .sc-stat b { font-weight: 500; } }
