@@ -310,3 +310,11 @@
 /* insights + design brief: same white container as the research cards */
 .sc-insights { background: #fff; border: 1px solid rgba(31, 61, 255, .12); box-shadow: 0 12px 32px -20px rgba(20, 60, 160, .25); }
 .sc-brief { background: #fff; border: 1px solid rgba(31, 61, 255, .12); }
+
+/* nav floats like the main site header (pill 12px from the top), no white strip; the hero runs underneath */
+.case-bar { position: fixed; top: 0; left: 0; right: 0; min-height: 0; padding: 12px var(--gutter) 0; background: transparent; pointer-events: none; }
+.case-bar > *, .case-bar .nav { pointer-events: auto; }
+.case-bar .nav { position: static; translate: none; }
+.sc-hero { padding-top: 168px; }
+@media (max-width: 720px) { .case-bar { padding: 16px 8px 0; } }
+@media (max-width: 600px) { .sc-hero { padding-top: 96px; } }

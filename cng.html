@@ -88,6 +88,13 @@
     .nav.one .nx:hover .arr { transform: translateX(3px); }
     @media ((max-width: 1600px) or (max-height: 860px)) and (min-width: 1001px) { .case-bar { min-height: 78px; } }
     @media (max-width: 720px) { .case-bar .nav.one { position: static; translate: none; } .nav.one .nx .label, .nav.one a[href="/"] { display: none; } .nav.one .sep { margin: 0 2px; } }
+  
+    /* nav floats like the main site header (pill 12px from the top), no white strip; the case study runs underneath */
+    .case-bar { background: transparent; min-height: 0; padding: 12px var(--gutter) 0; pointer-events: none; }
+    .case-bar > *, .case-bar .nav { pointer-events: auto; }
+    .case-bar .nav { position: static; translate: none; }
+    .case-frame { margin-top: 0; }
+    @media (max-width: 720px) { .case-bar { padding: 16px 8px 0; } }
   </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>

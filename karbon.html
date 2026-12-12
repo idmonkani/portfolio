@@ -97,6 +97,13 @@
       .case-intro p:last-child { font-size: 15px; color: var(--g); line-height: 1.5; }
       .case-frame { flex: none; aspect-ratio: 16 / 9; margin: 0 var(--gutter); border-radius: 16px; overflow: hidden; background: #111; }
     }
+  
+    /* nav floats like the main site header (pill 12px from the top), no white strip; the case study runs underneath */
+    .case-bar { background: transparent; min-height: 0; padding: 12px var(--gutter) 0; pointer-events: none; }
+    .case-bar > *, .case-bar .nav { pointer-events: auto; }
+    .case-bar .nav { position: static; translate: none; }
+    .case-frame { margin-top: 0; }
+    @media (max-width: 720px) { .case-bar { padding: 16px 8px 0; } }
   </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
