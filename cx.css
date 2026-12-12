@@ -512,3 +512,16 @@
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3.5 13.5 8 9 12.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 }
 @media (max-width: 600px) { .sc-m .sc-over { gap: 32px; } }
+
+/* ── Case studies on phone: headings fill the line (no balanced half-width lines) ── */
+@media (max-width: 600px) {
+  .sc-m :is(.sc-hero-h, .sc-h, .sc-h3, .sc-sub, .sc-t, .sc-lead, .sc-result) { text-wrap: wrap; max-width: 100%; }
+  .sc-m .sc-sub { max-width: 100%; }
+}
+
+/* ── Case studies on phone: 12px between a card's title and its text ── */
+@media (max-width: 600px) {
+  .sc-m .sc-card .sc-t + .sc-p, .sc-m .sc-card .sc-t + p { margin-top: 12px; }
+  .sc-m .sc-role > div { gap: 0; }
+  .sc-m .sc-rbody .sc-t + .sc-p { margin-top: 12px; }
+}
