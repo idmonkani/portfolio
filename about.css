@@ -482,3 +482,14 @@
   .tl-list { margin-top: 8px; gap: 6px; font-size: 14px; line-height: 1.45; }
   .tl-list li { padding-left: 14px; }
 }
+
+/* About: scannable bio lists */
+.ab-pts { margin-top: 28px; }
+.ab-pts-h { margin: 0 0 12px; font-family: var(--mono, ui-monospace, monospace); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.ab-pts ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.ab-pts li { position: relative; padding-left: 20px; color: var(--muted); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.ab-pts li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); opacity: .55; }
+.ab-pts li b { color: var(--ink); font-weight: 600; }
+.ab-pts-m { white-space: nowrap; opacity: .8; }
+.ab-pts-off { margin: 16px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; font-style: italic; }
+@media (max-width: 600px) { .ab-pts { margin-top: 24px; } .ab-pts li, .ab-pts-off { font-size: 15px; } .ab-pts ul { gap: 8px; } }
