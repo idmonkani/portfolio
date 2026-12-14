@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://framerusercontent.com" />
   <link rel="preload" as="image" href="/img/cx/hero-mock-ef6e25a6-1600.webp" imagesrcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" imagesizes="(max-width: 1200px) 100vw, 1152px" />
-  <link rel="stylesheet" href="/style.css?v=58" />
+  <link rel="stylesheet" href="/style.css?v=59" />
   <link rel="stylesheet" href="/cx.css?v=47" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -201,7 +201,7 @@
               <button class="sc-chip" role="tab" aria-selected="false" aria-controls="sc-role-video" data-src="https://framerusercontent.com/assets/XKO4JaNEJwP6qUZyPzILXjCxvEw.mp4">CXM</button>
               <button class="sc-chip" role="tab" aria-selected="false" aria-controls="sc-role-video" data-src="https://framerusercontent.com/assets/pbEpDBpyrTcfDi3mA6I7P3jnewk.mp4">CXM Manager</button>
             </div>
-            <video id="sc-role-video" class="sc-video" src="https://framerusercontent.com/assets/1NS3Mg3pDLKKJJJE54DhzJ2c4J8.mp4" preload="metadata" controls playsinline loop width="1200" height="675" aria-label="Role walkthrough"></video>
+            <video id="sc-role-video" class="sc-video" data-src="https://framerusercontent.com/assets/1NS3Mg3pDLKKJJJE54DhzJ2c4J8.mp4" preload="none" controls playsinline loop width="1200" height="675" aria-label="Role walkthrough"></video>
           </div>
         </div>
       </div>
@@ -380,6 +380,8 @@
       // Role chips
       var chips = document.querySelectorAll(".sc-chip");
       var rv = document.getElementById("sc-role-video");
+      // Load the role video only when it is close to the screen (it is ~15 MB)
+      if (rv && rv.dataset.src) { var arm = function () { if (!rv.getAttribute("src")) { rv.preload = "metadata"; rv.src = rv.dataset.src; } }; if ("IntersectionObserver" in window) { var rio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { arm(); rio.disconnect(); } }, { rootMargin: "600px 0px" }); rio.observe(rv); } else arm(); }
       chips.forEach(function (c) { c.addEventListener("click", function () { if (c.getAttribute("aria-selected") === "true") return; chips.forEach(function (o) { o.setAttribute("aria-selected", o === c ? "true" : "false"); }); var was = rv && !rv.paused; rv.src = c.dataset.src; rv.load(); if (was) rv.play().catch(function () {}); rv.setAttribute("aria-label", c.textContent + " walkthrough"); }); });
     })();
   </script>
