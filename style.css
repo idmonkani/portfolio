@@ -1748,3 +1748,7 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
 @media (max-width: 600px) { .pg-win-card { padding: 24px 20px 20px; } .pg-win-p { font-size: 14px; } }
 
 .playground.is-game { isolation: isolate; }
+
+/* section headers: the side note sits on the heading's centre line, not its baseline (2026-12-15) */
+.section-head, .wall-head { align-items: center; }
+.section-head .section-note, .wall-head .section-note { margin-block: 0; }

@@ -147,15 +147,15 @@ if (!reduce && matchMedia("(pointer: fine)").matches) {
   });
 }
 
-/* ── Playground: a 30-second matching game ──
+/* ── Playground: a 20-second matching game ──
    The stickers drop into a pile at the bottom when the board comes into view. Each one leaves a
    dashed outline of its own shape on the wall; drag every sticker onto its outline before the
-   30-second timer runs out. Win: they all glow, then fall back into the pile for another go. */
+   20-second timer runs out. Win: they all glow, then fall back into the pile for another go. */
 const play = $("[data-playground]");
 const stickers = $$(".sticker", play);
 (() => {
   if (!play || !stickers.length) return;
-  const LIMIT = 30;
+  const LIMIT = 20;
   const imgs = stickers.map((s) => $("img", s));
   imgs.forEach((im) => { im.loading = "eager"; });
   play.classList.add("is-game");
@@ -163,7 +163,7 @@ const stickers = $$(".sticker", play);
   const hud = document.createElement("div");
   hud.className = "pg-hud";
   hud.setAttribute("aria-live", "polite");
-  hud.innerHTML = '<span class="pg-time">0:30</span><span class="pg-count">0/' + stickers.length + '</span><span class="pg-msg">Drag one to start</span>';
+  hud.innerHTML = '<span class="pg-time">0:20</span><span class="pg-count">0/' + stickers.length + '</span><span class="pg-msg">Drag one to start</span>';
   play.appendChild(hud);
   const tEl = $(".pg-time", hud), cEl = $(".pg-count", hud), mEl = $(".pg-msg", hud);
 
@@ -313,7 +313,7 @@ const stickers = $$(".sticker", play);
     clearInterval(timer);
     timer = setInterval(() => {
       const left = LIMIT - (performance.now() - t0) / 1000;
-      tEl.textContent = fmt(left); play.classList.toggle("is-low", left <= 10);
+      tEl.textContent = fmt(left); play.classList.toggle("is-low", left <= 5);
       if (left <= 0) lose();
     }, 100);
   }

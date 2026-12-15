@@ -334,7 +334,7 @@
 .wall-head {
   position: relative; z-index: 2; max-width: 1280px; margin: 0 auto;
   padding: clamp(36px, 4vw, 56px) var(--gutter) clamp(28px, 3vw, 44px);
-  display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
 }
 .wall-head .display { color: #fff; }
 .wall-head .muted { color: #b8c2ff; }
