@@ -147,44 +147,265 @@ if (!reduce && matchMedia("(pointer: fine)").matches) {
   });
 }
 
-/* ── Playground: drag stickers, double-click to tidy ── */
+/* ── Playground: a 30-second matching game ──
+   The stickers drop into a pile at the bottom when the board comes into view. Each one leaves a
+   dashed outline of its own shape on the wall; drag every sticker onto its outline before the
+   30-second timer runs out. Win: they all glow, then fall back into the pile for another go. */
 const play = $("[data-playground]");
 const stickers = $$(".sticker", play);
-const home = stickers.map((s) => [s.style.getPropertyValue("--x"), s.style.getPropertyValue("--y")]);
-let z = 10;
-stickers.forEach((s) => {
-  s.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    s.setPointerCapture(e.pointerId);
-    s.classList.add("dragging");
-    s.style.zIndex = ++z;
-    const pr = play.getBoundingClientRect();
-    const sr = s.getBoundingClientRect();
-    const ox = e.clientX - sr.left, oy = e.clientY - sr.top;
-    const move = (ev) => {
-      const x = Math.max(0, Math.min(ev.clientX - pr.left - ox, pr.width - sr.width));
-      const y = Math.max(0, Math.min(ev.clientY - pr.top - oy, pr.height - sr.height));
-      s.style.left = x + "px";
-      s.style.top = y + "px";
-    };
-    const up = () => {
-      s.classList.remove("dragging");
-      s.removeEventListener("pointermove", move);
-      s.removeEventListener("pointerup", up);
-    };
-    s.addEventListener("pointermove", move);
-    s.addEventListener("pointerup", up);
+(() => {
+  if (!play || !stickers.length) return;
+  const LIMIT = 30;
+  const imgs = stickers.map((s) => $("img", s));
+  imgs.forEach((im) => { im.loading = "eager"; });
+  play.classList.add("is-game");
+
+  const hud = document.createElement("div");
+  hud.className = "pg-hud";
+  hud.setAttribute("aria-live", "polite");
+  hud.innerHTML = '<span class="pg-time">0:30</span><span class="pg-count">0/' + stickers.length + '</span><span class="pg-msg">Drag one to start</span>';
+  play.appendChild(hud);
+  const tEl = $(".pg-time", hud), cEl = $(".pg-count", hud), mEl = $(".pg-msg", hud);
+
+  const sils = stickers.map((s) => {
+    const c = document.createElement("canvas");
+    c.className = "pg-sil";
+    c.setAttribute("aria-hidden", "true");
+    play.insertBefore(c, play.firstChild);
+    return c;
   });
-});
-const tidy = () => stickers.forEach((s, i) => { s.style.left = home[i][0]; s.style.top = home[i][1]; });
-play.addEventListener("dblclick", tidy);
-/* touch: two quick taps on the empty mat tidy up too (phones don't always send dblclick) */
-let lastMatTap = 0;
-play.addEventListener("pointerup", (e) => {
-  if (e.pointerType === "mouse" || e.target !== play) return;
-  const now = Date.now();
-  if (now - lastMatTap < 320) { tidy(); lastMatTap = 0; } else lastMatTap = now;
-});
+
+  let slots = [], placed = new Set(), state = "idle", t0 = 0, timer = 0, z = 20, dropped = false;
+  const sz = (s) => [s.offsetWidth, s.offsetHeight];
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  // ── layout: hand-composed scatter of outlines (centre x, centre y as a share of the board, tilt) ──
+  // order: books, gym, music, podcast, art, photography, writing, movies, cardio.
+  // writing + cardio sit low on purpose, so the pile half-hides them.
+  const WIDE = [[.12, .25, -8], [.32, .17, 5], [.53, .27, -6], [.73, .19, 7], [.89, .47, -5], [.22, .57, 6], [.07, .79, -7], [.47, .58, -3], [.69, .72, 8]];
+  const NARROW = [[.25, .13, -8], [.71, .16, 6], [.49, .30, -5], [.19, .42, 6], [.79, .40, -6], [.35, .58, 5], [.74, .61, -4], [.15, .81, -7], [.63, .85, 7]];
+  const PAD = 10;
+  function layout() {
+    const W = play.clientWidth, narrow = W < 600;
+    const H = narrow ? 540 : Math.round(Math.max(520, Math.min(600, W * 0.48)));
+    play.style.height = H + "px";
+    const spots = narrow ? NARROW : WIDE;
+    slots = stickers.map((s, i) => {
+      const [w, h] = sz(s), [fx, fy, r] = spots[i];
+      const x = Math.round(Math.max(8, Math.min(W - w - 8, fx * W - w / 2)));
+      const y = Math.round(Math.max(narrow ? 46 : 54, Math.min(H - h - 8, fy * H - h / 2)));
+      return { x, y, r };
+    });
+    sils.forEach((c, i) => {
+      const [w, h] = sz(stickers[i]);
+      c.style.left = slots[i].x - PAD + "px"; c.style.top = slots[i].y - PAD + "px";
+      c.style.width = w + PAD * 2 + "px"; c.style.height = h + PAD * 2 + "px";
+      c.style.rotate = slots[i].r + "deg";
+    });
+  }
+
+  // ── outline: trace the sticker's own edge (Moore neighbour walk), smooth it, draw it as a
+  //    pressed-in shape with round dashes ──
+  function contour(im, w, h, grow) {
+    const m = document.createElement("canvas"), W = w + PAD * 2, H = h + PAD * 2;
+    m.width = W; m.height = H;
+    const g = m.getContext("2d", { willReadFrequently: true });
+    for (let a = 0; a < 16; a++) g.drawImage(im, PAD + Math.cos(a / 8 * Math.PI) * grow, PAD + Math.sin(a / 8 * Math.PI) * grow, w, h);
+    const px = g.getImageData(0, 0, W, H).data;
+    const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H && px[(y * W + x) * 4 + 3] > 90;
+    let sx = -1, sy = -1;
+    for (let y = 0; y < H && sx < 0; y++) for (let x = 0; x < W; x++) if (inside(x, y)) { sx = x; sy = y; break; }
+    if (sx < 0) return [];
+    const dx = [1, 1, 0, -1, -1, -1, 0, 1], dy = [0, 1, 1, 1, 0, -1, -1, -1];
+    const pts = [[sx, sy]];
+    let cx = sx, cy = sy, dir = 7, guard = W * H;
+    do {
+      let found = false;
+      for (let k = 0; k < 8; k++) {
+        const d = (dir + 6 + k) % 8, nx = cx + dx[d], ny = cy + dy[d];
+        if (inside(nx, ny)) { cx = nx; cy = ny; dir = d; found = true; break; }
+      }
+      if (!found) break;
+      pts.push([cx, cy]);
+    } while ((cx !== sx || cy !== sy) && --guard);
+    // light smoothing: average each point with its neighbours, then keep every 3rd
+    const n = pts.length, sm = [];
+    for (let i = 0; i < n; i += 3) {
+      let ax = 0, ay = 0;
+      for (let k = -3; k <= 3; k++) { const p = pts[(i + k + n) % n]; ax += p[0]; ay += p[1]; }
+      sm.push([ax / 7, ay / 7]);
+    }
+    return sm;
+  }
+  function pathOf(ctx, pts, d, keep) {
+    if (!keep) ctx.beginPath();
+    const n = pts.length, mid = (a, b) => [(a[0] + b[0]) / 2 * d, (a[1] + b[1]) / 2 * d];
+    let p = mid(pts[n - 1], pts[0]);
+    ctx.moveTo(p[0], p[1]);
+    for (let i = 0; i < n; i++) { const q = mid(pts[i], pts[(i + 1) % n]); ctx.quadraticCurveTo(pts[i][0] * d, pts[i][1] * d, q[0], q[1]); }
+    ctx.closePath();
+  }
+  // engraved cavity: shaded floor, a deep shadow thrown in from the top-left wall,
+  // a light catch on the bottom-right wall, and a bright lip on the mat around it
+  function drawSil(i) {
+    const im = imgs[i], c = sils[i], [w, h] = sz(stickers[i]);
+    if (!im.naturalWidth || !w) return;
+    const pts = contour(im, w, h, 2);
+    if (pts.length < 8) return;
+    const d = Math.min(2, devicePixelRatio || 1), W = Math.ceil((w + PAD * 2) * d), H = Math.ceil((h + PAD * 2) * d);
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    x.clearRect(0, 0, W, H);
+    // lip: light rim just outside the bottom-right edge, faint dark rim at the top-left
+    x.save(); x.translate(0.9 * d, 1.1 * d); pathOf(x, pts, d); x.lineWidth = 2 * d; x.strokeStyle = "rgba(255,255,255,.95)"; x.stroke(); x.restore();
+    x.save(); x.translate(-0.6 * d, -0.7 * d); pathOf(x, pts, d); x.lineWidth = 1.4 * d; x.strokeStyle = "rgba(20,20,20,.10)"; x.stroke(); x.restore();
+    // floor
+    const g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(20,20,20,.13)"); g.addColorStop(1, "rgba(20,20,20,.07)");
+    pathOf(x, pts, d); x.fillStyle = g; x.fill();
+    // walls: shadows cast inward by a frame around the cavity
+    const wall = (col, blur, ox, oy) => {
+      x.save(); pathOf(x, pts, d); x.clip();
+      x.beginPath(); x.rect(-W, -H, W * 3, H * 3); pathOf(x, pts, d, true);
+      x.shadowColor = col; x.shadowBlur = blur * d; x.shadowOffsetX = ox * d; x.shadowOffsetY = oy * d;
+      x.fillStyle = "#000"; x.fill("evenodd"); x.restore();
+    };
+    wall("rgba(20,20,20,.42)", 7, 2.5, 3.5);
+    wall("rgba(20,20,20,.25)", 2, 1, 1.4);
+    wall("rgba(255,255,255,.7)", 3, -1.5, -2);
+    // fine dotted guide on the wall so the shape still reads at a glance
+    pathOf(x, pts, d);
+    x.setLineDash([1 * d, 5.5 * d]); x.lineCap = "round"; x.lineWidth = 1.8 * d; x.strokeStyle = "rgba(20,20,20,.32)"; x.stroke(); x.setLineDash([]);
+  }
+
+  // ── pile: random spots along the bottom ──
+  function pileSpot(i, k, n) {
+    const W = play.clientWidth, H = play.clientHeight, [w, h] = sz(stickers[i]), narrow = W < 600;
+    const x = Math.max(4, Math.min(W - w - 4, W * (k + 0.5) / n - w / 2 + rand(-w * 0.3, w * 0.3)));
+    const y = H - h - 10 - rand(0, narrow ? h * 0.55 : 22);
+    return { x: Math.round(x), y: Math.round(y), r: Math.round(rand(-22, 22)) };
+  }
+  function setPos(s, p, r) { s.style.left = p.x + "px"; s.style.top = p.y + "px"; if (r != null) s.style.setProperty("--r", r + "deg"); }
+  function fall(s, delay, from) {
+    if (reduce) return;
+    s.animate([{ translate: "0 " + from + "px", opacity: 1 }, { translate: "0 0", offset: 0.72, easing: "ease-out" }, { translate: "0 -14px", offset: 0.86, easing: "ease-in" }, { translate: "0 0" }],
+      { duration: 900, delay, easing: "cubic-bezier(.55,0,1,.45)", fill: "backwards" });
+  }
+  function pileAll(animate) {
+    const order = stickers.map((_, i) => i).sort(() => Math.random() - 0.5);
+    order.forEach((i, k) => {
+      const s = stickers[i], from = -(s.offsetTop + s.offsetHeight + 40);
+      s.classList.remove("placed"); s.classList.add("no-ease");
+      const p = pileSpot(i, k, order.length);
+      setPos(s, p, p.r); s.style.zIndex = 10 + k;
+      if (animate) fall(s, k * 70, Math.min(-120, from - p.y + s.offsetTop));
+      requestAnimationFrame(() => s.classList.remove("no-ease"));
+    });
+    placed.clear(); sils.forEach((c) => c.classList.remove("done", "near"));
+    update();
+  }
+
+  // ── timer + hud ──
+  function fmt(sec) { sec = Math.max(0, Math.ceil(sec)); return "0:" + String(sec).padStart(2, "0"); }
+  function update() { cEl.textContent = placed.size + "/" + stickers.length; }
+  function start() {
+    state = "run"; t0 = performance.now(); play.classList.remove("is-won", "is-up"); mEl.textContent = "";
+    clearInterval(timer);
+    timer = setInterval(() => {
+      const left = LIMIT - (performance.now() - t0) / 1000;
+      tEl.textContent = fmt(left); play.classList.toggle("is-low", left <= 10);
+      if (left <= 0) lose();
+    }, 100);
+  }
+  function stop() { clearInterval(timer); play.classList.remove("is-low"); }
+  // win: stickers glow in place, then a thank-you card; closing it (or 8s) drops them back for another go
+  const card = document.createElement("div");
+  card.className = "pg-win";
+  card.setAttribute("role", "status");
+  card.innerHTML = '<div class="pg-win-card"><span class="pg-win-chip mono"></span>' +
+    '<p class="pg-win-h">Thanks for getting to <span class="serif">know me.</span></p>' +
+    '<p class="pg-win-p"></p><button type="button" class="pg-win-btn">Play again</button></div>';
+  play.appendChild(card);
+  let winT = 0;
+  function reset() {
+    clearTimeout(winT); if (state !== "won") return;
+    card.classList.remove("on"); play.classList.remove("is-won", "is-done");
+    pileAll(true); state = "idle"; tEl.textContent = fmt(LIMIT); mEl.textContent = "Drag one to start";
+  }
+  $(".pg-win-btn", card).addEventListener("click", reset);
+  card.addEventListener("pointerdown", (e) => e.stopPropagation());
+  function win() {
+    stop(); state = "won";
+    const took = ((performance.now() - t0) / 1000).toFixed(1);
+    tEl.textContent = took + "s"; mEl.textContent = "All matched";
+    play.classList.add("is-won");
+    $(".pg-win-chip", card).textContent = "9/9 · " + took + "s";
+    $(".pg-win-p", card).textContent = "All nine in " + took + " seconds. That's the off-the-clock me, pieced together by you.";
+    setTimeout(() => { if (state !== "won") return; play.classList.add("is-done"); card.classList.add("on"); $(".pg-win-btn", card).focus({ preventScroll: true }); }, 1100);
+    winT = setTimeout(reset, 9000);
+  }
+  function lose() {
+    stop(); state = "up"; tEl.textContent = "0:00"; mEl.textContent = "Time's up";
+    play.classList.add("is-up");
+    setTimeout(() => { play.classList.remove("is-up"); pileAll(true); state = "idle"; tEl.textContent = fmt(LIMIT); mEl.textContent = "Try again"; }, 1200);
+  }
+
+  // ── drag + snap ──
+  stickers.forEach((s, i) => {
+    s.addEventListener("pointerdown", (e) => {
+      if (placed.has(i) || state === "won" || state === "up") return;
+      e.preventDefault();
+      if (state === "idle") start();
+      try { s.setPointerCapture(e.pointerId); } catch (_) {}
+      s.classList.add("dragging");
+      s.style.zIndex = ++z;
+      // use the untilted box (offsetLeft/Top), not the rotated bounding rect, so nothing jumps on pickup
+      const pr = play.getBoundingClientRect(), bx = pr.left + play.clientLeft, by = pr.top + play.clientTop;
+      const ox = e.clientX - bx - s.offsetLeft, oy = e.clientY - by - s.offsetTop, [w, h] = sz(s);
+      const tol = Math.max(14, Math.min(w, h) * 0.2);
+      let x = s.offsetLeft, y = s.offsetTop;
+      const move = (ev) => {
+        x = Math.max(0, Math.min(ev.clientX - bx - ox, play.clientWidth - w));
+        y = Math.max(0, Math.min(ev.clientY - by - oy, play.clientHeight - h));
+        s.style.left = x + "px"; s.style.top = y + "px";
+        sils[i].classList.toggle("near", Math.hypot(x - slots[i].x, y - slots[i].y) < tol * 2.5);
+      };
+      const up = () => {
+        s.classList.remove("dragging");
+        s.removeEventListener("pointermove", move);
+        s.removeEventListener("pointerup", up);
+        s.removeEventListener("pointercancel", up);
+        sils[i].classList.remove("near");
+        if (state === "run" && Math.hypot(x - slots[i].x, y - slots[i].y) < tol) {
+          placed.add(i); s.classList.add("placed");
+          if (!reduce) $("img", s).animate([{ scale: 1.08 }, { scale: 0.97, offset: 0.6 }, { scale: 1 }], { duration: 380, easing: "ease-out" }); sils[i].classList.add("done");
+          setPos(s, slots[i], slots[i].r); update();
+          if (placed.size === stickers.length) win();
+        }
+      };
+      s.addEventListener("pointermove", move);
+      s.addEventListener("pointerup", up);
+      s.addEventListener("pointercancel", up);
+    });
+  });
+
+  // ── boot: lay out, trace outlines, drop when the board scrolls into view ──
+  const ready = Promise.all(imgs.map((im) => (im.complete && im.naturalWidth ? Promise.resolve() : im.decode().catch(() => {}))));
+  function relayout() {
+    layout(); sils.forEach((_, i) => drawSil(i));
+    stickers.forEach((s, i) => { if (placed.has(i)) setPos(s, slots[i], slots[i].r); });
+    if (dropped) { const rest = stickers.map((_, i) => i).filter((i) => !placed.has(i)); rest.forEach((i, k) => { const p = pileSpot(i, k, rest.length); setPos(stickers[i], p); }); }
+  }
+  ready.then(() => {
+    layout(); sils.forEach((_, i) => drawSil(i));
+    const drop = () => { if (dropped) return; dropped = true; play.classList.add("is-dropped"); pileAll(true); };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { drop(); io.disconnect(); } }, { threshold: 0.35 });
+      io.observe(play);
+    } else drop();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 150); });
+  });
+})();
 
 /* ── Live clock ── */
 const clockEl = $("[data-clock]");

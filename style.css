@@ -1676,3 +1676,75 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
   .cs-go, .web-go { position: relative; }
   .cs-go::before, .web-go::before { position: absolute; inset: 0; margin: auto; }
 }
+
+/* Back to top: drawn arrow on every screen so it centres exactly with the label */
+.to-top-arrow { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; font-size: 0 !important; line-height: 0; }
+.to-top-arrow::before { content: ""; display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.to-top-label { line-height: 1; }
+
+/* Windows: arrow characters (→ ↗ ←) come from Segoe's symbol font and look off next to Poppins.
+   On Windows desktops we keep the character's width but paint a drawn icon over it. */
+@media (min-width: 721px) {
+  .is-win { --w-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); --w-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E"); --w-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E"); }
+  .is-win .arr, .is-win .cs-go, .is-win .web-go, .is-win .sc-arr { position: relative; -webkit-text-fill-color: transparent; }
+  .is-win .arr::before, .is-win .cs-go::before, .is-win .web-go::before, .is-win .sc-arr::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: var(--wa, 1em); height: var(--wa, 1em); translate: -50% -50%;
+    background: currentColor; -webkit-mask: var(--wi, var(--w-r)) center / contain no-repeat; mask: var(--wi, var(--w-r)) center / contain no-repeat; pointer-events: none;
+  }
+  .is-win .arr-ne, .is-win .web-go { --wi: var(--w-ne); }
+  .is-win .ic .arr { --wi: var(--w-l); }
+  .is-win .arr-ne { --wa: .85em; }
+}
+
+/* ── Play: 30-second matching game ── */
+.playground.is-game { transition: height .5s var(--ease); }
+.playground.is-game .sticker { z-index: 10; }
+.playground.is-game:not(.is-dropped) .sticker { visibility: hidden; }
+.playground.is-game .sticker.no-ease { transition: none; }
+.playground.is-game .sticker.placed { cursor: default; rotate: var(--r); transition: left .25s var(--spring), top .25s var(--spring), rotate .25s var(--spring); }
+.playground.is-game .sticker.placed::after { display: none; }
+/* seated in its cavity: a short, tight shadow instead of the floating one */
+.playground.is-game .sticker.placed img { filter: drop-shadow(0 1px 1px rgba(20,20,20,.35)) drop-shadow(0 2px 3px rgba(20,20,20,.18)); }
+.pg-sil { position: absolute; z-index: 1; pointer-events: none; transition: opacity .3s, scale .35s var(--spring), filter .3s; }
+.pg-sil.near { filter: drop-shadow(0 0 8px rgba(37,56,234,.45)); }
+.pg-sil.done { opacity: 1; }
+.pg-hud { position: absolute; top: 14px; right: 14px; z-index: 60; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; border-radius: 999px;
+  background: rgba(255,255,255,.9); border: 1px solid rgba(20,20,20,.12); box-shadow: 0 4px 14px -6px rgba(20,20,20,.25);
+  font-family: var(--mono); font-size: 13px; color: var(--ink); pointer-events: none; transition: background .3s, color .3s; }
+.pg-time { font-weight: 700; min-width: 3.2ch; font-variant-numeric: tabular-nums; }
+.pg-count { opacity: .55; font-variant-numeric: tabular-nums; }
+.pg-msg { opacity: .7; }
+.pg-msg:empty { display: none; }
+.playground.is-low .pg-hud { background: #ff4fa3; color: #141414; }
+.playground.is-won .pg-hud { background: var(--lime); }
+.playground.is-up .pg-hud { background: var(--ink); color: #fff; animation: pg-shake .4s; }
+.playground.is-won .sticker img { animation: pg-glow .55s ease-in-out 4 alternate; }
+@keyframes pg-glow {
+  from { filter: drop-shadow(0 1px 1px rgba(20,20,20,.28)) drop-shadow(0 6px 10px rgba(20,20,20,.16)); }
+  to { filter: drop-shadow(0 0 6px rgba(200,245,96,1)) drop-shadow(0 0 22px rgba(200,245,96,.9)) brightness(1.08); }
+}
+@keyframes pg-shake { 0%, 100% { translate: 0; } 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+@media (max-width: 600px) { .pg-hud { top: 10px; right: 10px; height: 30px; padding: 0 11px; font-size: 12px; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .playground.is-won .sticker img { animation: none; filter: drop-shadow(0 0 10px rgba(200,245,96,1)); } }
+/* win card */
+.pg-win { position: absolute; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px;
+  background: rgba(244,244,242,.35); backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+  opacity: 0; pointer-events: none; transition: opacity .45s var(--ease), backdrop-filter .6s, -webkit-backdrop-filter .6s; }
+.pg-win.on { opacity: 1; pointer-events: auto; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.pg-win-card { position: relative; max-width: 420px; padding: 30px 30px 26px; border-radius: 24px; text-align: center;
+  background: #fff; border: 1px solid rgba(20,20,20,.08);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 30px 60px -24px rgba(20,20,20,.35), 0 8px 18px -10px rgba(20,20,20,.2);
+  translate: 0 16px; scale: .94; transition: translate .6s var(--spring), scale .6s var(--spring); }
+.pg-win.on .pg-win-card { translate: 0 0; scale: 1; }
+.pg-win-chip { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--lime); color: var(--ink);
+  font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.pg-win-h { margin: 16px 0 10px; font-family: var(--display); font-weight: 720; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.05; letter-spacing: -.02em; color: var(--ink); }
+.pg-win-h .serif { font-weight: 400; }
+.pg-win-p { margin: 0 auto 22px; max-width: 32ch; font-size: 15px; line-height: 1.5; color: rgba(20,20,20,.62); }
+.pg-win-btn { height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: #fff;
+  font: 600 14px/1 inherit; font-family: inherit; cursor: pointer; transition: scale .25s var(--spring), background .2s; }
+.pg-win-btn:hover { background: var(--brand); scale: 1.04; }
+.playground.is-done .pg-hud { opacity: 0; }
+@media (max-width: 600px) { .pg-win-card { padding: 24px 20px 20px; } .pg-win-p { font-size: 14px; } }
+
+.playground.is-game { isolation: isolate; }
