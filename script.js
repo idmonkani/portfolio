@@ -4,7 +4,8 @@
 const CONFIG = {
   name: "Animesh Chandra",
   firstName: "Animesh",
-  footerName: "Animesh C", // shown big in the footer
+  footerName: "Animesh C", // © line in the footer
+  giantName: "Animesh", // the big word at the very bottom
   initials: "AC",
   email: "animeshc871@gmail.com",
   linkedin: "https://www.linkedin.com/in/animesh-chandra-45b0651a8",
@@ -32,16 +33,18 @@ document.title = CONFIG.name + " · Product Designer & Builder";
 /* ── Giant footer name: split into letters that hop on hover ── */
 const giant = $(".giant");
 $$("[data-footer-name]").forEach((el) => (el.textContent = CONFIG.footerName));
-giant.innerHTML = [...CONFIG.footerName].map((c) => (c === " " ? " " : '<span class="ch">' + c + "</span>")).join("");
-/* scale the giant name so it always fits one line */
+giant.innerHTML = [...CONFIG.giantName].map((c) => (c === " " ? " " : '<span class="ch">' + c + "</span>")).join("");
+/* scale the giant name so it always fits one line; letters are stretched wide by --sx (CSS) */
+const GIANT_SX = 1.18;
 function fitGiant() {
   giant.style.fontSize = "100px";
   giant.style.width = "max-content";
-  const natural = giant.getBoundingClientRect().width;
+  const natural = giant.offsetWidth; // untransformed width (ignores the scaleX stretch)
   giant.style.width = "";
   const ps = getComputedStyle(giant.parentElement);
   const w = giant.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - 4;
-  giant.style.fontSize = Math.min(250, (96 * w * (matchMedia("(max-width: 600px)").matches ? 0.78 : 1)) / natural) + "px";
+  giant.style.setProperty("--sx", GIANT_SX);
+  giant.style.fontSize = Math.min(300, (96 * w * (matchMedia("(max-width: 600px)").matches ? 0.86 : 1)) / (natural * GIANT_SX)) + "px";
 }
 fitGiant();
 addEventListener("resize", fitGiant);

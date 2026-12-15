@@ -5,6 +5,7 @@
 (() => {
   const CONFIG = {
     footerName: "Animesh C",
+    giantName: "Animesh",
     email: "animeshc871@gmail.com",
     linkedin: "https://www.linkedin.com/in/animesh-chandra-45b0651a8",
     resume: "/resume.pdf",
@@ -41,14 +42,15 @@
   /* giant footer name: letters that hop, scaled to fit one line */
   const giant = $(".giant");
   if (giant) {
-    giant.innerHTML = [...CONFIG.footerName].map((c) => (c === " " ? " " : '<span class="ch">' + c + "</span>")).join("");
+    giant.innerHTML = [...CONFIG.giantName].map((c) => (c === " " ? " " : '<span class="ch">' + c + "</span>")).join("");
     const fit = () => {
       giant.style.fontSize = "100px"; giant.style.width = "max-content";
-      const natural = giant.getBoundingClientRect().width;
+      const natural = giant.offsetWidth; // untransformed width (ignores the scaleX stretch)
       giant.style.width = "";
       const ps = getComputedStyle(giant.parentElement);
       const w = giant.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - 4;
-      giant.style.fontSize = Math.min(250, (96 * w * (matchMedia("(max-width: 600px)").matches ? 0.78 : 1)) / natural) + "px";
+      const SX = 1.18; giant.style.setProperty("--sx", SX);
+      giant.style.fontSize = Math.min(300, (96 * w * (matchMedia("(max-width: 600px)").matches ? 0.86 : 1)) / (natural * SX)) + "px";
     };
     fit(); addEventListener("resize", fit);
     document.fonts && document.fonts.ready.then(fit);
