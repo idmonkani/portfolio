@@ -26,7 +26,7 @@
   <link rel="preload" as="image" href="/img/cx/hero-mock-ef6e25a6-1600.webp" imagesrcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" imagesizes="(max-width: 1200px) 100vw, 1152px" />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <link rel="stylesheet" href="/style.css?v=102" />
-  <link rel="stylesheet" href="/cx.css?v=99" />
+  <link rel="stylesheet" href="/cx.css?v=106" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
@@ -118,7 +118,7 @@
     </section>
 
     <!-- ───────── 02 Existing system ───────── -->
-    <section class="sc-sec alt">
+    <section data-toc="Research" class="sc-sec alt">
       <div class="sc-wrap">
         <span class="sc-label">02: Understanding Existing System</span>
         <h2 class="sc-h">The old system tracked tickets, <span class="serif">but couldn’t move them to resolution.</span></h2>
@@ -147,18 +147,39 @@
     </section>
 
     <!-- ───────── 03 Research ───────── -->
-    <section data-toc="Research" class="sc-sec alt tight">
+    <section class="sc-sec alt tight">
       <div class="sc-wrap">
         <span class="sc-label">03: Research &amp; Discovery</span>
         <h2 class="sc-h">So I sat with the team <span class="serif">while they worked.</span></h2>
-        <p class="sc-lead">I spoke with 10 people across the operation: the CX Head, 4 agents, a CX manager, 2 Business and Product stakeholders and 2 Ground Operations stakeholders. I also shadowed agents, watched managers assign tickets by hand and reviewed existing tickets.</p>
+        <p class="sc-lead">The old screens told me what the system did. I wanted to see what people actually did with it. So I talked to the people running CX every day, sat next to agents while they worked, and watched how tickets got assigned each morning.</p>
         <div class="sc-body">
-          <div class="sc-rgrid">
-            <div class="sc-rcard"><img src="/img/cx/research-r1-4b869114-800.webp" width="800" height="540" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t">Agents had tickets, but <em class="hl">not enough guidance</em></h3><p class="sc-p">The system gave them work, but did not sufficiently help them decide what deserved attention first.</p></div></div>
-            <div class="sc-rcard"><img src="/img/cx/research-r2-cb8f856b-800.webp" width="800" height="540" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t">Managers had become the <em class="hl">routing system</em></h3><p class="sc-p">Manual assignment created a daily dependency and consumed roughly <span class="nw">60–90</span> minutes.</p></div></div>
-            <div class="sc-rcard"><img src="/img/cx/research-r3-da7177b6-800.webp" width="800" height="540" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t"><em class="hl">Context stayed with agents</em>, not tickets</h3><p class="sc-p">Reassignment meant reconstructing the story again.</p></div></div>
-            <div class="sc-rcard"><img src="/img/cx/research-r4-4e8b83d3-800.webp" width="800" height="534" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t">One issue could create <em class="hl">many tickets</em></h3><p class="sc-p">Property-level problems needed a broader operational view.</p></div></div>
-            <div class="sc-rcard wide"><img src="/img/cx/research-r5-3c9198f7-800.webp" srcset="/img/cx/research-r5-3c9198f7-800.webp 800w, /img/cx/research-r5-3c9198f7-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 800px" width="800" height="364" alt="" loading="lazy" decoding="async" /><div class="sc-rbody"><h3 class="sc-t">The dashboard showed information, <em class="hl">not always the next action</em></h3><p class="sc-p">The product needed to become more action-oriented.</p></div></div>
+          <div class="sc-rx">
+            <div class="sc-rx-row">
+              <h3 class="sc-rx-k">Who I talked to</h3>
+              <ul class="sc-rx-ppl">
+                <li><b>5</b><span>CX agents</span></li>
+                <li><b>2</b><span>CX managers</span></li>
+                <li><b>2</b><span>CX leadership</span></li>
+                <li><b>2</b><span>Ground Ops</span></li>
+              </ul>
+            </div>
+            <div class="sc-rx-row">
+              <h3 class="sc-rx-k">How I researched</h3>
+              <ul class="sc-rx-how">
+                <li><b>Interviews</b><span>One-on-one conversations with agents, managers, CX leadership and Ground Ops.</span></li>
+                <li><b>Shadowing</b><span>Sat next to agents as they worked through their queue and picked up tickets.</span></li>
+                <li><b>Observation</b><span>Watched the morning routine where managers assigned tickets by hand.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <h3 class="sc-sub">What I saw on the floor</h3>
+            <div class="sc-board">
+              <article class="sc-note"><span class="sc-note-k">Observed</span><h4>The morning assignment</h4><p>Every morning, the CX manager split tickets between agents by hand. It took roughly <span class="nw">60–90</span> minutes, every single day.</p></article>
+              <article class="sc-note"><span class="sc-note-k">Shadowed</span><h4>Working the daily queue</h4><p>Agents scrolled through their lists, opened tickets one by one and decided for themselves what to work on next.</p></article>
+              <article class="sc-note"><span class="sc-note-k">Shadowed</span><h4>Picking up someone else’s ticket</h4><p>When a ticket changed hands, agents went back through old conversations, notes and activity just to learn what had already happened.</p></article>
+              <article class="sc-note"><span class="sc-note-k">Interviewed</span><h4>One property, many complaints</h4><p>Talking to CX and Ground Ops, I saw how one problem at a property turned into many resident tickets, each handled on its own.</p></article>
+            </div>
           </div>
         </div>
       </div>
@@ -341,7 +362,7 @@
     </section>
 
     <!-- ───────── 09 Learnings ───────── -->
-    <section class="sc-sec">
+    <section data-toc="Learnings" class="sc-sec">
       <div class="sc-wrap">
         <span class="sc-label">09: Learnings &amp; Reflections</span>
         <h2 class="sc-h">What I’d carry <span class="serif">into the next project.</span></h2>
