@@ -2035,3 +2035,5 @@ html { touch-action: manipulation; }
   html body .kw-card .kw-who span { font-size: 12px; line-height: 16px; }
   html body .kw-card .kw-cur b { font-size: 12px; }
 }
+/* Case study cards: titles in one font, no serif italic word (2026-12-18) */
+h3.cs-title em { font: inherit; font-style: normal; letter-spacing: inherit; }
