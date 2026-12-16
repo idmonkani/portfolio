@@ -31,3 +31,18 @@
 /* no white strip above the footer: the grid runs under the footer's rounded corners */
 .page-work .contact { margin-top: -40px; position: relative; z-index: 2; }
 .page-work .wk-list { padding-bottom: calc(clamp(56px, 7vw, 96px) + 40px); }
+
+/* Phone: smaller Work page headers (2026-12-16) */
+@media (max-width: 600px) {
+  .ab-title.wk-title { font-size: 28px; line-height: 1.12; }
+  .wk-h { font-size: 18px; line-height: 26px; }
+  .wk-group { margin-bottom: 14px; }
+  .wk-group:not(:first-child) { margin-top: 40px; }
+}
+@media (max-width: 600px) { .ab-title.wk-title { line-height: 32px; } .wk-h { line-height: 24px; } }
+/* Work headers on the type grid */
+.ab-title.wk-title { font-size: 64px; line-height: 68px; }
+.wk-h { font-size: 28px; line-height: 36px; }
+@media (max-width: 1199px) { .ab-title.wk-title { font-size: 56px; line-height: 60px; } .wk-h { font-size: 24px; line-height: 32px; } }
+@media (max-width: 900px) { .ab-title.wk-title { font-size: 44px; line-height: 48px; } }
+@media (max-width: 600px) { .ab-title.wk-title { font-size: 28px; line-height: 32px; } .wk-h { font-size: 18px; line-height: 24px; } }

@@ -839,8 +839,7 @@
 .sc-signal-n .sc-tag { align-self: center; margin-left: 0; margin-right: 0; }
 
 /* Section headings, lighter and a touch smaller (2026-12-16) */
-.sc .sc-h { font-weight: 600; font-size: calc(var(--fs-h2) - 3px); line-height: calc(var(--lh-h2) - 4px); }
-@media (max-width: 600px) { .sc .sc-h { font-size: calc(var(--fs-h2) - 2px); line-height: calc(var(--lh-h2) - 2px); } }
+.sc .sc-h { font-weight: 600; }
 
 /* Insight cards: every card the same height (2026-12-16) */
 .sc .sc-insights { align-items: stretch; grid-auto-rows: 1fr; }
@@ -861,3 +860,97 @@ main.sc :is(.sc-hero-h, .sc-h, .sc-h3, .sc-next-h, .cs-title) { letter-spacing: 
 @media (max-width: 600px) { .sc .sc-kicker { font-size: 11.5px; padding: 8px 14px; margin-bottom: 16px; } }
 .sc .sc-kicker { margin-bottom: 36px; }
 @media (max-width: 600px) { .sc .sc-kicker { margin-bottom: 24px; } }
+
+/* Phone type scale for both case studies (2026-12-16): one tight, scannable scale */
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m { --fs-display: 25px; --lh-display: 32px; --fs-h2: 21px; --lh-h2: 28px; --fs-h3: 17px; --lh-h3: 24px; --fs-h4: 15px; --lh-h4: 22px; --fs-lead: 15px; --lh-lead: 23px; --fs-body: 14px; --lh-body: 21px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-hero-h { font-size: 25px; line-height: 32px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-h, .sc-h.sc-h-75) { font-size: 21px; line-height: 28px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(h2.sc-h3, h3.sc-h3) { font-size: 18px; line-height: 25px; font-weight: 600; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-sub, h3.sc-t, h4.sc-t, h4.sc-sub, .sc-t, .sc-t .hl, em.hl) { font-size: 15px; line-height: 21px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-lead, .sc-lead .nw, .sc-statement) { font-size: 15px; line-height: 23px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-p, .sc-ins p, .sc-callout, .sc-pt-des, dd) { font-size: 13.5px; line-height: 20px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(q, .sc-brief q) { font-size: 16px; line-height: 24px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-oc-n, .sc-pt-num) { font-size: 28px; line-height: 32px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(b.from, b.to) { font-size: 15px; line-height: 22px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-pt-pill, .sc-pt-big, .sc-vid-tag) { font-size: 14px; line-height: 21px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-label { font-size: 12px; line-height: 17px; margin-bottom: 14px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-lead { margin-top: 10px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-grid-2, .sc-roles) { margin-top: 24px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-ba { margin-top: 18px; gap: 10px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-ba > div { padding: 14px 16px 16px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-sec { padding: 44px 0; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-meta + .sc-sec { padding-top: 44px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-next-h { font-size: 18px; line-height: 24px; margin-bottom: 14px; }
+}
+@media (max-width: 600px) { main.sc.sc-m.sc-m.sc-m.sc-m .sc-num { font-size: 30px; line-height: 34px; } }
+
+/* ==== Type grid (2026-12-16): every font size even, every line height a multiple of 4 ==== */
+main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-h, .sc-h.sc-h-75) { font-size: 36px; line-height: 44px; }
+main.sc.sc-m.sc-m.sc-m.sc-m .sc-oc .sc-t { font-size: 16px; line-height: 24px; }
+main.sc.sc-m.sc-m.sc-m.sc-m .sc-label { line-height: 24px; }
+main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-tag, li.sc-route, .sc-route li, .sc-tags li, .sc-pt-head span, small) { line-height: 20px; }
+main.sc.sc-m.sc-m.sc-m.sc-m .sc-oc .sc-tag { font-size: 12px; line-height: 16px; }
+main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-role-tags li, .sc-q-k, .sc-role-n, dt, .sc-shift span, .al-hint-t) { font-size: 12px; line-height: 16px; }
+main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-checks li) { font-size: 16px; line-height: 24px; }
+main.sc.sc-m.sc-m.sc-m.sc-m li span { font-size: 14px; line-height: 20px; }
+main.sc.sc-m.sc-m.sc-m.sc-m li b { line-height: 20px; }
+main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-how-note, .sc-src) { font-size: 14px; line-height: 20px; }
+main.sc.sc-m.sc-m.sc-m.sc-m .sc-wrap > .sc-p, main.sc.sc-m.sc-m.sc-m.sc-m div > p.sc-p { font-size: 16px; line-height: 24px; }
+main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-pt-res span) { font-size: 16px; line-height: 24px; }
+main.sc.sc-m.sc-m.sc-m.sc-m figcaption { font-size: 14px; line-height: 24px; }
+main.sc.sc-m.sc-m.sc-m.sc-m p > span:not(.serif):not(.nw) { font-size: 12px; line-height: 16px; }
+main.sc.sc-m.sc-m.sc-m.sc-m .sc-chips .sc-chip { font-size: 14px; line-height: 16px; }
+main.sc.sc-m.sc-m.sc-m.sc-m div > p:not([class]) { line-height: 24px; }
+main.sc.sc-m.sc-m.sc-m.sc-m .sc-oc-n { font-size: 32px; line-height: 36px; }
+
+@media (max-width: 1024px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-h, .sc-h.sc-h-75) { font-size: 28px; line-height: 36px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-lead, .sc-lead .nw, .sc-statement, .sc-pt-prob p) { font-size: 16px; line-height: 28px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-label { font-size: 16px; line-height: 24px; }
+}
+
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-kicker { font-size: 12px; line-height: 16px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-hero-h { font-size: 24px; line-height: 32px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-h, .sc-h.sc-h-75) { font-size: 20px; line-height: 28px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(h2.sc-h3, h3.sc-h3) { font-size: 18px; line-height: 24px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-sub, h3.sc-t, h4.sc-t, h4.sc-sub, .sc-t, .sc-oc .sc-t, .sc-t .hl, em.hl, .sc-ins-top b, .al-steps b, b.from, b.to, .sc-stat b) { font-size: 16px; line-height: 24px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-lead, .sc-lead .nw, .sc-statement, .sc-pt-prob p, .al-dl, p > .nw) { font-size: 16px; line-height: 24px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-p, .sc-p .nw, .sc-ins p, .sc-callout, .sc-callout b, .sc-pt-des, dd, .al-con, .al-why, .al-con b, .al-why b, .sc-brief span, .sc-brief s, .al-steps span, .sc-checks li, .sc-pt-pill, .sc-pt-big, .sc-vid-tag, div > p:not([class]), .sc-wrap > .sc-p, div > p.sc-p) { font-size: 14px; line-height: 20px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-tag, .sc-oc .sc-tag, li.sc-route, .sc-route li, .sc-tags li, .sc-role-tags li, .sc-pt-head span, small, li span, .sc-q-k, .sc-role-n, .sc-label, .sc-how-note, .sc-src, figcaption, .sc-chips .sc-chip) { font-size: 12px; line-height: 16px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m li b { font-size: 14px; line-height: 20px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-oc-n, .sc-pt-num, .sc-num) { font-size: 28px; line-height: 32px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-next-h { font-size: 18px; line-height: 24px; }
+}
+
+/* "Built with Claude + ElevenLabs" sticker on the CX videos (2026-12-16) */
+.sc-made-host { position: relative; }
+.sc .sc-made { position: absolute; z-index: 2; right: 24px; top: -20px; margin: 0; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px 8px 12px; border-radius: 999px; background: #fff; color: var(--ink); rotate: 2deg;
+  font-family: var(--body); font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(20,20,20,.06), 0 12px 24px -12px rgba(20,20,40,.35); transition: rotate .4s var(--spring, ease), translate .4s var(--spring, ease); }
+.sc .sc-made:hover { rotate: 0deg; translate: 0 -2px; }
+.sc-made-k { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 18px; line-height: 20px; color: rgba(20,20,20,.6); }
+.sc-made-b { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.sc-made-p { color: rgba(20,20,20,.36); }
+.sc-made-claude { width: 20px; height: 20px; fill: none; stroke: #d97757; stroke-width: 2.4; stroke-linecap: round; }
+.sc-made-11 { width: 20px; height: 20px; fill: var(--ink); }
+.sc-made-arrow { position: absolute; left: -40px; top: 20px; width: 40px; height: 32px; fill: none; stroke: rgba(20,20,20,.45); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; rotate: -6deg; pointer-events: none; }
+.sc-section-dark .sc-made-arrow { stroke: rgba(255,255,255,.6); }
+@media (max-width: 600px) {
+  .sc .sc-made { right: 12px; top: -16px; gap: 4px; padding: 4px 12px 4px 8px; font-size: 12px; line-height: 16px; }
+  .sc-made-k { font-size: 14px; line-height: 16px; }
+  .sc-made-claude, .sc-made-11 { width: 16px; height: 16px; }
+  .sc-made-arrow { display: none; }
+}
+.sc .sc-made { top: -28px; right: 32px; gap: 8px; padding: 12px 20px 12px 16px; font-size: 16px; line-height: 24px; rotate: 2deg; }
+.sc-made-k { font-size: 20px; line-height: 24px; }
+.sc-made-claude, .sc-made-11 { width: 24px; height: 24px; }
+.sc-made-b { gap: 4px; }
+.sc-made-arrow { left: -52px; top: 4px; width: 48px; height: 40px; stroke: var(--brand); stroke-width: 2; rotate: -4deg; }
+@media (max-width: 600px) {
+  .sc .sc-made { top: -20px; right: 12px; gap: 4px; padding: 4px 12px 4px 8px; font-size: 12px; line-height: 20px; }
+  .sc-made-k { font-size: 16px; line-height: 20px; }
+  .sc-made-claude, .sc-made-11 { width: 16px; height: 16px; }
+}

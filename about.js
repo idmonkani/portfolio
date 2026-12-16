@@ -4,7 +4,7 @@
    ───────────────────────────────────────────── */
 (() => {
   const CONFIG = {
-    footerName: "Animesh C",
+    footerName: "Animesh Chandra",
     giantName: "Animesh",
     email: "animeshc871@gmail.com",
     linkedin: "https://www.linkedin.com/in/animesh-chandra-45b0651a8",

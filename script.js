@@ -4,7 +4,7 @@
 const CONFIG = {
   name: "Animesh Chandra",
   firstName: "Animesh",
-  footerName: "Animesh C", // © line in the footer
+  footerName: "Animesh Chandra", // © line in the footer
   giantName: "Animesh", // the big word at the very bottom
   initials: "AC",
   email: "animeshc871@gmail.com",
