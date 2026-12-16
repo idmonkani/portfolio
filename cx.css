@@ -656,7 +656,7 @@
 .toc { display: none; }
 @media (min-width: 1100px) and (hover: hover) {
   .page-case [data-toc] { scroll-margin-top: 84px; }
-  .toc { display: block; position: fixed; left: 26px; top: 50%; z-index: 40; translate: -6px -50%; opacity: 0; pointer-events: none;
+  .toc { display: block; position: fixed; left: 16px; top: 50%; z-index: 40; translate: -6px -50%; opacity: 0; pointer-events: none;
     transition: opacity .5s var(--ease, ease), translate .5s var(--ease, ease); }
   .toc.is-on { opacity: 1; translate: 0 -50%; pointer-events: auto; }
   .toc ol { list-style: none; margin: 0; padding: 10px 16px 10px 10px; border-radius: 16px; position: relative; }
@@ -678,10 +678,10 @@
   .toc:hover ol::before, .toc:focus-within ol::before { opacity: 1; }
   .toc:hover a span, .toc:focus-within a span { opacity: 1; translate: 0 0; }
 }
-/* roomy screens: labels always visible, like a contents list */
-@media (min-width: 1600px) and (hover: hover) {
-  .toc { left: 40px; }
-  .toc a span { opacity: 1; translate: 0 0; }
-  .toc:hover ol::before { opacity: 0; }
-}
+/* roomy gutters (set by case-toc.js): labels always visible, like a contents list */
+.toc.is-labels a span, .toc.is-measure a span { opacity: 1; translate: 0 0; }
+.toc.is-labels:hover ol::before { opacity: 0; }
+.toc.is-measure { visibility: hidden; }
+/* gutter too tight for the rail: stay out of the way */
+.toc.no-room, .toc.no-room.is-on { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .toc, .toc a, .toc a i, .toc a span { transition: none; } }

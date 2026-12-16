@@ -42,7 +42,24 @@
       });
     }
   };
+  /* fit to the real gutter: centre ticks in the free space, labels only if they fit, hide if cramped */
+  const wrap = document.querySelector("[data-toc] .sc-wrap");
+  let labelW = 0;
+  const fit = () => {
+    if (!wrap || getComputedStyle(nav).display === "none") return;
+    const cs = getComputedStyle(wrap);
+    const free = wrap.getBoundingClientRect().left + parseFloat(cs.paddingLeft); // space left of content
+    if (!labelW) { nav.classList.add("is-measure"); labelW = Math.ceil(nav.querySelector("ol").getBoundingClientRect().width); nav.classList.remove("is-measure"); }
+    const labels = free >= labelW + 56;
+    const room = free >= 64;
+    nav.classList.toggle("is-labels", labels);
+    nav.classList.toggle("no-room", !room);
+    const w = labels ? labelW : 42; // rail box width (ticks + padding)
+    nav.style.left = Math.max(8, Math.round((free - w) / 2)) + "px";
+  };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("resize", fit);
+  fit();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   update();
