@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://idmonk.framer.website" />
   <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
-  <link rel="stylesheet" href="/style.css?v=67" />
+  <link rel="stylesheet" href="/style.css?v=74" />
   <!-- above-the-fold images: ID photo + the stickers this screen size shows -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-6c8e8a29.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-bd51d639.woff2" crossorigin />
@@ -253,6 +253,47 @@
         <span class="sticker" style="--x:66%;--y:70%;--r:6deg" role="img" aria-label="cardio" data-label="cardio"><img src="/img/play/cardio-0e36cc98.webp" width="405" height="232" alt="" loading="lazy" decoding="async" draggable="false" style="--w:290" /></span>
       </div>
     </section>
+    <!-- ───────── Kind words (notes people sent) ───────── -->
+    <section id="kind" class="section">
+      <div class="section-head">
+        <h2 class="display reveal">Kind words. <span class="muted">From <span class="serif">good people.</span></span></h2>
+        <div class="kw-side reveal">
+          <p class="section-note">Notes from designers and founders who looked through the work.</p>
+        </div>
+      </div>
+      <div class="kw-rail reveal" data-kw-rail tabindex="0" aria-label="Notes from people, scroll sideways">
+        <figure class="kw-card kw-feat" style="--c:var(--lime);--t:#141414;--r:-1.2deg">
+          <div class="kw-top"><span class="kw-ava" aria-hidden="true">EJ</span><img class="kw-patch" src="/img/kind/grab.svg" alt="Grab" width="312" height="122" style="--pr:4deg" loading="lazy" decoding="async" /></div>
+          <blockquote class="kw-q">I really like how you used different media like videos and prototypes in your case studies. We do the same thing here daily, since it's so important for <em>convincing stakeholders.</em></blockquote>
+          <figcaption class="kw-by"><b>Eunkyo Jeong</b><span>Lead Product Designer, Grab · Singapore</span></figcaption>
+          <span class="kw-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.6L20 11z"/></svg><b>Kyo</b></span>
+        </figure>
+        <figure class="kw-card" style="--c:#ff4fa3;--t:#141414;--r:1.4deg">
+          <div class="kw-top"><span class="kw-ava" aria-hidden="true">US</span><img class="kw-patch kw-patch-sq" src="/img/kind/amex.svg" alt="American Express" width="152" height="152" style="--pr:-5deg" loading="lazy" decoding="async" /></div>
+          <blockquote class="kw-q">Amazing work and a <em>detailed portfolio.</em></blockquote>
+          <figcaption class="kw-by"><b>Upasna Sharma</b><span>Senior Designer, American Express</span></figcaption>
+          <span class="kw-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.6L20 11z"/></svg><b>Upasna</b></span>
+        </figure>
+        <figure class="kw-card" style="--c:#ff9a3c;--t:#141414;--r:-1.6deg">
+          <div class="kw-top"><span class="kw-ava" aria-hidden="true">SS</span><img class="kw-patch" src="/img/kind/zomato.svg" alt="Zomato" width="312" height="122" style="--pr:-4deg" loading="lazy" decoding="async" /></div>
+          <blockquote class="kw-q">Great portfolio design <em>and projects.</em></blockquote>
+          <figcaption class="kw-by"><b>Samreen Samar</b><span>Building at Zomato</span></figcaption>
+          <span class="kw-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.6L20 11z"/></svg><b>Samreen</b></span>
+        </figure>
+        <figure class="kw-card" style="--c:#2ec4b6;--t:#141414;--r:1.1deg">
+          <div class="kw-top"><span class="kw-ava" aria-hidden="true">KT</span><img class="kw-patch" src="/img/kind/paytm.svg" alt="Paytm" width="312" height="122" style="--pr:5deg" loading="lazy" decoding="async" /></div>
+          <blockquote class="kw-q">Your profile looks <em>impressive.</em></blockquote>
+          <figcaption class="kw-by"><b>Kushagra Tripathi</b><span>Senior Designer, Paytm</span></figcaption>
+          <span class="kw-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.6L20 11z"/></svg><b>Kushagra</b></span>
+        </figure>
+        <figure class="kw-card" style="--c:#b18cff;--t:#141414;--r:-1deg">
+          <div class="kw-top"><span class="kw-ava" aria-hidden="true">PJ</span><img class="kw-patch" src="/img/kind/tcl.svg" alt="Timechain Labs" width="332" height="122" style="--pr:-3deg" loading="lazy" decoding="async" /></div>
+          <blockquote class="kw-q">Impressive work <em>and portfolio.</em></blockquote>
+          <figcaption class="kw-by"><b>Priyansh Jain</b><span>Founder, Timechain Labs</span></figcaption>
+          <span class="kw-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.6L20 11z"/></svg><b>Priyansh</b></span>
+        </figure>
+      </div>
+    </section>
     <!-- ───────── FAQ (same as on About) ───────── -->
     <section id="faq" class="section ab-faq">
       <div class="section-head">
@@ -317,7 +358,7 @@
   <!-- voiceover paused for now: restore with <script src="vo.js"></script> -->
   <script src="/loader.js?v=6" defer></script>
 
-  <script src="/script.js?v=21" defer></script>
+  <script src="/script.js?v=25" defer></script>
   <script src="/lanyard.js?v=3" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "eager"}]}

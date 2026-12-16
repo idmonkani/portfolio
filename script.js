@@ -410,6 +410,93 @@ const stickers = $$(".sticker", play);
   });
 })();
 
+/* ── Kind words: a looping rail that drifts right-to-left on its own; arrows, drag and swipe still work,
+   and a name cursor follows you around each card ── */
+(() => {
+  const rail = $("[data-kw-rail]");
+  if (!rail) return;
+  const orig = $$(".kw-card", rail), prev = $("[data-kw-prev]"), next = $("[data-kw-next]");
+  // one copy of the set, so the loop never shows a gap
+  orig.forEach((c) => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.classList.add("kw-clone"); rail.appendChild(k); });
+  const cards = $$(".kw-card", rail);
+  const setW = () => cards[orig.length].offsetLeft - cards[0].offsetLeft;
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const wrap = () => { const w = setW(); if (rail.scrollLeft >= w) rail.scrollLeft -= w; else if (rail.scrollLeft <= 0) rail.scrollLeft += w; };
+
+  // ── autoplay ──
+  const SPEED = 40; // px per second
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let pos = 0, last = 0, holdUntil = 0, hovering = false, visible = false, mine = false;
+  const hold = (ms = 2600) => { holdUntil = performance.now() + ms; };
+  function tick(t) {
+    const dt = last ? Math.min(64, t - last) : 0; last = t;
+    if (visible && !hovering && !down && t > holdUntil && !document.hidden) {
+      pos += (SPEED * dt) / 1000;
+      const w = setW();
+      if (pos >= w) pos -= w;
+      mine = true; rail.scrollLeft = pos;
+    } else pos = rail.scrollLeft;
+    requestAnimationFrame(tick);
+  }
+  rail.addEventListener("scroll", () => { if (mine) { mine = false; return; } wrap(); pos = rail.scrollLeft; }, { passive: true });
+  if (!still) {
+    new IntersectionObserver((es) => (visible = es[0].isIntersecting), { threshold: 0.2 }).observe(rail);
+    requestAnimationFrame(tick);
+  }
+  rail.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
+  rail.addEventListener("pointerleave", () => { hovering = false; hold(600); });
+  rail.addEventListener("touchstart", () => hold(4000), { passive: true });
+  rail.addEventListener("focusin", () => hold(6000));
+
+  // ── arrows + keys ──
+  const go = (dir) => {
+    hold(3200);
+    if (dir < 0 && rail.scrollLeft < step()) rail.scrollLeft += setW();
+    rail.scrollBy({ left: dir * step(), behavior: "smooth" });
+  };
+  prev && prev.addEventListener("click", () => go(-1));
+  next && next.addEventListener("click", () => go(1));
+  rail.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  });
+
+  // ── mouse drag (touch scrolls natively) ──
+  let down = null;
+  rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0) return; down = { x: e.clientX, s: rail.scrollLeft, moved: false }; });
+  addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - down.x;
+    if (!down.moved && Math.abs(dx) > 5) { down.moved = true; rail.classList.add("is-drag"); }
+    if (down.moved) rail.scrollLeft = down.s - dx;
+  });
+  addEventListener("pointerup", () => {
+    if (!down) return;
+    if (down.moved) rail.classList.remove("is-drag");
+    down = null; hold(1800);
+  });
+
+  // ── name cursors ──
+  const park = (c) => { c.style.setProperty("--w", c.offsetWidth + "px"); c.style.setProperty("--h", c.offsetHeight + "px"); };
+  const fine = !matchMedia("(hover: none)").matches;
+  cards.forEach((c) => {
+    park(c);
+    const cur = $(".kw-cur", c);
+    if (!cur || !fine) return;
+    c.addEventListener("pointermove", (e) => {
+      if (rail.classList.contains("is-drag")) return;
+      const r = c.getBoundingClientRect();
+      // hover up-left of the real pointer, so it sits beside the site's own YOU tag instead of under it
+      const x = Math.max(8, Math.min(r.width - 110, e.clientX - r.left - 96));
+      const y = Math.max(8, Math.min(r.height - 50, e.clientY - r.top - 58));
+      cur.style.translate = x + "px " + y + "px";
+      c.classList.add("is-near");
+    });
+    c.addEventListener("pointerleave", () => { cur.style.translate = ""; c.classList.remove("is-near"); });
+  });
+  addEventListener("resize", () => cards.forEach(park));
+})();
+
 /* ── Live clock ── */
 const clockEl = $("[data-clock]");
 const statusEl = $("[data-status]");
