@@ -1020,3 +1020,25 @@ main.sc.sc-m.sc-m.sc-m.sc-m p .nw.nw.nw { font-size: inherit; line-height: inher
   main.sc.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-pt-res span, .al-dl, .sc-pt-des, .sc-pt-prob p) { font-size: 14px; line-height: 20px; }
 }
 @media (max-width: 600px) { main.sc.sc-m.sc-m.sc-m.sc-m .sc-q-k i { font-size: 12px; } }
+/* 02 Existing system: old screens on brand panels (2026-12-17) */
+.sc-old { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
+.sc-old-fig { margin: 0; display: flex; flex-direction: column; gap: 24px; }
+.sc-old-pan { position: relative; aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; padding: 28px 32px 0; border-radius: 24px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #5c74ff 0%, var(--brand) 55%, #1630d6 100%); }
+.sc-old-cap { color: #fff; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid rgba(255,255,255,.55); }
+.sc-old-pan img { flex: 1; min-height: 0; width: 100%; margin-top: 24px; object-fit: cover; object-position: left top; border-radius: 12px 12px 0 0; background: #fff;
+  box-shadow: 0 0 0 6px rgba(255,255,255,.18), 0 24px 48px -16px rgba(0,0,0,.4); }
+.sc-old-fig figcaption { display: flex; flex-direction: column; }
+.sc-old-n { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .12em; color: var(--brand); margin-bottom: 8px; }
+.sc-old-fig .sc-t + .sc-p { margin-top: 8px; }
+.sc-old + div { margin-top: 24px; }
+@media (max-width: 600px) {
+  .sc-old { grid-template-columns: 1fr; gap: 40px; }
+  .sc-old-pan { padding: 24px 20px 0; border-radius: 20px; }
+  .sc-old-pan img { margin-top: 20px; border-radius: 8px 8px 0 0; box-shadow: 0 0 0 4px rgba(255,255,255,.18), 0 16px 32px -12px rgba(0,0,0,.4); }
+  .sc-old-fig { gap: 16px; }
+}
+/* full-screen shot (ticket listing): whole screen, framed, no bleed */
+.sc-old-pan:has(> img.full) { aspect-ratio: auto; padding-bottom: 28px; }
+.sc-old-pan img.full { flex: none; height: auto; border-radius: 10px; }
+@media (max-width: 600px) { .sc-old-pan:has(> img.full) { padding-bottom: 20px; } .sc-old-pan img.full { border-radius: 8px; } }

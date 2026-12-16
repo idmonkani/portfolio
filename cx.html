@@ -26,7 +26,7 @@
   <link rel="preload" as="image" href="/img/cx/hero-mock-ef6e25a6-1600.webp" imagesrcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" imagesizes="(max-width: 1200px) 100vw, 1152px" />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <link rel="stylesheet" href="/style.css?v=102" />
-  <link rel="stylesheet" href="/cx.css?v=96" />
+  <link rel="stylesheet" href="/cx.css?v=99" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
@@ -121,10 +121,27 @@
     <section class="sc-sec alt">
       <div class="sc-wrap">
         <span class="sc-label">02: Understanding Existing System</span>
-        <h2 class="sc-h">Before redesigning it, <span class="serif">I worked inside it.</span></h2>
-        <p class="sc-lead">I mapped how a ticket actually moved from creation to resolution, and marked every point where someone lost context, time or control.</p>
+        <h2 class="sc-h">The old system tracked tickets, <span class="serif">but couldn’t move them to resolution.</span></h2>
+        <p class="sc-lead">Before redesigning anything, I mapped how a ticket moved through the existing CX system, and marked where agents and managers lost time, context and control. Four breakdowns kept coming up.</p>
         <div class="sc-body">
-          <img class="sc-shot bleed" src="/img/cx/ticket-flow-67b013d3-1600.webp" srcset="/img/cx/ticket-flow-67b013d3-800.webp 800w, /img/cx/ticket-flow-67b013d3-1600.webp 1600w" sizes="(max-width: 1248px) 100vw, 1200px" width="1600" height="963" alt="Map of how a ticket moved through the old system, from creation to resolution" decoding="async" loading="lazy" />
+          <div class="sc-old">
+            <figure class="sc-old-fig">
+              <div class="sc-old-pan"><span class="sc-old-cap">Ticket listing</span><img src="/img/cx/old-listing-a1e0d908-800.webp" srcset="/img/cx/old-listing-a1e0d908-800.webp 800w, /img/cx/old-listing-a1e0d908-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 600px" width="800" height="502" class="full" alt="Old ticket list: summary counts on top and a long table of tickets with no priority order" loading="lazy" decoding="async" /></div>
+              <figcaption><span class="sc-old-n">01</span><h3 class="sc-t">No clear priority or owner</h3><p class="sc-p">Every ticket looked equally urgent in one long list. Agents chose what to pick, and managers assigned work by hand.</p></figcaption>
+            </figure>
+            <figure class="sc-old-fig">
+              <div class="sc-old-pan"><span class="sc-old-cap">Ticket timeline</span><img src="/img/cx/old-timeline-84203ce1-800.webp" srcset="/img/cx/old-timeline-84203ce1-800.webp 800w, /img/cx/old-timeline-84203ce1-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 600px" width="800" height="552" alt="Old ticket timeline drawer: a list of status changes with little of the ticket’s story" loading="lazy" decoding="async" /></div>
+              <figcaption><span class="sc-old-n">02</span><h3 class="sc-t">The story was scattered</h3><p class="sc-p">Conversations, notes and past actions sat in separate panels and drawers. When a ticket changed hands, the next agent had to rebuild what had already happened.</p></figcaption>
+            </figure>
+            <figure class="sc-old-fig">
+              <div class="sc-old-pan"><span class="sc-old-cap">Merge ticket</span><img src="/img/cx/old-merge-13078d7a-800.webp" srcset="/img/cx/old-merge-13078d7a-800.webp 800w, /img/cx/old-merge-13078d7a-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 600px" width="800" height="552" alt="Old merge drawer: agents search for and tick related tickets by hand" loading="lazy" decoding="async" /></div>
+              <figcaption><span class="sc-old-n">03</span><h3 class="sc-t">Related tickets stayed apart</h3><p class="sc-p">Repeat tickets from one resident, or many residents reporting the same property issue, stayed separate. Agents had to spot the link themselves and merge by hand.</p></figcaption>
+            </figure>
+            <figure class="sc-old-fig">
+              <div class="sc-old-pan"><span class="sc-old-cap">Escalate ticket</span><img src="/img/cx/old-escalate-6fed07af-800.webp" srcset="/img/cx/old-escalate-6fed07af-800.webp 800w, /img/cx/old-escalate-6fed07af-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 600px" width="800" height="551" alt="Old escalation dialog: the agent types in whom to escalate to" loading="lazy" decoding="async" /></div>
+              <figcaption><span class="sc-old-n">04</span><h3 class="sc-t">Escalation was guesswork</h3><p class="sc-p">Agents worked out whom to tag, typed in an email, then chased what happened next. The system recorded the activity, but didn’t guide the next action.</p></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
