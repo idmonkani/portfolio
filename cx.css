@@ -651,3 +651,37 @@
   .sc .sc-roles .sc-role, .sc-m .sc-roles .sc-role { gap: 12px; }
   .sc-role-tags li { padding: 4px 7px; white-space: nowrap; }
 }
+
+/* Section index (case-toc.js): quiet left rail, wide screens only */
+.toc { display: none; }
+@media (min-width: 1100px) and (hover: hover) {
+  .page-case [data-toc] { scroll-margin-top: 84px; }
+  .toc { display: block; position: fixed; left: 26px; top: 50%; z-index: 40; translate: -6px -50%; opacity: 0; pointer-events: none;
+    transition: opacity .5s var(--ease, ease), translate .5s var(--ease, ease); }
+  .toc.is-on { opacity: 1; translate: 0 -50%; pointer-events: auto; }
+  .toc ol { list-style: none; margin: 0; padding: 10px 16px 10px 10px; border-radius: 16px; position: relative; }
+  .toc ol::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(255,255,255,.82);
+    backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 1px 0 rgba(20,20,20,.04), 0 12px 32px -12px rgba(20,20,20,.18); opacity: 0; transition: opacity .3s ease; z-index: -1; }
+  .toc a { display: flex; align-items: center; gap: 12px; padding: 5px 0; text-decoration: none;
+    font: 500 13px/1.25 var(--body); letter-spacing: .005em; color: rgba(20,20,20,.36); transition: color .25s ease; }
+  .toc a i { flex: none; width: 12px; height: 2px; border-radius: 2px; background: currentColor; opacity: .55;
+    transition: width .35s var(--spring, ease), opacity .25s ease, background-color .25s ease; }
+  .toc a span { white-space: nowrap; opacity: 0; translate: -4px 0; transition: opacity .25s ease, translate .3s var(--ease, ease); }
+  .toc a.is-past { color: rgba(20,20,20,.5); }
+  .toc a.is-cur { color: var(--sc-blue, var(--brand)); font-weight: 600; }
+  .toc a.is-cur i { width: 22px; opacity: 1; }
+  .toc a:hover { color: var(--ink, #141414); }
+  .toc a:hover i { width: 18px; opacity: 1; }
+  .toc a:focus-visible { outline: 2px solid var(--sc-blue, var(--brand)); outline-offset: 3px; border-radius: 4px; }
+  /* laptops: ticks only; the current label and the full list show on hover/focus */
+  .toc:hover ol::before, .toc:focus-within ol::before { opacity: 1; }
+  .toc:hover a span, .toc:focus-within a span { opacity: 1; translate: 0 0; }
+}
+/* roomy screens: labels always visible, like a contents list */
+@media (min-width: 1600px) and (hover: hover) {
+  .toc { left: 40px; }
+  .toc a span { opacity: 1; translate: 0 0; }
+  .toc:hover ol::before { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .toc, .toc a, .toc a i, .toc a span { transition: none; } }

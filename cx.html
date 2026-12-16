@@ -26,7 +26,7 @@
   <link rel="preload" as="image" href="/img/cx/hero-mock-ef6e25a6-1600.webp" imagesrcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" imagesizes="(max-width: 1200px) 100vw, 1152px" />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <link rel="stylesheet" href="/style.css?v=79" />
-  <link rel="stylesheet" href="/cx.css?v=47" />
+  <link rel="stylesheet" href="/cx.css?v=48" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
@@ -64,7 +64,7 @@
     </div>
 
     <!-- ───────── Overview ───────── -->
-    <section class="sc-sec" style="padding-bottom: 0">
+    <section data-toc="Overview" class="sc-sec" style="padding-bottom: 0">
       <div class="sc-wrap sc-over">
         <div>
           <h2 class="sc-h3">Overview</h2>
@@ -79,7 +79,7 @@
     </section>
 
     <!-- ───────── Video ───────── -->
-    <section class="sc-sec">
+    <section data-toc="Video" class="sc-sec">
       <div class="sc-wrap">
         <p class="sc-vid-tag"><img src="/img/cx/video-icon-eb4a7c5f-256.webp" width="48" height="48" alt="" loading="lazy" decoding="async" />Video case study · 2:38 mins</p>
         <h2 class="sc-h">Too long; didn’t read? Watch it <span class="serif">in under 3 minutes.</span></h2>
@@ -91,7 +91,7 @@
     </section>
 
     <!-- ───────── 01 Problem ───────── -->
-    <section class="sc-sec tight">
+    <section data-toc="The problem" class="sc-sec tight">
       <div class="sc-wrap">
         <span class="sc-label">01: The Problem</span>
         <h2 class="sc-h">CX was scaling faster than <span class="serif">the system behind it.</span></h2>
@@ -112,7 +112,7 @@
     </section>
 
     <!-- ───────── 02 Existing system ───────── -->
-    <section class="sc-sec alt">
+    <section data-toc="Existing system" class="sc-sec alt">
       <div class="sc-wrap">
         <span class="sc-label">02: Understanding Existing System</span>
         <h2 class="sc-h">Before redesigning it, <span class="serif">I worked inside it.</span></h2>
@@ -133,7 +133,7 @@
     </section>
 
     <!-- ───────── 03 Research ───────── -->
-    <section class="sc-sec alt tight">
+    <section data-toc="Research" class="sc-sec alt tight">
       <div class="sc-wrap">
         <span class="sc-label">03: Research &amp; Discovery</span>
         <h2 class="sc-h">So I sat with the team <span class="serif">while they worked.</span></h2>
@@ -151,7 +151,7 @@
     </section>
 
     <!-- ───────── 04 Insights ───────── -->
-    <section class="sc-sec alt tight">
+    <section data-toc="Insights" class="sc-sec alt tight">
       <div class="sc-wrap">
         <span class="sc-label">04: Derived Insights</span>
         <h2 class="sc-h">Five things I learned <span class="serif">that changed the brief.</span></h2>
@@ -170,7 +170,7 @@
     </section>
 
     <!-- ───────── 05 Redefining ───────── -->
-    <section class="sc-sec alt tight">
+    <section data-toc="Redefining" class="sc-sec alt tight">
       <div class="sc-wrap">
         <span class="sc-label">05: Redefining the System</span>
         <h2 class="sc-h sc-h-75">From a dashboard people check <span class="serif">to a system that tells them what to do next.</span></h2>
@@ -189,7 +189,7 @@
     </section>
 
     <!-- ───────── 06 Designs at a glance ───────── -->
-    <section class="sc-sec alt tight">
+    <section data-toc="Designs" class="sc-sec alt tight">
       <div class="sc-wrap">
         <span class="sc-label">06: Designs at a glance</span>
         <h2 class="sc-h">Four roles, <span class="serif">four workspaces.</span></h2>
@@ -209,7 +209,7 @@
     </section>
 
     <!-- ───────── 07 Design decisions ───────── -->
-    <section class="sc-sec alt tight">
+    <section data-toc="Decisions" class="sc-sec alt tight">
       <div class="sc-wrap">
         <span class="sc-label">07: Design Decisions</span>
         <article class="sc-dec">
@@ -299,7 +299,7 @@
     </section>
 
     <!-- ───────── 08 Impact ───────── -->
-    <section class="sc-sec alt" style="padding-top: 0">
+    <section data-toc="Impact" class="sc-sec alt" style="padding-top: 0">
       <div class="sc-wrap">
         <span class="sc-label">08: Impact &amp; Metrics</span>
         <h2 class="sc-h">Every problem I set out to solve, <span class="serif">and what changed.</span></h2>
@@ -315,7 +315,7 @@
     </section>
 
     <!-- ───────── 09 Learnings ───────── -->
-    <section class="sc-sec">
+    <section data-toc="Learnings" class="sc-sec">
       <div class="sc-wrap">
         <span class="sc-label">09: Learnings &amp; Reflections</span>
         <h2 class="sc-h">What I’d carry <span class="serif">into the next project.</span></h2>
@@ -387,6 +387,7 @@
     })();
   </script>
   <script src="/about.js?v=26" defer></script>
+  <script src="/case-toc.js?v=1" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>
