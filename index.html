@@ -27,7 +27,8 @@
   <link rel="preconnect" href="https://idmonk.framer.website" />
   <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
-  <link rel="stylesheet" href="/style.css?v=102" />
+  <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="/style.css?v=103" />
   <!-- above-the-fold images: ID photo + the stickers this screen size shows -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-6c8e8a29.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-bd51d639.woff2" crossorigin />
@@ -53,6 +54,8 @@
   try { if (!seen && document.referrer && new URL(document.referrer).origin === location.origin) seen = true; } catch (e) {}
   // no intro at all with reduced motion or Data Saver
   try { if (matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)) seen = true; } catch (e) {}
+  // automated browsers (crawlers, preview and screenshot tools) skip the intro
+  if (navigator.webdriver) seen = true;
   if (seen) document.documentElement.classList.add("intro-seen");
   else document.documentElement.classList.add("is-loading");
   setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 6500);

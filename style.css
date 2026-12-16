@@ -589,7 +589,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .loader-tab b { font-weight: 500; color: var(--lime); font-variant-numeric: tabular-nums; }
 
 /* ── Intro choreography (after the loader lifts) ── */
-html.is-loading .intro .reveal { opacity: 0; transform: translateY(28px); }
+html.js.is-loading .intro .reveal { opacity: 0; transform: translateY(28px); }
 html.is-loading .lanyard { translate: 0 -115vh; }
 .lanyard { transition: translate 1.25s var(--spring) .2s; }
 
@@ -625,8 +625,10 @@ html.is-loading .lanyard { translate: 0 -115vh; }
 }
 
 /* ───────── Reveal ───────── */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease) var(--delay, 0s), transform .45s var(--ease) var(--delay, 0s); }
-.reveal.in { opacity: 1; transform: none; }
+html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease) var(--delay, 0s), transform .45s var(--ease) var(--delay, 0s); }
+html.js .reveal.in { opacity: 1; transform: none; }
+/* without JS (crawlers, link previews, screenshot tools) nothing is hidden and the intro mat never covers the page */
+html:not(.js) .loader { display: none; }
 
 /* ───────── Hero ───────── */
 .hero { position: relative; height: 230svh; }
@@ -1136,7 +1138,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  html.js .reveal { opacity: 1; transform: none; }
   .me-arrow { stroke-dashoffset: 0; }
 }
 
