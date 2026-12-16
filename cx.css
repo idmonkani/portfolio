@@ -663,13 +663,6 @@
 .toc ol a.is-cur { color: var(--sc-blue, var(--brand)); font-weight: 600; }
 .toc ol a.is-cur i { opacity: 1; scale: 1; }
 .toc a:focus-visible, .toc button:focus-visible { outline: 2px solid var(--sc-blue, var(--brand)); outline-offset: 3px; border-radius: 8px; }
-.toc-back { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 6px; margin-bottom: 40px;
-  border-radius: 999px; background: var(--ink, #141414); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
-  transition: background-color .2s ease; }
-.toc-back-i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.14); }
-.toc-back-i svg { width: 16px; height: 16px; transition: translate .25s var(--ease, ease); }
-.toc-back:hover { background: var(--sc-blue, var(--brand)); }
-.toc-back:hover .toc-back-i svg { translate: -2px 0; }
 .toc-fab { display: none; }
 
 @media (min-width: 1200px) {
@@ -685,7 +678,6 @@
   .toc { left: 16px; bottom: 16px; opacity: 0; translate: 0 12px; pointer-events: none;
     transition: opacity .3s ease, translate .3s var(--ease, ease); }
   .toc.is-on { opacity: 1; translate: 0 0; pointer-events: auto; }
-  .toc-back { display: none; }
   .toc-fab { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 16px; border: 0; cursor: pointer;
     border-radius: 999px; background: #fff; color: var(--ink, #141414); font: 600 14px/1 var(--body);
     box-shadow: 0 0 0 1px rgba(31,61,255,.14), 0 10px 28px -10px rgba(20,40,120,.35); }
@@ -701,35 +693,11 @@
 }
 @media (prefers-reduced-motion: reduce) { .toc, .toc *, .toc ol { transition: none !important; } }
 
-/* Next project card, above the footer */
+/* Next project: reuses the Work page case study card */
 .sc-sec.sc-next-sec { padding-top: 0; }
 .sc-next-h { margin: 0 0 24px; font-family: var(--display); font-weight: 720; letter-spacing: -.02em; font-size: 24px; line-height: 32px; color: var(--ink); }
-.sc-next { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); border-radius: 24px; overflow: hidden; text-decoration: none; color: inherit;
-  background: var(--sc-alt, #f7f8fa); border: 1px solid rgba(31,61,255,.10); transition: border-color .25s ease, box-shadow .3s ease; }
-.sc-next-media { position: relative; min-height: 340px; overflow: hidden; background: #e9edf7; }
-.sc-next-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease, ease); }
-.sc-next-body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px 56px; }
-.sc-next-eye { margin: 0; font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(20,20,20,.5); }
-.sc-next-t { margin: 14px 0 0; font-family: var(--display); font-weight: 720; letter-spacing: -.02em; font-size: 32px; line-height: 40px; color: var(--ink); text-wrap: balance; }
-.sc-next-t .serif { color: var(--sc-blue, var(--brand)); }
-.sc-next-s { margin: 14px 0 0; font-size: 16px; line-height: 26px; color: rgba(20,20,20,.6); }
-.sc-next-cta { display: inline-flex; align-items: center; gap: 10px; height: 48px; margin-top: 32px; padding: 0 8px 0 22px; border-radius: 999px;
-  background: var(--ink, #141414); color: #fff; font-size: 15px; font-weight: 600; transition: background-color .2s ease; }
-.sc-next-cta i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.14); font-style: normal; transition: translate .25s var(--ease, ease); }
-.sc-next:hover { border-color: rgba(31,61,255,.3); box-shadow: 0 18px 44px -24px rgba(20,40,120,.35); }
-.sc-next:hover .sc-next-media img { scale: 1.03; }
-.sc-next:hover .sc-next-cta { background: var(--sc-blue, var(--brand)); }
-.sc-next:hover .sc-next-cta i { translate: 2px 0; }
-.sc-next:focus-visible { outline: 2px solid var(--sc-blue, var(--brand)); outline-offset: 4px; }
-@media (max-width: 900px) {
-  .sc-next { grid-template-columns: 1fr; border-radius: 20px; }
-  .sc-next-media { min-height: 0; aspect-ratio: 16 / 10; }
-  .sc-next-body { padding: 24px 22px 26px; }
-  .sc-next-h { font-size: 22px; line-height: 28px; margin-bottom: 18px; }
-  .sc-next-t { font-size: 24px; line-height: 32px; margin-top: 10px; }
-  .sc-next-s { font-size: 15px; line-height: 24px; margin-top: 10px; }
-  .sc-next-cta { margin-top: 22px; height: 44px; font-size: 14px; }
-}
+.sc-next-sec .cs-card .cs-media { min-height: 400px; }
+@media (max-width: 900px) { .sc-next-h { font-size: 22px; line-height: 28px; margin-bottom: 18px; } .sc-next-sec .cs-card .cs-media { min-height: 0; } }
 
 /* Overview outcomes: case-study metric cards, compact */
 .sc-ocs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }

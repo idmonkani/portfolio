@@ -424,7 +424,7 @@ const stickers = $$(".sticker", play);
   const wrap = () => { const w = setW(); if (rail.scrollLeft >= w) rail.scrollLeft -= w; else if (rail.scrollLeft <= 0) rail.scrollLeft += w; };
 
   // ── autoplay ──
-  const SPEED = 40; // px per second
+  const SPEED = 70; // px per second
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let pos = 0, last = 0, holdUntil = 0, hovering = false, visible = false, mine = false;
   const hold = (ms = 2600) => { holdUntil = performance.now() + ms; };
