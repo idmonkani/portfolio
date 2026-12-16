@@ -985,3 +985,9 @@ main.sc.sc-m.sc-m.sc-m.sc-m p .nw.nw.nw { font-size: inherit; line-height: inher
 .sc .sc-made-host > .sc-made { order: 2; margin: 16px 0 0; }
 .sc-made-arrow { top: auto; bottom: 8px; scale: 1 -1; }
 @media (max-width: 600px) { .sc .sc-made-host > .sc-made { margin-top: 12px; } }
+/* Built-with tag: small at every size */
+.sc .sc-made-host > .sc-made { gap: 4px; padding: 4px 12px 4px 8px; font-size: 12px; line-height: 20px; box-shadow: 0 0 0 1px rgba(20,20,20,.06), 0 8px 16px -10px rgba(20,20,40,.3); }
+.sc .sc-made-host .sc-made-k { font-size: 14px; line-height: 20px; }
+.sc .sc-made-host :is(.sc-made-claude, .sc-made-11) { width: 16px; height: 16px; }
+.sc .sc-made-host .sc-made-arrow { width: 32px; height: 28px; left: -36px; bottom: 4px; }
+@media (max-width: 600px) { .sc .sc-made-host > .sc-made { margin-top: 12px; } }
