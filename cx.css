@@ -1396,3 +1396,15 @@ main.sc.sc-m.sc-m.sc-m.sc-m .sc-im-from p { margin: 4px 0 12px; font-size: 14px;
   .sc-how .sc-q-step, .sc-how .sc-q-step + .sc-q-step { padding: 16px; border-radius: 14px; }
 }
 @media (max-width: 600px) { main.sc.sc-m.sc-m.sc-m.sc-m.sc-m .sc-route b { font-size: 12px; line-height: 16px; } }
+/* Phone rhythm pass (2026-12-17): one card padding/radius, 4px rhythm, one title weight */
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-label { margin-bottom: 12px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-lead { margin-top: 12px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-card, .sc-ba > *, .sc-role, .sc-im) { padding: 16px; border-radius: 16px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-brief { padding: 20px 16px; border-radius: 20px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-q-step, .sc-ai-col) { padding: 16px; border-radius: 12px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ins { transform: none; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ins p { padding: 16px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-note h4, .sc-ins-top b, .sc-role b, .sc-t, .sc-sub) { font-weight: 600; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-next-h { font-size: 20px; line-height: 28px; font-weight: 600; }
+}
