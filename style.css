@@ -1994,3 +1994,42 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
 
 /* iPhone: no double-tap zoom (pinch zoom still works) */
 html { touch-action: manipulation; }
+/* case study card chips: grey fill, same grey as the stat tiles (2026-12-16) */
+.cs-card .cs-tags span { background: var(--p1); box-shadow: none; color: rgba(20,20,20,.6); }
+/* phone type scale across the site: even sizes, 4px line heights (2026-12-16) */
+@media (max-width: 600px) {
+  html body .kw-card .kw-q, html body .kw-card .kw-q em { font-size: 20px; line-height: 24px; }
+  html body .faq-a, html body .faq-a p { font-size: 14px; line-height: 20px; }
+  html body .ab-pts li, html body .ab-pts-off, html body .ab-pts-m { font-size: 14px; line-height: 20px; }
+  html body .about-lead .pill.tag { font-size: 16px; line-height: 24px; }
+  html body .hero-copy .sub { line-height: 24px; }
+}
+@media (max-width: 600px) {
+  html body .tl-yr .serif { font-size: 24px; line-height: 24px; }
+  html body .f-deco .f-note { font-size: 20px; line-height: 24px; }
+}
+@media (max-width: 600px) {
+  html body .ab-title { font-size: 32px; line-height: 36px; }
+  html body .ab-title .muted { font-size: inherit; }
+  html body dt.mono { font-size: 12px; line-height: 16px; }
+}
+@media (max-width: 600px) {
+  html body .tl-sep, html body .tl-sep span, html body .tl-sep b, html body .board-badge, html body .skills-label { font-size: 12px; line-height: 16px; }
+  html body .tl-role { font-size: 12px; line-height: 16px; }
+  html body .chip { font-size: 12px; line-height: 16px; }
+  html body .folder-name { font-size: 14px; line-height: 20px; }
+  html body .folder-count, html body .f-chip { font-size: 10px; line-height: 12px; }
+  html body .faq-q { font-size: 16px; line-height: 24px; }
+}
+@media (max-width: 600px) {
+  html body .hero-ctas .cta { font-size: 14px; }
+  html body .sk-chips .chip { font-size: 12px; line-height: 16px; }
+  html body .sc-q-k i { font-size: 12px; }
+  html body .web-bar .web-url { font-size: 12px; }
+}
+@media (max-width: 600px) {
+  html body .kw-card .kw-ava { font-size: 12px; }
+  html body .kw-card .kw-who b { font-size: 14px; line-height: 20px; }
+  html body .kw-card .kw-who span { font-size: 12px; line-height: 16px; }
+  html body .kw-card .kw-cur b { font-size: 12px; }
+}
