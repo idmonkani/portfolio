@@ -1991,3 +1991,6 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
 .o-ring::before { left: .2825em; top: calc(50% + .066em); --o-w: .52em; --o-h: .556em; --o-stroke: .13em; }
 /* keep the original neon ring exactly (lime → pink → white, circle ↔ square), just sitting in the "o" slot */
 .o-ring::before { border-color: var(--lime); animation: ringSpinBlue 3.2s var(--spring) infinite; }
+
+/* iPhone: no double-tap zoom (pinch zoom still works) */
+html { touch-action: manipulation; }

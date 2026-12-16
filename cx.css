@@ -954,3 +954,34 @@ main.sc.sc-m.sc-m.sc-m.sc-m .sc-oc-n { font-size: 32px; line-height: 36px; }
   .sc-made-k { font-size: 16px; line-height: 20px; }
   .sc-made-claude, .sc-made-11 { width: 16px; height: 16px; }
 }
+
+/* 2026-12-16 phone + sticker pass */
+/* Built-with tag: sits above the video, top right, never on top of it */
+.sc-made-host { display: flex; flex-direction: column; }
+.sc .sc-made { position: relative; top: auto; right: auto; align-self: flex-end; rotate: 0deg; margin: 0 0 16px; }
+.sc .sc-made:hover { rotate: 0deg; translate: 0 -2px; }
+.sc-made-arrow { left: -48px; top: 8px; rotate: 0deg; }
+@media (max-width: 600px) {
+  .sc .sc-made { top: auto; right: auto; margin: 0 0 12px; padding: 4px 12px 4px 8px; }
+}
+/* 60–90 min: the range and the unit at one size */
+main.sc.sc-m.sc-m.sc-m.sc-m .sc-oc-n .nw { font-size: inherit; line-height: inherit; font-weight: inherit; }
+/* no chapter index on phones */
+@media (max-width: 720px) { .toc { display: none !important; } }
+/* phone: slimmer card sides, paragraph text 2px smaller */
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-oc, .sc-card, .sc-rbody) { padding-left: 12px; padding-right: 12px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-ins p { padding-left: 12px; padding-right: 12px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m .sc-ba > div { padding-left: 12px; padding-right: 12px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-lead, .sc-statement, .sc-oc .sc-t, .sc-q-step, .sc-tiles li) { font-size: 14px; line-height: 20px; }
+}
+.sc .sc-made-host { gap: 0; row-gap: 0; }
+.sc .sc-made-host > .sc-video { margin-top: 0; }
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m :is(.sc-lead, .sc-statement, .sc-oc .sc-t, .sc-q-step, .sc-tiles li) .nw { font-size: inherit; line-height: inherit; }
+}
+main.sc.sc-m.sc-m.sc-m.sc-m p .nw.nw.nw { font-size: inherit; line-height: inherit; }
+/* Built-with tag: below each video, bottom right (2026-12-16) */
+.sc .sc-made-host > .sc-made { order: 2; margin: 16px 0 0; }
+.sc-made-arrow { top: auto; bottom: 8px; scale: 1 -1; }
+@media (max-width: 600px) { .sc .sc-made-host > .sc-made { margin-top: 12px; } }
