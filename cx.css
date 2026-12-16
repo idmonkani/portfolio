@@ -1427,3 +1427,10 @@ main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-mini li > div { flex: 1; }
   main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ocs-w.four .sc-tag { order: 2; margin-top: 2px; padding: 0; background: none; font-size: 12px; line-height: 16px; color: var(--sc-soft); }
 }
 @media (max-width: 600px) { main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ocs.sc-ocs-w.four { grid-auto-rows: 1fr; } }
+/* Phone: smaller hero chip (2026-12-18) */
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-kicker { font-size: 12px; line-height: 16px; letter-spacing: .06em; padding: 6px 12px; margin-bottom: 20px; }
+}
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-kicker { letter-spacing: .04em; padding: 4px 10px; margin-bottom: 16px; font-weight: 500; }
+}
