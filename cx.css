@@ -850,3 +850,14 @@
 /* Case studies (CX, Alfred): display type in Poppins; Instrument Serif accents stay (2026-12-16) */
 main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-synthesis-weight: none; }
 main.sc :is(.sc-hero-h, .sc-h, .sc-h3, .sc-next-h, .cs-title) { letter-spacing: -.01em; }
+
+/* Hero kicker pill (2026-12-16) */
+.sc .sc-kicker { display: inline-flex; align-items: center; margin: 0 auto 20px; padding: 9px 18px; border-radius: 999px;
+  font-family: var(--body); font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.92); background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media (max-width: 600px) { .sc .sc-kicker { font-size: 11px; letter-spacing: .1em; padding: 7px 14px; margin-bottom: 14px; } }
+.sc .sc-kicker { font-size: 14px; font-weight: 600; padding: 10px 20px; margin-bottom: 24px; color: #fff; background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.4); }
+@media (max-width: 600px) { .sc .sc-kicker { font-size: 11.5px; padding: 8px 14px; margin-bottom: 16px; } }
+.sc .sc-kicker { margin-bottom: 36px; }
+@media (max-width: 600px) { .sc .sc-kicker { margin-bottom: 24px; } }

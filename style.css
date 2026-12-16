@@ -1917,3 +1917,22 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
   .kw-top::after { font-size: 60px; height: 34px; }
   .kw-card .kw-cur { --cy: calc(var(--h, 320px) - 22px); }
 }
+
+/* Kind words, simpler (2026-12-16): white cards, neutral borders and type; colour only on the name tags and the featured card */
+.kw-card:not(.kw-feat) { border-color: rgba(20,20,20,.08); background: #fff;
+  box-shadow: 0 1px 2px rgba(20,20,20,.04), 0 22px 44px -32px rgba(20,20,20,.28); }
+.kw-card:not(.kw-feat):hover { box-shadow: 0 1px 2px rgba(20,20,20,.05), 0 30px 54px -30px rgba(20,20,20,.34); }
+.kw-card:not(.kw-feat) .kw-top::after { color: rgba(20,20,20,.18); opacity: 1; }
+.kw-card:not(.kw-feat) .kw-q em { color: rgba(20,20,20,.55); }
+.kw-card:not(.kw-feat) .kw-by { border-top-color: rgba(20,20,20,.08); }
+.kw-card:not(.kw-feat) .kw-by .kw-ava { background: #f2f2f0; color: rgba(20,20,20,.7); }
+/* …and each card's own colour comes back on hover */
+.kw-card:not(.kw-feat) { transition: translate .4s var(--spring, ease), box-shadow .4s ease, border-color .4s ease, background-color .4s ease; }
+.kw-card:not(.kw-feat) :is(.kw-q em, .kw-top::after, .kw-ava) { transition: color .4s ease, background-color .4s ease; }
+.kw-card:not(.kw-feat):hover { border-color: color-mix(in srgb, var(--c) 26%, rgba(20,20,20,.06));
+  background: radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c) 16%, #fff) 0%, #fff 62%), #fff;
+  box-shadow: 0 1px 2px rgba(20,20,20,.05), 0 30px 54px -30px color-mix(in srgb, var(--c) 70%, rgba(20,20,20,.45)); }
+.kw-card:not(.kw-feat):hover .kw-top::after { color: color-mix(in srgb, var(--c) 70%, #141414); opacity: .35; }
+.kw-card:not(.kw-feat):hover .kw-q em { color: color-mix(in srgb, var(--c) 75%, #141414); }
+.kw-card:not(.kw-feat):hover .kw-by { border-top-color: color-mix(in srgb, var(--c) 22%, rgba(20,20,20,.06)); }
+.kw-card:not(.kw-feat):hover .kw-by .kw-ava { background: color-mix(in srgb, var(--c) 30%, #fff); color: color-mix(in srgb, var(--c) 45%, #141414); }
