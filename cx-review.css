@@ -751,7 +751,7 @@
 /* CX story pass: brief first, brief payoff, from/to shift, adoption signal */
 .sc .sc-brief-init.sc-brief-first { margin: 64px 0 0; }
 @media (max-width: 720px) { .sc .sc-brief-init.sc-brief-first { margin-top: 40px; } }
-.sc .sc-brief-first q { color: var(--ink); }
+.sc .sc-brief-first q { color: var(--brand); }
 .sc-body > .sc-brief-first + .sc-callout { margin-top: 32px; }
 .sc-brief-was { max-width: 760px; margin: 0 auto 28px; font-size: var(--fs-body); line-height: var(--lh-body); color: rgba(20,20,20,.42); }
 .sc-brief-was s { text-decoration-color: rgba(20,20,20,.4); }
