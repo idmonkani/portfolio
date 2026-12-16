@@ -1434,3 +1434,5 @@ main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-mini li > div { flex: 1; }
 @media (max-width: 600px) {
   main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-kicker { letter-spacing: .04em; padding: 4px 10px; margin-bottom: 16px; font-weight: 500; }
 }
+/* People numbers and constraint values in ink, like other headings (2026-12-18) */
+main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-ocs-w.four .sc-oc-n, .sc-mini-k + b) { color: var(--ink); }
