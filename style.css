@@ -1846,3 +1846,17 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
 .kw-card:hover .kw-patch { rotate: 0deg; scale: 1.06; }
 .kw-feat .kw-patch { filter: drop-shadow(0 1px 1px rgba(0,0,30,.4)) drop-shadow(0 6px 10px rgba(0,0,40,.3)); }
 @media (max-width: 720px) { .kw-patch { height: 42px; } .kw-patch-sq { height: 62px; } }
+
+/* Kind words: die-cut embroidered stickers (replace capsule patches) */
+.kw-top { min-height: 60px; }
+.kw-patch { height: 58px; margin: -8px -10px -6px 0; filter: drop-shadow(0 1px 1px rgba(20,20,20,.3)) drop-shadow(0 6px 9px rgba(20,20,20,.16)); }
+.kw-patch-sq { height: 76px; margin: -14px -6px -10px 0; }
+.kw-feat .kw-patch { filter: drop-shadow(0 1px 1px rgba(0,0,30,.45)) drop-shadow(0 7px 12px rgba(0,0,40,.32)); }
+@media (max-width: 720px) { .kw-patch { height: 50px; } .kw-patch-sq { height: 66px; } }
+.kw-patch[src*="zomato"], .kw-patch[src*="paytm"], .kw-patch[src*="tcl"] { height: 48px; margin: -4px -8px -2px 0; }
+@media (max-width: 720px) { .kw-patch[src*="zomato"], .kw-patch[src*="paytm"], .kw-patch[src*="tcl"] { height: 42px; } }
+.kw-patch[src*="zomato"], .kw-patch[src*="paytm"], .kw-patch[src*="tcl"] { height: 36px; margin: 0 -6px 0 0; }
+@media (max-width: 720px) { .kw-patch[src*="zomato"], .kw-patch[src*="paytm"], .kw-patch[src*="tcl"] { height: 32px; } }
+.kw-patch[src*="grab"] { height: 40px; margin: 0 -6px 0 0; }
+.kw-patch[src*="amex"] { height: 46px; margin: -2px -4px 0 0; }
+@media (max-width: 720px) { .kw-patch[src*="grab"] { height: 36px; } .kw-patch[src*="amex"] { height: 42px; } }
