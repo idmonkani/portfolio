@@ -837,3 +837,16 @@
 .sc-signal-n { align-items: center; justify-content: center; text-align: center; align-self: stretch; }
 @media (max-width: 720px) { .sc-signal-n { align-self: auto; } }
 .sc-signal-n .sc-tag { align-self: center; margin-left: 0; margin-right: 0; }
+
+/* Section headings, lighter and a touch smaller (2026-12-16) */
+.sc .sc-h { font-weight: 600; font-size: calc(var(--fs-h2) - 3px); line-height: calc(var(--lh-h2) - 4px); }
+@media (max-width: 600px) { .sc .sc-h { font-size: calc(var(--fs-h2) - 2px); line-height: calc(var(--lh-h2) - 2px); } }
+
+/* Insight cards: every card the same height (2026-12-16) */
+.sc .sc-insights { align-items: stretch; grid-auto-rows: 1fr; }
+.sc .sc-ins { display: flex; flex-direction: column; }
+.sc .sc-ins p { flex: 1; }
+
+/* Case studies (CX, Alfred): display type in Poppins; Instrument Serif accents stay (2026-12-16) */
+main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-synthesis-weight: none; }
+main.sc :is(.sc-hero-h, .sc-h, .sc-h3, .sc-next-h, .cs-title) { letter-spacing: -.01em; }

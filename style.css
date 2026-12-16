@@ -1868,7 +1868,7 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
 /* Case study cards, calmer pass (2026-12-16): soft tray for stats, accent per card, quiet arrow */
 .cs-card { border-radius: 28px; background: linear-gradient(180deg, #fff 0%, #fbfcfe 100%);
   box-shadow: 0 0 0 1px rgba(20,30,60,.06), 0 1px 2px rgba(20,40,90,.04), 0 28px 56px -38px rgba(20,40,90,.30); }
-.cs-card:hover { translate: 0 -3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 22%, transparent), 0 2px 4px rgba(20,40,90,.05), 0 36px 64px -36px rgba(20,40,90,.34); }
+.cs-card:hover { translate: 0 -3px; box-shadow: 0 0 0 1px rgba(20,30,60,.10), 0 2px 4px rgba(20,40,90,.05), 0 36px 64px -36px rgba(20,40,90,.34); }
 .cs-media { margin: 10px 0 10px 10px; border-radius: 20px; }
 .cs-text { padding: clamp(30px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) clamp(26px, 3vw, 40px); }
 .cs-eyebrow { gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: .01em; color: rgba(20,20,20,.55); }
@@ -1877,7 +1877,7 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
 .cs-foot { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(20,20,20,.06); }
 .cs-tags span { background: transparent; color: rgba(20,20,20,.55); box-shadow: inset 0 0 0 1px rgba(20,20,20,.09); }
 .cs-go { width: 46px; height: 46px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(20,20,20,.12); }
-.cs-card:hover .cs-go { background: var(--acc); color: #fff; box-shadow: none; }
+.cs-card:hover .cs-go { background: var(--brand); color: #fff; box-shadow: none; }
 @media (max-width: 900px) { .cs-media { margin: 10px 10px 0; } }
 @media (max-width: 720px) {
   .cs-card { border-radius: 24px; }
