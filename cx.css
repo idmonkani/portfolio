@@ -1418,3 +1418,12 @@ main.sc.sc-m.sc-m.sc-m.sc-m .sc-im-from p { margin: 4px 0 12px; font-size: 14px;
 /* Card subtext fills the line instead of balancing early (2026-12-18) */
 main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-mini p, .sc-ocs-w .sc-p, .sc-ocs-w .sc-tag) { text-wrap: wrap; max-width: none; }
 main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-mini li > div { flex: 1; }
+/* Phone: Who I talked to as a 2x2 grid (2026-12-18) */
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ocs.sc-ocs-w.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ocs-w.four .sc-oc { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ocs-w.four .sc-oc-n { order: 0; margin: 0; font-size: 28px; line-height: 32px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ocs-w.four .sc-t { order: 1; margin: 8px 0 0; font-size: 14px; line-height: 20px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ocs-w.four .sc-tag { order: 2; margin-top: 2px; padding: 0; background: none; font-size: 12px; line-height: 16px; color: var(--sc-soft); }
+}
+@media (max-width: 600px) { main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-ocs.sc-ocs-w.four { grid-auto-rows: 1fr; } }
