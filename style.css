@@ -1860,3 +1860,7 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
 .kw-patch[src*="grab"] { height: 40px; margin: 0 -6px 0 0; }
 .kw-patch[src*="amex"] { height: 46px; margin: -2px -4px 0 0; }
 @media (max-width: 720px) { .kw-patch[src*="grab"] { height: 36px; } .kw-patch[src*="amex"] { height: 42px; } }
+
+/* Kind words: the rail runs the full screen width; the first card still lines up with the heading */
+.kw-rail { --kw-in: max(var(--gutter), calc((100vw - 1280px) / 2 + var(--gutter)));
+  margin-inline: calc(50% - 50vw); padding-inline: var(--kw-in); scroll-padding-inline: var(--kw-in); }
