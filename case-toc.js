@@ -85,7 +85,9 @@
   const fit = () => {
     if (!wide.matches) { nav.style.left = ""; return; }
     const contentLeft = firstWrap.getBoundingClientRect().left + parseFloat(getComputedStyle(firstWrap).paddingLeft);
-    nav.style.left = Math.max(24, Math.round(contentLeft - nav.offsetWidth - 56)) + "px";
+    /* centre the list in the gutter between the screen edge and the content */
+    const w = Math.max(...[...nav.querySelectorAll("ol a")].map(a => { const r = document.createRange(); r.selectNodeContents(a); return r.getBoundingClientRect().width; }), 0) || nav.offsetWidth;
+    nav.style.left = Math.max(24, Math.round((contentLeft - w) / 2)) + "px";
   };
 
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };

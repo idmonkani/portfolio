@@ -26,7 +26,7 @@
   <link rel="preload" as="image" href="/img/cx/hero-mock-ef6e25a6-1600.webp" imagesrcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" imagesizes="(max-width: 1200px) 100vw, 1152px" />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <link rel="stylesheet" href="/style.css?v=102" />
-  <link rel="stylesheet" href="/cx.css?v=119" />
+  <link rel="stylesheet" href="/cx.css?v=123" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
@@ -345,12 +345,13 @@
       <div class="sc-wrap">
         <span class="sc-label">08: Impact &amp; Metrics</span>
         <h2 class="sc-h">Every problem I set out to solve, <span class="serif">and what changed.</span></h2>
-        <div class="sc-body sc-pt">
-          <div class="sc-pt-head" aria-hidden="true"><span>The problem</span><span></span><span>What I designed</span><span></span><span>The result</span></div>
-          <div class="sc-pt-row"><div class="sc-pt-prob"><small>Problem 01</small><p>Managers spent <span class="nw">60–90</span> mins every morning assigning tickets by hand.</p></div><i class="sc-arr" aria-hidden="true">→</i><p class="sc-pt-des">A priority-driven queue with round-robin assignment gives agents a clear next ticket.</p><i class="sc-arr" aria-hidden="true">→</i><div class="sc-pt-res"><small>Qualitative</small><p class="sc-pt-pill">Routing moved from managers to the system</p><span>Managers step in only when something goes wrong</span></div></div>
-          <div class="sc-pt-row"><div class="sc-pt-prob"><small>Problem 02</small><p>Agents rebuilt the customer’s story on every handoff, before every call.</p></div><i class="sc-arr" aria-hidden="true">→</i><p class="sc-pt-des">A ticket timeline and AI-generated transcripts make context travel with the ticket.</p><i class="sc-arr" aria-hidden="true">→</i><div class="sc-pt-res"><small>Measured</small><p class="sc-pt-num">62.5%</p><p class="sc-pt-big">less pre-call time</p><span>4 mins → 1.5 mins per ticket</span></div></div>
-          <div class="sc-pt-row"><div class="sc-pt-prob"><small>Problem 03</small><p>Every ticket sat in the same queue, regardless of severity or source.</p></div><i class="sc-arr" aria-hidden="true">→</i><p class="sc-pt-des">Contextual classification and assignment to the right owner, with a human in the loop.</p><i class="sc-arr" aria-hidden="true">→</i><div class="sc-pt-res"><small>Measured</small><p class="sc-pt-num">61%</p><p class="sc-pt-big">less agent intervention time</p><span>18 hrs → 7 hrs, average per high-priority ticket</span></div></div>
-          <div class="sc-pt-row"><div class="sc-pt-prob"><small>Problem 04</small><p>One property issue created many separate tickets, so the bigger problem was missed.</p></div><i class="sc-arr" aria-hidden="true">→</i><p class="sc-pt-des">A CXM role groups related tickets into one underlying issue.</p><i class="sc-arr" aria-hidden="true">→</i><div class="sc-pt-res"><small>Qualitative</small><p class="sc-pt-pill">One coordinated resolution</p><span>instead of ticket-by-ticket handling</span></div></div>
+        <div class="sc-body">
+          <div class="sc-ims">
+            <article class="sc-im"><span class="sc-tag">Measured</span><p class="sc-im-n">61%</p><p class="sc-im-b">less agent intervention time</p><p class="sc-im-s">18 hrs → 7 hrs per high-priority ticket</p><div class="sc-im-from"><small>Problem 03</small><p>Every ticket sat in the same queue, regardless of severity or source.</p><span class="sc-tag sc-im-fix">Contextual routing</span></div></article>
+            <article class="sc-im"><span class="sc-tag">Measured</span><p class="sc-im-n">62.5%</p><p class="sc-im-b">less pre-call time</p><p class="sc-im-s">4 mins → 1.5 mins per ticket</p><div class="sc-im-from"><small>Problem 02</small><p>Agents rebuilt the customer’s story on every handoff, before every call.</p><span class="sc-tag sc-im-fix">Ticket timeline + AI transcripts</span></div></article>
+            <article class="sc-im"><span class="sc-tag">Qualitative</span><p class="sc-im-q">Routing moved from managers to the system</p><p class="sc-im-s">Managers step in only when something goes wrong</p><div class="sc-im-from"><small>Problem 01</small><p>Managers spent <span class="nw">60–90</span> mins every morning assigning tickets by hand.</p><span class="sc-tag sc-im-fix">Priority queue</span></div></article>
+            <article class="sc-im"><span class="sc-tag">Qualitative</span><p class="sc-im-q">One coordinated resolution</p><p class="sc-im-s">instead of ticket-by-ticket handling</p><div class="sc-im-from"><small>Problem 04</small><p>One property issue created many separate tickets, so the bigger problem was missed.</p><span class="sc-tag sc-im-fix">CXM role</span></div></article>
+          </div>
           <p class="sc-src sc-src-plain">High-priority means a ticket in the priority queue (missed its L1 SLA, or a top-20% resident at 80% of it). Times are averages per ticket. Source: internal CX dashboard, 3 months after launch vs 3 months before.</p>
         </div>
       </div>
@@ -445,7 +446,7 @@
     })();
   </script>
   <script src="/about.js?v=27" defer></script>
-  <script src="/case-toc.js?v=4" defer></script>
+  <script src="/case-toc.js?v=6" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>
