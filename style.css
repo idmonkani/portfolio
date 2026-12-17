@@ -2160,3 +2160,22 @@ html body .cs-card .cs-foot { justify-content: flex-start; border-top: 0; paddin
 /* Stats belong to the heading, the CTA anchors the bottom (2026-12-18) */
 html body .cs-card .cs-stats { margin-top: 0; padding-top: 24px; }
 html body .cs-card .cs-foot { margin-top: auto; padding-top: 24px; }
+
+/* Stat labels larger and easier to read (2026-12-18): 14/20 on desktop and phone, 6px label gap in the tight small-laptop column */
+html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { font-size: 14px; line-height: 20px; margin-top: 8px; }
+@container cstext (max-width: 559.98px) { html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { font-size: 14px; line-height: 20px; margin-top: 6px; } }
+@media (max-width: 600px) { html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { font-size: 14px; line-height: 20px; margin: 0; } }
+
+/* "Read case study" pill at every width (2026-12-18): desktop 44px/14px, tablet 40px/14px, phone 40px/14px full-width */
+@media (max-width: 1100px) {
+  html body .cs-card .cs-go { width: auto; height: 40px; padding: 0 16px 0 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: #fff; box-shadow: none; transform: none; }
+  html body .cs-card .cs-go::before { position: static; order: 1; margin: 0; width: 16px; height: 16px; transition: translate .35s var(--spring); }
+  html body .cs-card .cs-go-t { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; }
+  html body .cs-card:hover .cs-go { transform: none; background: var(--brand); color: #fff; }
+  html body .cs-card:hover .cs-go::before { translate: 3px 0; }
+}
+@media (max-width: 600px) {
+  html body .cs-card .cs-foot { display: flex; margin-top: 20px; padding-top: 0; }
+  html body .cs-card .cs-go { display: inline-flex; width: 100%; justify-content: center; height: 44px; }
+}
