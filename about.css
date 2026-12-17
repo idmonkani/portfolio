@@ -519,3 +519,9 @@ html body .page-note { font-family: "Instrument Serif", Georgia, serif; font-sty
   color: var(--muted-2, #8c8c87); font-size: 24px; line-height: 32px; letter-spacing: -.005em; max-width: 640px; margin-top: 16px; }
 @media (max-width: 900px) { html body .page-note { font-size: 22px; line-height: 28px; } }
 @media (max-width: 600px) { html body .page-note { font-size: 20px; line-height: 28px; margin-top: 12px; } }
+
+/* Page header notes at the same size as the title's serif phrase (title size × 1.14) */
+html body .page-note { font-size: calc(64px * 1.14); line-height: 72px; letter-spacing: -.01em; max-width: none; margin-top: 4px; }
+@media (max-width: 1199px) { html body .page-note { font-size: calc(56px * 1.14); line-height: 64px; } }
+@media (max-width: 900px)  { html body .page-note { font-size: calc(44px * 1.14); line-height: 52px; } }
+@media (max-width: 600px)  { html body .page-note { font-size: 36px; line-height: 40px; margin-top: 4px; } }
