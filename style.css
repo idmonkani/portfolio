@@ -2179,3 +2179,13 @@ html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { font-size: 14px; 
   html body .cs-card .cs-foot { display: flex; margin-top: 20px; padding-top: 0; }
   html body .cs-card .cs-go { display: inline-flex; width: 100%; justify-content: center; height: 44px; }
 }
+
+/* Perf (2026-12-18): infinite animations moved off the main thread, same look */
+/* Kind words cursor bob: transform (GPU) instead of margins (layout every frame) */
+@keyframes kw-bob { 50% { transform: translate(3px, -5px); } }
+/* Clock status ping: a scaling, fading ring instead of an animated box-shadow */
+.clock-status i { position: relative; animation: none; }
+.clock-status i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(22,163,74,.6);
+  animation: ping2 1.6s ease-out infinite; will-change: transform, opacity; }
+@keyframes ping2 { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .clock-status i::after { animation: none; opacity: 0; } }

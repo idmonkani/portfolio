@@ -525,3 +525,23 @@ html body .page-note { font-size: calc(64px * 1.14); line-height: 72px; letter-s
 @media (max-width: 1199px) { html body .page-note { font-size: calc(56px * 1.14); line-height: 64px; } }
 @media (max-width: 900px)  { html body .page-note { font-size: calc(44px * 1.14); line-height: 52px; } }
 @media (max-width: 600px)  { html body .page-note { font-size: 36px; line-height: 40px; margin-top: 4px; } }
+
+/* Perf (2026-12-18): the moving sheen gets its own blurred layer that only slides (GPU),
+   instead of re-blurring the whole wall every frame via background-position. Same look:
+   the sheen layer is 140% of the box and travels 12% of the box to the left. */
+html body .wall::before {
+  background:
+    radial-gradient(70% 85% at 100% 0%, rgba(150,180,255,.38), transparent 62%),
+    radial-gradient(60% 70% at 0% 100%, rgba(4,10,90,.32), transparent 70%);
+  background-size: 100% 100%, 100% 100%; animation: none;
+}
+html body .wall::after {
+  content: ""; position: absolute; top: -60px; bottom: -60px; left: -60px; width: calc((100% + 120px) * 1.4);
+  z-index: 0; pointer-events: none; filter: blur(14px); will-change: transform;
+  background: linear-gradient(118deg, transparent 46%, rgba(255,255,255,.16) 52%, rgba(255,255,255,.05) 57%, transparent 60%,
+      transparent 63%, rgba(255,255,255,.11) 68%, transparent 73%,
+      transparent 77%, rgba(255,255,255,.09) 82%, rgba(255,255,255,.03) 88%, transparent 92%);
+  animation: wallSheen 16s ease-in-out infinite alternate;
+}
+@keyframes wallSheen { from { transform: translateX(0); } to { transform: translateX(-8.5714%); } }
+@media (prefers-reduced-motion: reduce) { html body .wall::after { animation: none; } }
