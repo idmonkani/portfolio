@@ -2189,3 +2189,6 @@ html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { font-size: 14px; 
   animation: ping2 1.6s ease-out infinite; will-change: transform, opacity; }
 @keyframes ping2 { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .clock-status i::after { animation: none; opacity: 0; } }
+
+/* Home hero intro paragraph: larger on desktop (15 → 18px), 2026-12-18 */
+@media (min-width: 1024px) { html body .intro p.sub { font-size: 18px; line-height: 28px; } }
