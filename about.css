@@ -510,3 +510,6 @@ html body .page-note { max-width: 520px; margin-top: 16px; font-size: 16px; line
 @media (max-width: 1199px) { html body .ab-title { font-size: 56px; line-height: 60px; } }
 @media (max-width: 900px)  { html body .ab-title { font-size: 44px; line-height: 48px; } }
 @media (max-width: 600px)  { html body .ab-title, html body .ab-title.wk-title { font-size: 36px; line-height: 40px; letter-spacing: -.03em; } html body .page-note { margin-top: 12px; font-size: 14px; line-height: 20px; } }
+
+/* Page header notes (About, Work, Websites) in italic (2026-12-18) */
+html body .page-note { font-style: italic; font-synthesis: style; }
