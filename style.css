@@ -2150,3 +2150,13 @@ html body .cs-card .cs-title { margin-bottom: 0; }
   html body .cs-card:hover .cs-go { transform: none; background: var(--brand); color: #fff; }
   html body .cs-card:hover .cs-go::before { translate: 3px 0; }
 }
+
+/* Case study cards without chips (2026-12-18): the footer holds only the CTA, sitting under the stats.
+   Desktop cards a touch taller (image floor 380 → 420). */
+html body .cs-card .cs-foot { justify-content: flex-start; border-top: 0; padding-top: 0; margin-top: 24px; }
+@media (max-width: 600px) { html body .cs-card .cs-foot { display: none; } }
+@media (min-width: 901px) { html body .cs-media { min-height: 420px; } }
+
+/* Stats belong to the heading, the CTA anchors the bottom (2026-12-18) */
+html body .cs-card .cs-stats { margin-top: 0; padding-top: 24px; }
+html body .cs-card .cs-foot { margin-top: auto; padding-top: 24px; }
