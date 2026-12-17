@@ -2100,3 +2100,8 @@ html body .web-go::before { -webkit-mask-image: var(--ic-ne); mask-image: var(--
   html body .cs-tags span { height: 24px; padding: 0 10px; font-size: 12px; }
 }
 @media (min-width: 601px) and (max-width: 900px) { html body .cs-media { aspect-ratio: 16 / 10; } }
+
+/* Case study card headings: full-width box, lines balanced so nothing is left stranded,
+   hyphenated words (residents-only, home-hunting, AI-assisted) never split at the hyphen */
+html body .cs-title { max-width: none; text-wrap: balance; }
+html body .cs-title .nw { white-space: nowrap; }

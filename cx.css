@@ -1457,3 +1457,14 @@ main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-ocs-w.four .sc-oc-n, .sc-mini-k + 
   main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-im-q { font-size: 18px; line-height: 24px; margin-top: 12px; }
   main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-im-b { font-size: 16px; line-height: 24px; margin-top: 8px; }
 }
+
+/* Two-column card grids (e.g. Learnings): every card in the grid shares one height (2026-12-18) */
+@media (min-width: 601px) {
+  .sc .sc-grid-2:has(> .sc-card) { grid-auto-rows: 1fr; }
+  .sc .sc-grid-2:has(> .sc-card) > .sc-card { height: 100%; }
+}
+
+/* "What it was costing": a 2x2 grid on desktop too, cards share one height (2026-12-18) */
+@media (min-width: 1101px) {
+  .sc .sc-grid-4.sc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+}
