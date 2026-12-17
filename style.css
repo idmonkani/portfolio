@@ -2105,3 +2105,48 @@ html body .web-go::before { -webkit-mask-image: var(--ic-ne); mask-image: var(--
    hyphenated words (residents-only, home-hunting, AI-assisted) never split at the hyphen */
 html body .cs-title { max-width: none; text-wrap: balance; }
 html body .cs-title .nw { white-space: nowrap; }
+
+/* Case study cards: every stat tile is grey, including the lead one (2026-12-18) */
+html body .cs-card .cs-stat.hl { background: var(--p1); color: var(--ink); }
+html body .cs-card .cs-stat.hl span { color: var(--muted); }
+
+/* ───────── Case study card stats v3 + shorter cards (2026-12-18) ─────────
+   One structure per width, no odd one out:
+   · wide text column  → three identical compact tiles in one row (number over label)
+   · narrow text column → one grey panel, a row per stat: number | label, hairline between */
+/* (stat layout lives in "Case study card stats v4" below) */
+
+/* shorter cards on desktop: image floor 460 → 380, tighter text padding */
+@media (min-width: 901px) {
+  html body .cs-media { min-height: 380px; }
+  html body .cs-text { padding: 36px 40px 28px; }
+  html body .cs-foot { margin-top: 24px; padding-top: 16px; }
+}
+
+/* ───────── Case study card stats v4 + desktop CTA (2026-12-18) ─────────
+   Stats speak the card's own language: equal grey tiles, number over label, no dividers.
+   Three across wherever they fit; on phones three compact tiles stacked, number beside label. */
+html body .cs-card .cs-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; margin-top: auto; padding-top: 28px; background: none; border-radius: 0; }
+html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { grid-column: auto; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+  padding: 14px 16px; border-radius: 14px; background: var(--p1); color: var(--ink); border: 0; gap: 0; }
+html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: 6px 0 0; max-width: none; font-size: 12px; line-height: 16px; color: var(--muted); }
+html body .cs-card .cs-stats .cs-stat b { font-size: 28px; line-height: 32px; }
+html body .cs-card .cs-title { margin-bottom: 0; }
+@container cstext (max-width: 559.98px) { html body .cs-card .cs-stats .cs-stat b { font-size: 22px; line-height: 28px; } html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 12px 14px; } }
+@media (max-width: 600px) {
+  html body .cs-card .cs-stats { grid-template-columns: 1fr; gap: 6px; padding-top: 20px; }
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; }
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { flex: none; min-width: 4.4em; font-size: 20px; line-height: 24px; }
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: 0; }
+}
+
+/* CTA: icon-only circle below desktop (label kept for screen readers); a labelled pill on desktop */
+.cs-go-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 1101px) {
+  html body .cs-card .cs-go { width: auto; height: 44px; padding: 0 18px 0 20px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: #fff; box-shadow: none; transform: none; }
+  html body .cs-card .cs-go::before { position: static; order: 1; margin: 0; width: 16px; height: 16px; transition: translate .35s var(--spring); }
+  html body .cs-card .cs-go-t { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; }
+  html body .cs-card:hover .cs-go { transform: none; background: var(--brand); color: #fff; }
+  html body .cs-card:hover .cs-go::before { translate: 3px 0; }
+}

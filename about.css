@@ -500,3 +500,13 @@
 html body .ab-title { max-width: none; text-wrap: pretty; }
 html body .ab-title br { display: none; }
 html body .ab-title .muted { display: inline; text-wrap: inherit; white-space: normal; }
+
+/* Page titles (About, Work, Websites) use the home section-heading pattern (2026-12-18):
+   sans lead-in + grey italic serif phrase, then a short grey note below.
+   Sizes step down with the screen but never fall below the home section headings. */
+html body .ab-title { font-size: 64px; line-height: 68px; letter-spacing: -.035em; }
+html body .ab-title .muted.serif { color: var(--muted-2, #8c8c87); }
+html body .page-note { max-width: 520px; margin-top: 16px; font-size: 16px; line-height: 24px; }
+@media (max-width: 1199px) { html body .ab-title { font-size: 56px; line-height: 60px; } }
+@media (max-width: 900px)  { html body .ab-title { font-size: 44px; line-height: 48px; } }
+@media (max-width: 600px)  { html body .ab-title, html body .ab-title.wk-title { font-size: 36px; line-height: 40px; letter-spacing: -.03em; } html body .page-note { margin-top: 12px; font-size: 14px; line-height: 20px; } }
