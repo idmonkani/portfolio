@@ -409,7 +409,7 @@
 
 /* crisp header: smaller, tighter, two lines on desktop */
 .ab-title { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; }
-@media (min-width: 900px) { .ab-title .muted { white-space: nowrap; } }
+@media (min-width: 900px) { .ab-title .muted { white-space: normal; } }
 .ab-lead .serif { font-weight: 400; }
 .ab-bio > p:not(.ab-lead) { font-size: 16px; line-height: 1.6; }
 .ab-bio > p b { color: var(--ink); font-weight: 600; }
@@ -493,3 +493,4 @@
 .ab-pts-m { white-space: nowrap; opacity: .8; }
 .ab-pts-off { margin: 16px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; font-style: italic; }
 @media (max-width: 600px) { .ab-pts { margin-top: 24px; } .ab-pts li, .ab-pts-off { font-size: 15px; } .ab-pts ul { gap: 8px; } }
+.ab-title .muted { display: inline-block; text-wrap: balance; }

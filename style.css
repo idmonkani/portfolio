@@ -2037,3 +2037,26 @@ html { touch-action: manipulation; }
 }
 /* Case study cards: titles in one font, no serif italic word (2026-12-18) */
 h3.cs-title em { font: inherit; font-style: normal; letter-spacing: inherit; }
+
+/* Breakpoint audit (2026-12-17): stat numbers fit their tile at every width.
+   All three numbers in a card share one size, capped at the type scale and
+   shrunk only when the card is too narrow for the longest value ("₹58.6 Cr"). */
+@media (min-width: 601px) {
+  .cs-stats { container-type: inline-size; --cs-num: 32px; }
+  html body .cs-stats .cs-stat b { font-size: min(var(--cs-num), calc((100cqi - 104px) / 12)); overflow: visible; }
+  @supports (width: round(down, 1px, 2px)) { html body .cs-stats .cs-stat b { font-size: min(var(--cs-num), round(down, calc((100cqi - 104px) / 12), 2px)); } }
+}
+@media (min-width: 601px) and (max-width: 1199px) { .cs-stats { --cs-num: 28px; } }
+@media (min-width: 601px) and (max-width: 900px) { .cs-stats { --cs-num: 24px; } }
+
+/* Phone polish (2026-12-17) */
+@media (max-width: 600px) {
+  /* the whole card is the link; tags get the full footer row instead of squeezing beside the arrow */
+  .cs-card .cs-go { display: none; }
+  .cs-foot { justify-content: flex-start; }
+}
+@media (max-width: 420px) {
+  /* ID card: role on one line, city under it, instead of a cramped two-column row */
+  .pass-row:has(.ink-blue) { flex-direction: column; gap: 2px; }
+  .pass-row .ink-blue { white-space: nowrap; }
+}
