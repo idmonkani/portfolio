@@ -494,3 +494,9 @@
 .ab-pts-off { margin: 16px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; font-style: italic; }
 @media (max-width: 600px) { .ab-pts { margin-top: 24px; } .ab-pts li, .ab-pts-off { font-size: 15px; } .ab-pts ul { gap: 8px; } }
 .ab-title .muted { display: inline-block; text-wrap: balance; }
+
+/* Page titles (About, Work, Websites): headline and grey line run as one paragraph,
+   so the title spans the page (≥85% of the screen) instead of two short balanced blocks */
+html body .ab-title { max-width: none; text-wrap: pretty; }
+html body .ab-title br { display: none; }
+html body .ab-title .muted { display: inline; text-wrap: inherit; white-space: normal; }

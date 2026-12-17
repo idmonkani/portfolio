@@ -2060,3 +2060,43 @@ h3.cs-title em { font: inherit; font-style: normal; letter-spacing: inherit; }
   .pass-row:has(.ink-blue) { flex-direction: column; gap: 2px; }
   .pass-row .ink-blue { white-space: nowrap; }
 }
+
+/* ───────── Case study cards v2 (2026-12-18) ─────────
+   1. Arrow buttons: one drawn icon at every width (2px stroke), dead centre in the circle.
+   2. Stats adapt to the text column, not the viewport: when the column is narrow the lead
+      tile takes a full row and the other two sit side by side, so labels never stack 3 lines deep.
+   3. Phone: roomier padding, a clearer title, one rhythm of 16/20/24. */
+:root { --ic-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+        --ic-ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E"); }
+html body .cs-go, html body .web-go { display: grid; place-items: center; position: relative; font-size: 0 !important; line-height: 0; -webkit-text-fill-color: currentColor; }
+html body .cs-card .cs-go::before, html body .web-card .web-go::before, html body .web-go::before {
+  content: ""; position: absolute; inset: 0; margin: auto; translate: none; display: block;
+  width: 20px; height: 20px; background: currentColor;
+  -webkit-mask: var(--ic-r) center / contain no-repeat; mask: var(--ic-r) center / contain no-repeat; }
+html body .web-go::before { -webkit-mask-image: var(--ic-ne); mask-image: var(--ic-ne); width: 18px; height: 18px; }
+
+.cs-text { container: cstext / inline-size; }
+@container cstext (max-width: 620px) {
+  html body .cs-stats { grid-template-columns: 1fr 1fr; }
+  html body .cs-stat.hl { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; }
+  html body .cs-stat.hl span { margin-top: 0; max-width: 28ch; }
+}
+
+@media (max-width: 600px) {
+  html body .cs-list { gap: 24px; }
+  html body .cs-card { border-radius: 24px; }
+  html body .cs-media { margin: 8px 8px 0; border-radius: 16px; aspect-ratio: 4 / 3; }
+  html body .cs-text { padding: 20px 20px 20px; }
+  html body .cs-eyebrow { font-size: 12px; line-height: 16px; }
+  html body .cs-title { margin-top: 8px; font-size: 22px; line-height: 28px; letter-spacing: -.02em; }
+  html body .cs-title em { font-size: 24px; line-height: 28px; }
+  html body .cs-stats { margin-top: 20px; padding-top: 0; gap: 8px; }
+  html body .cs-stat { padding: 12px 14px; border-radius: 14px; }
+  html body .cs-stat.hl { padding: 14px 16px; }
+  html body .cs-stat b { font-size: 20px; line-height: 24px; }
+  html body .cs-stat span, html body .cs-stat.hl span { margin-top: 4px; font-size: 12px; line-height: 16px; }
+  html body .cs-stat.hl span { margin-top: 0; }
+  html body .cs-foot { margin-top: 20px; padding-top: 16px; }
+  html body .cs-tags span { height: 24px; padding: 0 10px; font-size: 12px; }
+}
+@media (min-width: 601px) and (max-width: 900px) { html body .cs-media { aspect-ratio: 16 / 10; } }

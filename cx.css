@@ -807,14 +807,6 @@
   .sc-cx .sc-src { font-size: 12px; line-height: 18px; }
   .sc-cx .sc-brief q { font-weight: 600; }
   .sc-cx .sc-oc-n { font-size: 36px; }
-  .sc-cx .sc-meta p { font-size: 15px; }
-}
-@media (max-width: 600px) {
-  .sc-cx .sc-meta { grid-template-columns: 1fr; gap: 8px; }
-  .sc-cx .sc-meta > div { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; }
-  .sc-cx .sc-meta > div:nth-child(n) { border: 1px solid rgba(20,20,20,.06); }
-  .sc-cx .sc-meta .sc-mi { width: 36px; height: 36px; border-radius: 10px; }
-  .sc-cx .sc-meta span { margin: 0 0 2px; }
 }
 @media (max-width: 600px) {
   /* outcomes: compact */
@@ -1454,3 +1446,14 @@ main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-ocs-w.four .sc-oc-n, .sc-mini-k + 
   .sc .sc-insights .sc-ins:nth-child(5) { grid-column: 2 / span 2; }
 }
 @media (max-width: 600px) { .sc .sc-insights { grid-auto-rows: auto; } }
+
+/* Impact cards: calmer numbers and headlines below desktop (2026-12-18) */
+@media (min-width: 601px) and (max-width: 1100px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-im-n { font-size: 48px; line-height: 52px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-im-q { font-size: 22px; line-height: 28px; }
+}
+@media (max-width: 600px) {
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-im-n { font-size: 32px; line-height: 36px; letter-spacing: -.03em; margin-top: 12px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-im-q { font-size: 18px; line-height: 24px; margin-top: 12px; }
+  main.sc.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m.sc-m .sc-im-b { font-size: 16px; line-height: 24px; margin-top: 8px; }
+}
