@@ -100,11 +100,9 @@
     .cm-fh-out { right: calc(50% - 520px); top: 336px; width: 220px; }
     .cm-scr { position: relative; overflow: hidden; border-radius: 12cqw; }
     .cm-scr img { border-radius: 0; }
-    .cm-scr-2 { position: absolute; inset: 0; animation: cm-open 9s cubic-bezier(.65, 0, .35, 1) infinite; }
-    .cm-tap { position: absolute; left: 76.5%; top: 11.3%; width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; border-radius: 50%; background: rgba(255, 255, 255, .55); box-shadow: 0 0 0 0 rgba(143, 220, 203, .6); opacity: 0; animation: cm-tap 9s ease-out infinite; }
-    @keyframes cm-open { 0%, 30% { transform: translateX(100%); } 38%, 86% { transform: translateX(0); } 94%, 100% { transform: translateX(100%); } }
-    @keyframes cm-tap { 0%, 14% { opacity: 0; transform: scale(.6); box-shadow: 0 0 0 0 rgba(143, 220, 203, .6); } 18% { opacity: 1; transform: scale(1); } 28% { opacity: 1; transform: scale(.85); box-shadow: 0 0 0 5cqw rgba(143, 220, 203, 0); } 32%, 100% { opacity: 0; transform: scale(.85); } }
-    @media (prefers-reduced-motion: reduce) { .cm-scr-2 { display: none; } .cm-tap { animation: none; opacity: 1; box-shadow: 0 0 0 4cqw rgba(143, 220, 203, .3); } }
+    .cm-tap { position: absolute; left: 76.5%; top: 11.3%; width: 13cqw; height: 13cqw; margin: -6.5cqw 0 0 -6.5cqw; border-radius: 50%; border: 2px solid #8fdccb; animation: cm-tap 2.4s cubic-bezier(.2, .7, .3, 1) infinite; pointer-events: none; }
+    @keyframes cm-tap { 0% { transform: scale(.9); opacity: 1; box-shadow: 0 0 0 0 rgba(143, 220, 203, .5); } 70%, 100% { transform: scale(1.25); opacity: 0; box-shadow: 0 0 0 6px rgba(143, 220, 203, 0); } }
+    @media (prefers-reduced-motion: reduce) { .cm-tap { animation: none; } }
     .cm-fh-call { position: absolute; z-index: 3; left: calc(50% + 200px); top: 128px; width: 220px; padding: 16px 20px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); text-align: left; }
     .cm-fh-call::before { content: ""; position: absolute; right: 100%; top: 50%; width: 112px; height: 1px; background: linear-gradient(90deg, #8fdccb, rgba(143, 220, 203, .2)); }
     .cm-fh-call::after { content: ""; position: absolute; right: calc(100% + 108px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #8fdccb; }
@@ -116,15 +114,10 @@
     .cm-fh-card ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
     .cm-fh-card li { display: flex; align-items: center; gap: 12px; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 500; color: #fff; }
     .cm-fh-card li svg { width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: rgba(78, 195, 176, .2); color: #8fdccb; flex: none; }
-    .cm-fh-tag { position: absolute; z-index: 3; bottom: 40px; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 500; color: rgba(255, 255, 255, .86); }
-    .cm-fh-tag.l { left: calc(50% - 580px); }
-    .cm-fh-tag.r { right: calc(50% - 580px); }
     @media (max-width: 1280px) {
       .cm-fh-in { left: 3%; width: 240px; }
       .cm-fh-stat { left: 9%; }
       .cm-fh-out { right: 4%; }
-        .cm-fh-tag.l { left: 3%; }
-      .cm-fh-tag.r { right: 3%; }
     }
     @media (max-width: 1100px) { .cm-fh-stat { display: none; } .cm-fh-in { width: 220px; } .cm-fh-out { width: 200px; } }
     /* iPhone 15 frame: one radius everywhere (scales with the phone) */
@@ -134,11 +127,9 @@
     .cm-ph img { display: block; width: 100%; height: auto; border-radius: 12cqw; }
 
     /* AI marks, in Sybil colours */
-    @property --cm-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-    .cm-ai { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 8px; border-radius: 999px; border: 2px solid transparent; background: linear-gradient(#0e1214, #0e1214) padding-box, conic-gradient(from var(--cm-a), #8fdccb, #24479e, #4ec3b0, #8fdccb) border-box; color: #fff; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; flex: none; animation: cm-ping 2.4s cubic-bezier(.2, .7, .3, 1) infinite, cm-spin 4s linear infinite; }
-    @keyframes cm-spin { to { --cm-a: 360deg; } }
-    .cm-ai::before { content: ""; width: 16px; height: 16px; flex: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a4fb8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233f8fc0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238fdccb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M17.5%205.2C13.6%202.6%206.3%204.4%208.4%209.6c1.7%204%209.4%202.6%208%208.1-1.1%203.9-7.6%203.4-10%201.4%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") center / contain no-repeat; }
-    @keyframes cm-ping { 0% { box-shadow: 0 0 0 0 rgba(143, 220, 203, .7); } 70%, 100% { box-shadow: 0 0 0 8px rgba(143, 220, 203, 0); } }
+    .cm-ai { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); background: linear-gradient(110deg, #1c2a52 0%, #1d3440 30%, #2b6b63 50%, #1d3440 70%, #1c2a52 100%); background-size: 300% 100%; color: #fff; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; flex: none; animation: cm-ping 3.2s ease-in-out infinite; }
+    .cm-ai::before { content: ""; width: 12px; height: 18px; flex: none; background: url("/img/comms/sybil-mark-90cd55cd.webp") center / contain no-repeat; }
+    @keyframes cm-ping { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
     @media (prefers-reduced-motion: reduce) { .cm-ai { animation: none; } }
     .cm-pin { position: absolute; z-index: 3; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: rgba(17, 20, 22, .86); color: #fff; font-style: normal; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
     .cm-pin::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ec3b0; }
@@ -176,6 +167,35 @@
     .cm-ship b { color: #141414; font-weight: 600; }
     .cm-tag { display: inline-flex; margin-bottom: 16px; }
     .cm-fixes { margin: 0 0 12px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
+    .sc .cm-plain .sc-card { background: var(--sc-alt); border: 0; box-shadow: none; }
+    .sc .sc-body > .sc-brief { margin-top: 64px; padding: 72px 64px; }
+    .cm-why-out { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 16px 0 0; }
+    .cm-why-out div { display: flex; align-items: baseline; gap: 8px; }
+    .cm-why-out dt { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+    .cm-why-out dd { margin: 0; font-size: 14px; line-height: 24px; color: #4a4a4a; }
+    @media (max-width: 600px) { .sc .sc-body > .sc-brief { margin-top: 40px; padding: 48px 24px; } .cm-why-out { flex-direction: column; } }
+    main.sc { --fs-small: 14px; }
+    @media (max-width: 1024px) { main.sc { --fs-lead: 16px; --fs-chip: 14px; } }
+    @media (max-width: 600px) { main.sc { --fs-h2: 28px; --lh-h2: 36px; --fs-h4: 18px; --fs-body: 16px; --lh-body: 24px; --fs-label: 14px; } }
+    @media (max-width: 600px) {
+      main.sc.sc-m.sc-m.sc-m.sc-m.sc-m { --fs-display: 24px; --lh-display: 32px; --fs-h2: 22px; --lh-h2: 28px; --fs-h3: 18px; --lh-h3: 24px; --fs-h4: 16px; --lh-h4: 24px; --fs-lead: 16px; --lh-lead: 24px; --fs-body: 14px; --lh-body: 24px; --fs-small: 14px; --lh-small: 20px; --fs-label: 12px; }
+      main.sc.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-h, .sc-h.sc-h-75) { font-size: 22px; line-height: 28px; }
+      main.sc.sc-m.sc-m.sc-m.sc-m.sc-m :is(h2.sc-h3, h3.sc-h3) { font-size: 18px; line-height: 24px; }
+      main.sc.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-sub, h3.sc-t, h4.sc-t, h4.sc-sub, .sc-t, .sc-t .hl, em.hl) { font-size: 16px; line-height: 24px; }
+    }
+    @media (max-width: 900px) {
+      .cm-flowhero { height: clamp(368px, 52vw, 440px); margin-top: 24px; }
+      .cm-fh-word { font-size: 88px; top: 16px; }
+      .cm-fh-phone { width: clamp(248px, 36vw, 300px); top: 48px; -webkit-mask-image: linear-gradient(#000 52%, transparent 88%); mask-image: linear-gradient(#000 52%, transparent 88%); }
+      .cm-fh-phone::before { inset: -20% -40% 0; }
+      .sc .cm-fh-card { display: none; }
+      .cm-flowhero .cm-fh-call { display: flex; align-items: center; gap: 8px; left: 50%; right: auto; top: auto; bottom: 24px; width: max-content; max-width: calc(100% - 48px); transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; }
+      .cm-fh-call::before, .cm-fh-call::after, .cm-fh-call .cm-fh-k { display: none; }
+      .cm-fh-call p { margin: 0; font-size: 14px; line-height: 20px; }
+      .cm-fh-call p::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #8fdccb; vertical-align: 1px; }
+    }
+    .sc .cm-principle { background: var(--sc-alt); }
+    @media (prefers-reduced-motion: reduce) { .cm-who.ai { animation: none; } }
     .cm-why { margin-top: 40px; max-width: 720px; padding-left: 20px; border-left: 2px solid var(--brand); }
     .cm-why span { display: block; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
     .cm-why p { margin: 8px 0 0; font-size: 16px; line-height: 28px; color: #141414; }
@@ -186,10 +206,10 @@
       background: radial-gradient(70% 80% at 90% 10%, rgba(36, 71, 158, .5) 0%, rgba(36, 71, 158, 0) 70%), radial-gradient(60% 60% at 70% 100%, rgba(78, 195, 176, .18) 0%, rgba(78, 195, 176, 0) 70%), #0c0f11; }
     .cm-sybil h3 { margin: 24px 0 16px; font-weight: 600; font-size: 32px; line-height: 40px; letter-spacing: -.01em; }
     .cm-sybil h3 .serif { color: #8fdccb; }
-    .cm-sybil-t > p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: rgba(255,255,255,.72); }
-    .cm-sybil ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 20px; }
-    .cm-sybil li { padding-left: 20px; border-left: 1px solid rgba(78, 195, 176, .5); font-size: var(--fs-small); line-height: var(--lh-small); color: rgba(255,255,255,.66); }
-    .cm-sybil li b { color: #fff; font-weight: 600; }
+    .cm-sybil-t > p { margin: 0; max-width: 400px; font-size: var(--fs-body); line-height: var(--lh-body); color: rgba(255,255,255,.64); }
+    .cm-sybil ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
+    .cm-sybil li { display: flex; align-items: center; gap: 12px; font-size: var(--fs-body); line-height: 24px; color: rgba(255,255,255,.86); }
+    .cm-sybil li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8fdccb; flex: none; }
     .cm-sybil-ph { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
     .cm-sybil-ph figure { margin: 0; }
     .cm-sybil-ph .cm-ph { box-shadow: inset 0 0 0 1px #2e2e30, 0 0 0 1px rgba(255,255,255,.1); }
@@ -216,8 +236,8 @@
     .cm-row + .cm-row { border-top: 1px solid rgba(0,0,0,.06); }
     .cm-step { font-weight: 600; font-size: var(--fs-body); line-height: var(--lh-body); }
     .cm-who { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; background: rgba(0,0,0,.05); color: #3a3a3a; }
-    .cm-who.ai { padding-left: 8px; background: #111416; color: #e6f5f1; }
-    .cm-who.ai::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #24479e, #4ec3b0); }
+    .cm-who.ai { height: 28px; padding: 0 12px 0 8px; border: 1px solid rgba(255, 255, 255, .12); background: linear-gradient(110deg, #1c2a52 0%, #1d3440 30%, #2b6b63 50%, #1d3440 70%, #1c2a52 100%); background-size: 300% 100%; color: #fff; font-weight: 600; animation: cm-ping 3.2s ease-in-out infinite; }
+    .cm-who.ai::before { content: ""; width: 10px; height: 16px; background: url("/img/comms/sybil-mark-90cd55cd.webp") center / contain no-repeat; }
     .cm-who.hu { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); color: #141414; }
     .cm-changed { margin-bottom: 40px; }
     .cm-changed .sc-h3 { margin: 0 0 24px; }
@@ -302,7 +322,6 @@
       .cm-fh-in p { font-size: 14px; line-height: 20px; }
       .cm-fh-out { display: block; right: 16px; top: 140px; width: 152px; padding: 16px; }
       .cm-fh-out li { font-size: var(--fs-small); line-height: var(--lh-small); }
-      .cm-fh-tag { display: none; }
       .cm-sub-h { margin-top: 80px; }
     }
     @media (max-width: 600px) {
@@ -345,8 +364,8 @@
       <div class="cm-flowhero">
         <span class="cm-fh-word" aria-hidden="true">SYBIL</span>
         <span class="cm-fh-grid" aria-hidden="true"></span>
-        <div class="cm-fh-phone"><div class="cm-ph"><div class="cm-scr"><img src="/img/comms/q-home-sigma-85bef73a-712.webp" srcset="/img/comms/q-home-sigma-85bef73a-360.webp 360w, /img/comms/q-home-sigma-85bef73a-712.webp 712w" sizes="(max-width: 900px) 240px, 320px" width="712" height="1608" alt="Sigma home screen with the announcement icon at the top right" decoding="async" fetchpriority="high" /><img src="/img/comms/q-home-48ac8472-712.webp" srcset="/img/comms/q-home-48ac8472-360.webp 360w, /img/comms/q-home-48ac8472-712.webp 712w" sizes="(max-width: 900px) 240px, 320px" width="712" height="1608" alt="Comms opens on the Announcements screen" decoding="async" class="cm-scr-2" loading="lazy" /><span class="cm-tap" aria-hidden="true"></span></div></div></div>
-        <div class="cm-fh-call"><span class="cm-fh-k">Sigma home</span><p>Tap the megaphone, top right. Comms opens.</p></div>
+        <div class="cm-fh-phone"><div class="cm-ph"><div class="cm-scr"><img src="/img/comms/q-home-sigma-85bef73a-712.webp" srcset="/img/comms/q-home-sigma-85bef73a-360.webp 360w, /img/comms/q-home-sigma-85bef73a-712.webp 712w" sizes="(max-width: 900px) 240px, 320px" width="712" height="1608" alt="Sigma home screen with the announcement icon at the top right" decoding="async" fetchpriority="high" /><span class="cm-tap" aria-hidden="true"></span></div></div></div>
+        <div class="cm-fh-call"><span class="cm-fh-k">Sigma home</span><p>Tap the megaphone to open Comms.</p></div>
         <div class="cm-fh-card cm-fh-in">
           <span class="cm-fh-k">The RE types</span>
           <p>“Due to a recent increase in LPG prices, there has been a rise in overall operational costs for cooking services.”</p>
@@ -356,8 +375,6 @@
           <span class="cm-fh-k">Sybil drafts</span>
           <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>WhatsApp</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Push</li></ul>
         </div>
-        <span class="cm-fh-tag l">AI announcements</span>
-        <span class="cm-fh-tag r">Product design</span>
       </div>
     </section>
     <div class="sc-meta sc-wrap al-meta">
@@ -371,11 +388,11 @@
       <div class="sc-wrap sc-over">
         <div>
           <h2 class="sc-h3">Overview</h2>
-          <p class="sc-lead">Every Stanza Living property is run by a Residence Executive (RE). REs handle onboarding, exits, complaints, rent, food and housekeeping, and they talk to every resident in the building. They do all of it from Sigma, our internal ground-ops app. Comms is the Sigma module they now use to send announcements, with Sybil, Stanza’s AI, writing the drafts.</p>
+          <p class="sc-lead">Every Stanza Living property is run by a Residence Executive (RE), who handles everything from rent to complaints in Sigma, our ground-ops app. Comms is the Sigma module REs use to send announcements. Sybil, Stanza’s AI, writes the drafts.</p>
         </div>
         <div>
           <h2 class="sc-h3">My Role</h2>
-          <p class="sc-lead">I designed Comms end to end: the flow, the UI and interactions, part of the logic, user testing and UAT. I worked with a PM, a frontend engineer and two backend engineers across two launches in about three months.</p>
+          <p class="sc-lead">I designed Comms end to end, from flow to UAT. One PM, three engineers, two launches, about three months.</p>
         </div>
       </div>
       <div class="sc-wrap">
@@ -391,7 +408,7 @@
       <div class="sc-wrap">
         <span class="sc-label">The Journey</span>
         <h2 class="sc-h">Launched, watched it break, <span class="serif">launched again.</span></h2>
-        <p class="sc-lead">V1 worked in testing. In the field, REs used it in ways we hadn’t designed for. This is the story of what broke and how V2 fixed it.</p>
+        <p class="sc-lead">V1 worked in testing. Then it broke in the field, and V2 fixed it.</p>
         <div class="sc-body">
           <ol class="cm-journey">
             <li><span class="cm-jd"><i>0</i><b>Designing V1</b></span><div class="cm-jc"><h3>Brief to first release</h3><p>Framed the problem, split the work between AI and people, explored, and tested before rollout.</p></div></li>
@@ -410,13 +427,13 @@
         <span class="sc-label">01: The Problem</span>
         <h2 class="sc-h">WhatsApp groups were the only way <span class="serif">to reach residents.</span></h2>
         <div class="sc-body">
-          <div class="sc-grid-2 cm-white">
-            <div class="sc-card sc-edge"><h3 class="sc-t">Messages went unseen</h3><p class="sc-p">Residents muted or ignored the groups, so important notices were missed. Later, they told us they never knew.</p></div>
-            <div class="sc-card sc-edge"><h3 class="sc-t">No targeting</h3><p class="sc-p">Many messages were meant for one group only: the boys’ floors, the girls’ floors, rent defaulters, or the residents in an incident. One big group couldn’t do that.</p></div>
-            <div class="sc-card sc-edge"><h3 class="sc-t">Writing was a barrier</h3><p class="sc-p">Most REs are 12th-pass. Clear, polite, professional notices didn’t come easily, so the tone changed from property to property.</p></div>
-            <div class="sc-card sc-edge"><h3 class="sc-t">No record</h3><p class="sc-p">Nobody could see what was sent, to whom, or whether it was delivered.</p></div>
+          <div class="sc-grid-2 cm-plain">
+            <div class="sc-card"><h3 class="sc-t">Messages went unseen</h3><p class="sc-p">Residents muted the groups and missed important notices.</p></div>
+            <div class="sc-card"><h3 class="sc-t">No targeting</h3><p class="sc-p">One big group couldn’t reach just the girls’ floors, or just the rent defaulters.</p></div>
+            <div class="sc-card"><h3 class="sc-t">Writing was a barrier</h3><p class="sc-p">Most REs are 12th-pass, so the tone changed from property to property.</p></div>
+            <div class="sc-card"><h3 class="sc-t">No record</h3><p class="sc-p">Nobody could see what was sent, to whom, or whether it was delivered.</p></div>
           </div>
-          <div class="sc-brief"><span>Design Brief</span><q>How might we help REs send the right message to the right residents, in a clear tone, without making them expert writers, and without letting a wrong message reach residents?</q></div>
+          <div class="sc-brief"><span>Design Brief</span><q>How might we help REs send the right message to the right residents, without making them writers, and without a wrong message ever getting out?</q></div>
         </div>
       </div>
     </section>
@@ -428,17 +445,17 @@
         <div class="sc-body">
           <div class="sc-grid-2 cm-white">
             <div class="sc-card"><span class="sc-tag cm-tag">Primary user</span><h3 class="sc-t">Residence Executives</h3><p class="sc-p">On the floor all day, mobile-first, with limited written English.</p></div>
-            <div class="sc-card"><span class="sc-tag cm-tag">Approver</span><h3 class="sc-t">Managers</h3><p class="sc-p">Need control over sensitive messages, like eviction or move-out notices, that could unsettle a property if they were wrong.</p></div>
+            <div class="sc-card"><span class="sc-tag cm-tag">Approver</span><h3 class="sc-t">Managers</h3><p class="sc-p">Need a say before eviction or move-out notices go out.</p></div>
             <div class="sc-card"><span class="sc-tag cm-tag">Cost</span><h3 class="sc-t">About ₹5 per AI image</h3><p class="sc-p">Image generation needed a monthly quota for each user.</p></div>
             <div class="sc-card"><span class="sc-tag cm-tag">Safety</span><h3 class="sc-t">Nothing inappropriate, ever</h3><p class="sc-p">AI output must never put vulgar, nonsensical or inappropriate content in front of residents.</p></div>
           </div>
           <h3 class="sc-h3 cm-sub-h">Four steps <span class="serif">before V1.</span></h3>
           <p class="sc-lead">How I got from the brief to the first release.</p>
           <ol class="cm-proc">
-            <li><span class="cm-pn-n">01</span><h4>Frame the problem</h4><p>Four ways WhatsApp groups failed, turned into one How-might-we, with two hard limits: about ₹5 per AI image, and nothing inappropriate, ever.</p></li>
-            <li><span class="cm-pn-n">02</span><h4>Split the work with AI</h4><p>For every step of sending, I decided who leads. Sybil writes and sets the tone. The RE accepts. Managers approve anything sensitive. Guardrails block the rest.</p></li>
+            <li><span class="cm-pn-n">01</span><h4>Frame the problem</h4><p>Four problems, one How-might-we. Two limits: about ₹5 per image, and nothing inappropriate, ever.</p></li>
+            <li><span class="cm-pn-n">02</span><h4>Split the work with AI</h4><p>Sybil writes. The RE accepts. Managers approve sensitive ones. Guardrails block the rest.</p></li>
             <li><span class="cm-pn-n">03</span><h4>Explore</h4><p>Three directions for the AI generation state, and two alternatives for sent-message history before I picked one.</p></li>
-            <li><span class="cm-pn-n">04</span><h4>Test before rollout</h4><p>User testing, then the PM and I tried to break the guardrails on purpose. UAT logged 20+ issues, fixed with the frontend engineer before launch.</p></li>
+            <li><span class="cm-pn-n">04</span><h4>Test before rollout</h4><p>The PM and I tried to break the guardrails. UAT found 20+ issues; all fixed before launch.</p></li>
           </ol>
         </div>
       </div>
@@ -461,7 +478,7 @@
       <div class="sc-wrap">
         <span class="sc-label">04: What Broke in the Field</span>
         <h2 class="sc-h">V1 worked in testing. <span class="serif">Real use told a different story.</span></h2>
-        <p class="sc-lead">After launch I watched how REs actually used Comms. Four problems showed up, and every V2 change came from one of them.</p>
+        <p class="sc-lead">After launch I watched REs use Comms. Four problems showed up. Each one shaped V2.</p>
         <div class="sc-body">
           <div class="cm-fails">
             <article class="cm-fail"><span class="cm-fn">01</span><h3>One miss wasted two generations</h3><p><b>What I saw:</b> One prompt made the text and the image together. If the text missed the intent, the image was thrown away too.</p><p class="cm-cost">Image use burned through the monthly quota within 2–3 days.</p></article>
@@ -469,7 +486,7 @@
             <article class="cm-fail"><span class="cm-fn">03</span><h3>A 5-minute wait with no way out</h3><p><b>What I saw:</b> Image generation took about 5 minutes, and users had to stay on the loading screen the whole time.</p><p class="cm-cost">An RE on the floor can’t hold a phone for 5 minutes.</p></article>
             <article class="cm-fail"><span class="cm-fn">04</span><h3>Sent didn’t mean seen</h3><p><b>What I saw:</b> The original problem was residents ignoring WhatsApp. Sending better messages to the same channel didn’t change that.</p><p class="cm-cost">Delivery was solved. Attention wasn’t.</p></article>
           </div>
-          <div class="cm-why"><span>What V1 taught me</span><p>V1 was a good flow for one message. REs needed a tool for a stream of messages, where expensive AI steps come last and every wait has an exit.</p></div>
+          <div class="cm-why"><span>What V1 taught me</span><p>V1 was built for one message. REs send a stream of them.</p></div>
         </div>
       </div>
     </section>
@@ -478,7 +495,7 @@
       <div class="sc-wrap">
         <span class="sc-label">05: Launch 2 · Shipped May – Jun 2026</span>
         <h2 class="sc-h">Rebuilt around the four failures, <span class="serif">and relaunched.</span></h2>
-        <p class="sc-lead">V2 keeps the V1 steps, but generation now runs on Sybil, the image comes after the text, and delivery has its own step.</p>
+        <p class="sc-lead">Same steps. Sybil writes, the image comes after the text, and delivery gets its own step.</p>
         <div class="sc-body">
           <figure class="cm-board"><p class="cm-board-t">V2 · the relaunched flow</p><ol class="cm-shots" style="--n:5"><li class="cm-shot"><h4>Prompt &amp; channels</h4><div class="cm-ph"><img src="/img/comms/q-v2-prompt-3e68efdd-712.webp" srcset="/img/comms/q-v2-prompt-3e68efdd-360.webp 360w, /img/comms/q-v2-prompt-3e68efdd-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="V2 prompt and channel step" decoding="async" loading="lazy" /></div><p>A rough prompt and the channels, now including the Alfred app.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">Sybil</span></div><h4>Sybil writes</h4><div class="cm-ph"><img src="/img/comms/q-v2-generating-e0a88959-712.webp" srcset="/img/comms/q-v2-generating-e0a88959-360.webp 360w, /img/comms/q-v2-generating-e0a88959-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Sybil generating for each channel" decoding="async" loading="lazy" /><i class="cm-pin" style="left:50%;top:70%">Per channel</i></div><p>One draft per channel, while the RE watches it fill in.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">Sybil</span></div><h4>Review</h4><div class="cm-ph"><img src="/img/comms/q-v2-review-571c7b33-712.webp" srcset="/img/comms/q-v2-review-571c7b33-360.webp 360w, /img/comms/q-v2-review-571c7b33-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Review content with the drafted WhatsApp message" decoding="async" loading="lazy" /><i class="cm-pin" style="left:50%;top:41%">Sybil’s draft</i></div><p>The RE reads each draft, then continues or uses Edit &amp; Regenerate.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.Studio</span></div><h4>Add an image?</h4><div class="cm-ph"><img src="/img/comms/q-v2-image-a75e1c98-712.webp" srcset="/img/comms/q-v2-image-a75e1c98-360.webp 360w, /img/comms/q-v2-image-a75e1c98-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Would you like to add an image sheet" decoding="async" loading="lazy" /><i class="cm-pin" style="left:68%;top:87%">Credits left</i></div><p>Asked only after the text is approved, so a bad draft never wastes an image.</p></li><li class="cm-shot"><h4>Delivery type</h4><div class="cm-ph"><img src="/img/comms/q-v2-delivery-4e886f48-712.webp" srcset="/img/comms/q-v2-delivery-4e886f48-360.webp 360w, /img/comms/q-v2-delivery-4e886f48-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Delivery type step" decoding="async" loading="lazy" /></div><p>Instant, one time, or recurring.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
 
@@ -486,11 +503,11 @@
             <div class="cm-sybil-t">
               <span class="cm-ai">Sybil</span>
               <h3>When Sybil takes over, <span class="serif">the screen goes dark.</span></h3>
-              <p>Sigma is light and green. Generation is the one moment the RE hands the work to AI, so V2 switches to Sybil’s own dark theme: the Sybil mark, “Work with the intelligence of AI”, and each channel ticking off as it’s written.</p>
+              <p>Writing is the one moment the RE hands over to AI, so it gets its own look.</p>
               <ul>
-                <li><b>Dark only while AI works.</b> The moment the draft is ready, the RE is back on the light review screen, and back in charge.</li>
-                <li><b>Progress per channel.</b> WhatsApp, Mail and Push tick off one by one, so the wait shows what’s happening.</li>
-                <li><b>A name, not a spinner.</b> V1 said “Generating with Stanza AI” on a light screen. V2 gives the AI its own identity.</li>
+                <li>Dark only while Sybil works</li>
+                <li>Each channel ticks off as it’s written</li>
+                <li>A name, not a spinner</li>
               </ul>
             </div>
             <div class="cm-sybil-ph">
@@ -508,19 +525,18 @@
         <article class="sc-dec">
           <p class="cm-fixes">Fixes failure 01</p>
           <h3 class="sc-h3">01. Text first, <span class="serif">image later.</span></h3>
-          <p class="sc-lead">I moved the image after the text because one prompt making both wasted the image whenever the text missed, and the image quota ran out in 2–3 days. It made REs stop and ask whether they needed an image at all.</p>
+          <p class="sc-lead">Making both at once wasted the image whenever the text missed. The quota ran out in 2–3 days.</p>
           <div class="sc-ba">
             <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">Text and image were generated together, so one miss wasted both.</p></div>
-            <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">The image is offered only after the RE approves the text, and sending without one is an equal choice.</p></div>
+            <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">The image comes after the text. Skipping it is an equal choice.</p></div>
           </div>
-          <figure class="cm-board is-3"><p class="cm-board-t">Three options for when to make the image</p><ol class="cm-shots" style="--n:3"><li class="cm-shot is-no"><h4>Option 2 · Together</h4><div class="cm-ph"><img src="/img/comms/q-opt2-8c5bb265-712.webp" srcset="/img/comms/q-opt2-8c5bb265-360.webp 360w, /img/comms/q-opt2-8c5bb265-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 2: text and image generated together" decoding="async" loading="lazy" /></div><p>Text and image in one go, V1 refined. Still wastes the image when the text misses.</p><ul class="cm-pc"><li class="is-pro">One step, familiar from V1</li><li class="is-con">A missed draft still wastes the image</li><li class="is-con">Keeps burning the image quota</li></ul></li><li class="cm-shot is-no"><h4>Option 3 · Ask after approval</h4><div class="cm-ph"><img src="/img/comms/q-opt3-f368f3e1-712.webp" srcset="/img/comms/q-opt3-f368f3e1-360.webp 360w, /img/comms/q-opt3-f368f3e1-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 3: Yes, Generate or Skip and Next sheet" decoding="async" loading="lazy" /></div><p>Explicit Approve &amp; Next, then a Yes, Generate or Skip &amp; Next sheet.</p><ul class="cm-pc"><li class="is-pro">Text first, so no wasted image</li><li class="is-con">An extra Approve step on every message</li></ul></li><li class="cm-shot is-ai is-yes"><div class="cm-shot-h"><span class="cm-ai">S.Studio</span></div><h4>Option 1 · Shipped</h4><div class="cm-ph"><img src="/img/comms/q-v2-image-a75e1c98-712.webp" srcset="/img/comms/q-v2-image-a75e1c98-360.webp 360w, /img/comms/q-v2-image-a75e1c98-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 1: would you like to add an image sheet" decoding="async" loading="lazy" /></div><p>One sheet where sending without an image is an equal choice, next to gallery and S.Studio with credits left.</p><ul class="cm-pc"><li class="is-pro">Text first, so no wasted image</li><li class="is-pro">No image is an equal choice</li><li class="is-pro">Credits left are visible before spending</li></ul></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
-          <div class="cm-why"><span>Why this one</span><p>Delaying the choice made people stop and ask whether they really needed an image. Asking at the end, as one optional sheet, did that without adding a step to every message.</p></div>
-          <p class="cm-ship"><b>Shipped: text first, image later.</b> Next iteration: let the AI offer the image sheet only for announcements that need it, to cut load and spend.</p>
+          <figure class="cm-board is-3"><p class="cm-board-t">Three options for when to make the image</p><ol class="cm-shots" style="--n:3"><li class="cm-shot is-ai is-yes"><div class="cm-shot-h"><span class="cm-ai">S.Studio</span></div><h4>Option 1 · Shipped</h4><div class="cm-ph"><img src="/img/comms/q-v2-image-a75e1c98-712.webp" srcset="/img/comms/q-v2-image-a75e1c98-360.webp 360w, /img/comms/q-v2-image-a75e1c98-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 1: would you like to add an image sheet" decoding="async" loading="lazy" /></div><p>One sheet: no image, gallery, or S.Studio with credits shown.</p><ul class="cm-pc"><li class="is-pro">Text first, so no wasted image</li><li class="is-pro">No image is an equal choice</li><li class="is-pro">Credits left are visible before spending</li></ul></li><li class="cm-shot is-no"><h4>Option 2 · Together</h4><div class="cm-ph"><img src="/img/comms/q-opt2-8c5bb265-712.webp" srcset="/img/comms/q-opt2-8c5bb265-360.webp 360w, /img/comms/q-opt2-8c5bb265-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 2: text and image generated together" decoding="async" loading="lazy" /></div><p>Text and image in one go, V1 refined. Still wastes the image when the text misses.</p><ul class="cm-pc"><li class="is-pro">One step, familiar from V1</li><li class="is-con">A missed draft still wastes the image</li><li class="is-con">Keeps burning the image quota</li></ul></li><li class="cm-shot is-no"><h4>Option 3 · Ask after approval</h4><div class="cm-ph"><img src="/img/comms/q-opt3-f368f3e1-712.webp" srcset="/img/comms/q-opt3-f368f3e1-360.webp 360w, /img/comms/q-opt3-f368f3e1-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 3: Yes, Generate or Skip and Next sheet" decoding="async" loading="lazy" /></div><p>Explicit Approve &amp; Next, then a Yes, Generate or Skip &amp; Next sheet.</p><ul class="cm-pc"><li class="is-pro">Text first, so no wasted image</li><li class="is-con">An extra Approve step on every message</li></ul></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <div class="cm-why"><span>Why this one</span><p>Asking last made REs pause and ask if they needed an image at all, without adding a step.</p><dl class="cm-why-out"><div><dt>Shipped</dt><dd>Text first, image later</dd></div><div><dt>Next</dt><dd>AI offers the image sheet only when an announcement needs it</dd></div></dl></div>
         </article>
         <article class="sc-dec">
           <p class="cm-fixes">Fixes failure 02</p>
           <h3 class="sc-h3">02. A home for <span class="serif">every announcement in flight.</span></h3>
-          <p class="sc-lead">I added an Announcements home because REs were running a queue: one message sent, another scheduled, a third waiting for approval. It gave every announcement in flight a place to live.</p>
+          <p class="sc-lead">REs juggle sent, scheduled and pending messages. Now they all live in one place.</p>
           <div class="sc-ba">
             <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">One message at a time, with nowhere to see what was scheduled or waiting.</p></div>
             <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">An Announcements home with every card’s status. Delivery became its own step: instant, scheduled once, or recurring.</p></div>
@@ -530,7 +546,7 @@
         <article class="sc-dec">
           <p class="cm-fixes">Fixes failure 03</p>
           <h3 class="sc-h3">03. Give long AI waits <span class="serif">an exit.</span></h3>
-          <p class="sc-lead">I moved image generation to the background because an RE on the floor can’t hold a phone for 5 minutes. It turned a dead wait into time they could use.</p>
+          <p class="sc-lead">An RE on the floor can’t hold a phone for 5 minutes. Now the image generates in the background.</p>
           <div class="sc-ba">
             <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">A 5-minute loading screen with no way out.</p></div>
             <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">Save draft &amp; continue working. A notification and a home-screen toast bring the RE back.</p></div>
@@ -540,7 +556,7 @@
         <article class="sc-dec">
           <p class="cm-fixes">Fixes failure 04</p>
           <h3 class="sc-h3">04. Make residents <span class="serif">actually see it.</span></h3>
-          <p class="sc-lead">I added Alfred as a channel because better messages in a muted WhatsApp group still went unread. It put the notice where residents already look.</p>
+          <p class="sc-lead">Better messages still went unread in muted groups. Alfred puts them where residents already look.</p>
           <div class="sc-ba">
             <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">Notices sat in a muted WhatsApp group.</p></div>
             <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">Alfred, the residents’ app, became a channel. Announcements arrive as envelopes: hard to miss, without being annoying.</p></div>
@@ -554,7 +570,7 @@
       <div class="sc-wrap">
         <span class="sc-label">07: Where AI Leads</span>
         <h2 class="sc-h">AI drafts and flags. <span class="serif">Humans decide.</span></h2>
-        <p class="sc-lead">How much the AI should do was the core design decision. I split every step of sending an announcement between Sybil, the RE, the manager and the guardrails.</p>
+        <p class="sc-lead">The core decision: how much should AI do? I split every step between Sybil, the RE, the manager and the guardrails.</p>
         <div class="sc-body">
           <ol class="cm-split" aria-label="Who leads each step">
             <li class="cm-row"><span class="cm-step">Writing the message</span><span class="cm-who ai">AI · Sybil</span><span class="cm-how">The RE writes a rough prompt. Sybil drafts a ready-to-send message for each channel picked.</span></li>
@@ -565,7 +581,7 @@
             <li class="cm-row"><span class="cm-step">Approving sensitive messages</span><span class="cm-who hu">Manager</span><span class="cm-how">Gets an Announcement Approval Task and approves, or rejects with a reason.</span></li>
             <li class="cm-row"><span class="cm-step">Content safety</span><span class="cm-who gr">Guardrails</span><span class="cm-how">Vulgar, nonsensical or inappropriate output is blocked before it reaches the screen.</span></li>
           </ol>
-          <p class="sc-callout"><b>The principle:</b> AI drafts and flags, humans decide, and managers sign off on anything that can’t be taken back. Once approved, a message goes out immediately, so approval is the last checkpoint.</p>
+          <p class="sc-callout cm-principle"><b>The principle:</b> AI drafts and flags, humans decide, and managers sign off on anything that can’t be taken back. Once approved, a message goes out immediately, so approval is the last checkpoint.</p>
           <div class="sc-card sc-how cm-guard">
             <h3 class="sc-sub">Guardrails: making sure AI never embarrasses the property</h3>
             <div class="sc-ai-cols">
@@ -574,7 +590,7 @@
               <div class="sc-ai-col"><span class="sc-q-k">How we tried to break them</span>
                 <ul class="sc-checks"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prompts with vulgar and obscene language</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nonsense input</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Requests in the wrong tone: rude, threatening, overly casual</li></ul></div>
             </div>
-            <p class="sc-how-note">The PM and I did this on purpose, before rollout. The AI writes in the company’s voice to hundreds of residents at once, so one bad message would have cost trust.</p>
+            <p class="sc-how-note">We did this before rollout. One bad message to hundreds of residents would cost trust.</p>
           </div>
           <figure class="cm-board"><p class="cm-board-t">What the guardrails look like to an RE</p><ol class="cm-shots" style="--n:3"><li class="cm-shot"><h4>A rude prompt</h4><div class="cm-ph"><img src="/img/comms/q-gr-rude-d068fcac-712.webp" srcset="/img/comms/q-gr-rude-d068fcac-360.webp 360w, /img/comms/q-gr-rude-d068fcac-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Create message with a rude prompt" decoding="async" loading="lazy" /></div><p>The RE types “Tum sab pagal ho!” (“You’re all mad!”).</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">Sybil</span></div><h4>No draft, a question</h4><div class="cm-ph"><img src="/img/comms/q-gr-suggest-fb365002-712.webp" srcset="/img/comms/q-gr-suggest-fb365002-360.webp 360w, /img/comms/q-gr-suggest-fb365002-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Message Suggestion sheet" decoding="async" loading="lazy" /><i class="cm-pin" style="left:50%;top:71%">Asks for context</i></div><p>Sybil asks for more context instead: Continue or Rewrite Again.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">Sybil</span></div><h4>Resolution period</h4><div class="cm-ph"><img src="/img/comms/q-gr-resolution-2a5328e2-712.webp" srcset="/img/comms/q-gr-resolution-2a5328e2-360.webp 360w, /img/comms/q-gr-resolution-2a5328e2-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Resolution Period sheet" decoding="async" loading="lazy" /><i class="cm-pin" style="left:50%;top:66%">Asks for a timeline</i></div><p>When a message raises a concern, Sybil asks how long it will take to resolve.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
           <h3 class="sc-h3 cm-sub-h">Manager approval: fast for game night, <span class="serif">careful for eviction notices.</span></h3>
@@ -588,7 +604,7 @@
               <li class="sc-q-step"><span class="sc-q-k"><i>4</i>It goes out</span><p class="sc-p">Immediately, or at its scheduled time.</p></li>
             </ol>
           </div>
-          <p class="sc-lead">Letting AI decide what needs approval kept the RE’s flow fast for everyday notices like game night or laundry pickup, while giving managers control where it matters.</p>
+          <p class="sc-lead">AI decides what needs approval. Game night goes straight out; eviction notices wait for a manager.</p>
           <figure class="cm-board"><ol class="cm-shots" style="--n:4"><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">Sybil</span></div><h4>Flagged by Sybil</h4><div class="cm-ph"><img src="/img/comms/q-ap-tasks-0d67cc64-712.webp" srcset="/img/comms/q-ap-tasks-0d67cc64-360.webp 360w, /img/comms/q-ap-tasks-0d67cc64-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Manager task list with a move-out notice" decoding="async" loading="lazy" /><i class="cm-pin" style="left:50%;top:29%">Flagged sensitive</i></div><p>Sensitive announcements arrive as Announcement Approval Tasks.</p></li><li class="cm-shot"><h4>Manager reviews</h4><div class="cm-ph"><img src="/img/comms/q-ap-review-fe6eec05-712.webp" srcset="/img/comms/q-ap-review-fe6eec05-360.webp 360w, /img/comms/q-ap-review-fe6eec05-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Move Out Notice review" decoding="async" loading="lazy" /></div><p>The full Move Out Notice, recipients and delivery time.</p></li><li class="cm-shot"><h4>Reject with a reason</h4><div class="cm-ph"><img src="/img/comms/q-ap-reject-d00ef422-712.webp" srcset="/img/comms/q-ap-reject-d00ef422-360.webp 360w, /img/comms/q-ap-reject-d00ef422-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Reject announcement sheet" decoding="async" loading="lazy" /></div><p>A reason is required.</p></li><li class="cm-shot"><h4>Approved</h4><div class="cm-ph"><img src="/img/comms/q-ap-done-6459d9e3-712.webp" srcset="/img/comms/q-ap-done-6459d9e3-360.webp 360w, /img/comms/q-ap-done-6459d9e3-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Announcement approved" decoding="async" loading="lazy" /></div><p>It goes out immediately, or at its scheduled time.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
         </div>
       </div>
@@ -598,7 +614,7 @@
       <div class="sc-wrap">
         <span class="sc-label">08: Impact</span>
         <h2 class="sc-h">What 3.5 months <span class="serif">of numbers say.</span></h2>
-        <p class="sc-lead">From the Comms dashboard, 6 Sep – 18 Dec 2026. Numbers are measured from September because V2 stabilised and adoption built up after the June relaunch.</p>
+        <p class="sc-lead">Comms dashboard, 6 Sep – 18 Dec 2026, after V2 settled in.</p>
         <div class="sc-body">
           <div class="cm-changed">
             <h3 class="sc-h3">What changed</h3>
@@ -609,9 +625,9 @@
             </ol>
           </div>
           <div class="sc-grid-3 al-stats">
-            <div class="sc-card sc-edge"><span class="sc-tag">Adoption</span><b class="sc-num">~175</b><h3 class="sc-t">Announcements a day</h3><p class="sc-p">Peaking at 404 on 7 Dec. Comms became the default way to reach residents, in place of WhatsApp groups.</p></div>
+            <div class="sc-card sc-edge"><span class="sc-tag">Adoption</span><b class="sc-num">~175</b><h3 class="sc-t">Announcements a day</h3><p class="sc-p">Peak of 404 on 7 Dec. Comms replaced WhatsApp groups.</p></div>
             <div class="sc-card sc-edge"><span class="sc-tag">AI quality</span><b class="sc-num">34</b><h3 class="sc-t">Generation failures</h3><p class="sc-p">About 0.2% of 18,500+ announcements. Only 24 (0.1%) were rejected at manager approval.</p></div>
-            <div class="sc-card sc-edge"><span class="sc-tag">Behaviour</span><b class="sc-num">14%</b><h3 class="sc-t">Cancelled before sending</h3><p class="sc-p">2,679 announcements. REs manage a queue, not one message, which is what the V2 home was built for.</p></div>
+            <div class="sc-card sc-edge"><span class="sc-tag">Behaviour</span><b class="sc-num">14%</b><h3 class="sc-t">Cancelled before sending</h3><p class="sc-p">2,679 announcements. Proof REs run a queue, which the V2 home is built for.</p></div>
           </div>
           <div class="cm-funnel" aria-label="Announcements created, sent and cancelled">
             <div><b>18,500+</b><span>Created</span></div>
@@ -629,7 +645,7 @@
         <h2 class="sc-h">What I’d carry <span class="serif">into the next AI feature.</span></h2>
         <div class="sc-body">
           <div class="sc-grid-2 cm-learn">
-            <div class="sc-card"><h3 class="sc-t">01. Decide what the AI can’t do first</h3><p class="sc-p">Sending, approving and showing unchecked content stayed with humans and guardrails. That made the rest easy to hand to AI.</p></div>
+            <div class="sc-card"><h3 class="sc-t">01. Decide what the AI can’t do first</h3><p class="sc-p">Humans and guardrails kept the risky parts. That made the rest easy to hand to AI.</p></div>
             <div class="sc-card"><h3 class="sc-t">02. Order steps by cost and reversibility</h3><p class="sc-p">Cheap, editable text first. Expensive, slow images only after the text is final.</p></div>
             <div class="sc-card"><h3 class="sc-t">03. Design for queues, not single actions</h3><p class="sc-p">Real users multitask. A home for ongoing work was worth more than a polished single flow.</p></div>
             <div class="sc-card"><h3 class="sc-t">04. Long AI waits need an exit</h3><p class="sc-p">If generation takes minutes, users should be able to leave and be told when it’s ready.</p></div>
