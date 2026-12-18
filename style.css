@@ -2194,3 +2194,12 @@ html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { font-size: 14px; 
 
 /* Home hero intro paragraph: larger on desktop (15 → 18px), 2026-12-18 */
 @media (min-width: 1024px) { html body .intro p.sub { font-size: 18px; line-height: 28px; } }
+
+/* Poppins for card titles, stats, website names, FAQ questions and kind-words quotes. The italic serif accents stay Instrument Serif. */
+.cs-title, .cs-stat b, .web-name, .faq-q, .kw-q { font-family: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-weight: 600; letter-spacing: -.02em; font-synthesis-weight: none; }
+
+/* Case study card titles, one step smaller */
+html body .cs-title { font-size: 32px; line-height: 40px; }
+@media (max-width: 1199px) { html body .cs-title { font-size: 28px; line-height: 36px; } }
+@media (max-width: 900px) { html body .cs-title { font-size: 24px; line-height: 32px; } }
+@media (max-width: 600px) { html body .cs-title { font-size: 18px; line-height: 24px; } html body .cs-title em { font-size: inherit; line-height: inherit; } }

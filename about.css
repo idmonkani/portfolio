@@ -545,3 +545,6 @@ html body .wall::after {
 }
 @keyframes wallSheen { from { transform: translateX(0); } to { transform: translateX(-8.5714%); } }
 @media (prefers-reduced-motion: reduce) { html body .wall::after { animation: none; } }
+
+/* Company and college names in Poppins */
+.tl-co { font-family: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-weight: 600; font-synthesis-weight: none; }

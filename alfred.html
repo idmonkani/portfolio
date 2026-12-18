@@ -23,17 +23,53 @@
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://framerusercontent.com" />
-  <link rel="preload" as="image" href="/img/alfred/hero-mock-56cf0385-1800.webp" imagesrcset="/img/alfred/hero-mock-56cf0385-1000.webp 1000w, /img/alfred/hero-mock-56cf0385-1800.webp 1800w, /img/alfred/hero-mock-56cf0385-2880.webp 2880w" imagesizes="100vw" media="(min-width: 601px)" />
+  <link rel="preload" as="image" href="/img/alfred/hero-bg-d8e3b356-2160.webp" imagesrcset="/img/alfred/hero-bg-d8e3b356-1440.webp 1440w, /img/alfred/hero-bg-d8e3b356-2160.webp 2160w, /img/alfred/hero-bg-d8e3b356-2880.webp 2880w" imagesizes="100vw" media="(min-width: 601px)" />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=121" />
+  <link rel="stylesheet" href="/style.css?v=126" />
   <link rel="stylesheet" href="/cx.css?v=140" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
   <style>
-    .al-hero { background: linear-gradient(180deg, #17816d 0%, #2a9883 55%, #4cb29d 100%); padding-bottom: 0; }
-    .al-hero .sc-hero-mock { width: calc(100% + 2 * var(--gutter)); max-width: none; margin: 40px calc(-1 * var(--gutter)) 0; }
+    .al-hero { background: linear-gradient(180deg, #0b7a64 0%, #149e84 30%, #2ab496 60%, #2fb89d 100%); padding-bottom: 0; }
+    .al-stage { position: relative; width: calc(100% + 2 * var(--gutter)); margin: 40px calc(-1 * var(--gutter)) 0; aspect-ratio: 2880 / 1125; overflow: hidden; }
+    .al-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); }
+    .al-photo.al-man { -webkit-mask-image: none; mask-image: none; pointer-events: none; }
+    .al-back .al-fl > * { opacity: .96; }
+    .al-cv { position: absolute; left: 0; top: 0; width: 1440px; height: 564px; transform-origin: 0 0; transform: scale(var(--k, 1)); pointer-events: none; text-align: left; }
+    .al-cv.m { width: 400px; height: 388px; display: none; }
+    .al-fl { position: absolute; left: var(--x); top: var(--y); rotate: var(--r, 0deg); translate: calc(var(--px, 0) * var(--d, 1) * 1px) calc(var(--py, 0) * var(--d, 1) * 1px); transition: translate .6s cubic-bezier(.2,.7,.2,1); }
+    .al-fl > * { animation: al-float 7s ease-in-out infinite; animation-delay: var(--t, 0s); }
+    @keyframes al-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .al-glass { padding: 6px; border-radius: 20px; background: rgba(255,255,255,.24); border: 1px solid rgba(255,255,255,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .al-glass img { display: block; width: 100%; height: auto; border-radius: 14px; background: #fff; }
+    .al-cap { display: block; padding: 4px 8px 8px; color: #fff; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .al-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; border: 1px solid rgba(255,255,255,.8); color: #121212; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+    .al-chip i { width: 8px; height: 8px; border-radius: 50%; background: #2a9883; }
+    .al-chip i.p { background: #e2445c; }
+    .al-chip i.b { background: #5b6cff; }
+    .al-visit { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 16px; border-radius: 14px; background: #fff; color: #121212; font-size: 14px; line-height: 20px; font-weight: 600; text-align: center; }
+    .al-visit b { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #3aa58f; }
+    .al-visit b svg { width: 24px; height: 24px; }
+    .al-cv.m .al-chip { height: 32px; gap: 6px; padding: 0 12px; font-size: 12px; line-height: 16px; }
+    .al-cv.m .al-glass { padding: 4px; border-radius: 14px; }
+    .al-cv.m .al-glass img { border-radius: 10px; }
+    .al-cta { display: grid; gap: 12px; padding: 12px; border-radius: 14px; background: #fff; }
+    .al-live { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px; border-radius: 12px; background: #eef8f5; border: 1px solid #d3ede5; color: #3c3c3c; font-size: 12px; line-height: 16px; }
+    .al-live b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #3aa58f; }
+    .al-live b svg { width: 18px; height: 18px; }
+    .al-live strong { color: #121212; font-weight: 600; }
+    .al-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .al-btns span { display: grid; place-items: center; height: 40px; border-radius: 10px; border: 1px solid #2b2f45; color: #2b2f45; font-size: 14px; line-height: 20px; font-weight: 600; }
+    .al-btns .pri { background: #2b2f45; color: #fff; }
+    .al-path { position: absolute; inset: 0; overflow: visible; }
+    .al-path path { fill: none; stroke: rgba(255,255,255,.7); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2 8; animation: al-dash 1.6s linear infinite; }
+    .al-path circle { fill: #fff; }
+    .al-path .ring { fill: none; stroke: rgba(255,255,255,.6); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: al-ping 2.4s ease-out infinite; }
+    @keyframes al-dash { to { stroke-dashoffset: -20; } }
+    @keyframes al-ping { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .al-fl > *, .al-path path, .al-path .ring { animation: none; } .al-fl { transition: none; } }
     .al-badge { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; margin-bottom: 24px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); font-size: var(--fs-label); font-weight: 500; }
     .sc .al-white .sc-card { background: #fff; }
     .al-focus .sc-tag { margin-bottom: 16px; }
@@ -77,8 +113,12 @@
     .al-steps span { padding: 8px 16px; border-radius: 999px; background: var(--sc-tint); color: var(--brand); font-weight: 500; }
     .al-steps i { font-style: normal; color: var(--sc-soft); }
     .al-tabimg { margin-top: 24px; }
-    .al-stats .sc-card { padding: 40px; }
-    .al-stats .sc-num { display: block; margin: 16px 0 32px; color: var(--brand); }
+    .al-crit .sc-edge { border: 0; box-shadow: none; }
+    .al-stats .sc-edge { border: 1px solid rgba(31, 61, 255, .1); box-shadow: none; }
+    .sc .al-stats .sc-card { padding: 28px; border-radius: 20px; }
+    .sc .al-stats .sc-num { display: block; margin: 16px 0 12px; font-size: 40px; line-height: 44px; color: var(--brand); }
+    .al-stats .sc-t { font-size: 18px; line-height: 24px; }
+    .al-stats .sc-p { margin-top: 8px; font-size: 16px; line-height: 24px; }
     .al-stats .sc-t + .sc-p { margin-top: 16px; }
     .al-list { margin: 16px 0 0; padding-left: 24px; font-size: var(--fs-body); line-height: 32px; }
     .al-focus .sc-tag { margin-bottom: 16px; }
@@ -129,7 +169,9 @@
 
       .al-panel.full { aspect-ratio: 586 / 400; }
       .al-badge { display: none; }
-      .al-hero .sc-hero-mock { margin-top: 24px; }
+      .al-stage { margin-top: 24px; aspect-ratio: 1160 / 1125; }
+      .al-cv.d { display: none; }
+      .al-cv.m { display: block; }
     }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "url": "https://www.animeshchandra.com/alfred", "name": "Alfred native app · Animesh Chandra", "description": "Case study: turning Stanza Living's residents-only Alfred app into a home-hunting journey that has brought in 76,310 leads and ₹58.6 Cr in bookings (Jul 2025 – Nov 2026).", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://www.animeshchandra.com/#website", "name": "Animesh Chandra", "url": "https://www.animeshchandra.com/"}, "author": {"@type": "Person", "@id": "https://www.animeshchandra.com/#person", "name": "Animesh Chandra", "alternateName": "Ani", "url": "https://www.animeshchandra.com/", "sameAs": ["https://www.linkedin.com/in/animesh-chandra-45b0651a8"]}}</script>
@@ -155,10 +197,32 @@
       <p class="sc-kicker">Stanza Living · Alfred app</p>
       <h2 class="sc-hero-h">I designed Alfred for house hunters, because a residents-only app <span class="serif">was turning away free demand.</span></h2>
       <p class="sc-result"><b>The result:</b> 76,310 leads and 2,175 beds booked through the app, worth ₹58.6 Cr in bookings (Jul 2025 – Nov 2026).</p>
-      <picture>
-        <source media="(max-width: 600px)" srcset="/img/alfred/hero-mock-sm-ac796e9a-800.webp 800w, /img/alfred/hero-mock-sm-ac796e9a-1300.webp 1300w" sizes="100vw" width="2160" height="1120" />
-        <img class="sc-hero-mock" src="/img/alfred/hero-mock-56cf0385-1800.webp" srcset="/img/alfred/hero-mock-56cf0385-1000.webp 1000w, /img/alfred/hero-mock-56cf0385-1800.webp 1800w, /img/alfred/hero-mock-56cf0385-2880.webp 2880w" sizes="100vw" width="2880" height="1120" alt="Alfred app screens: property listing, home details and a booked visit" decoding="async" fetchpriority="high" />
-      </picture>
+      <div class="al-stage" role="img" aria-label="A house hunter smiles at his phone while Alfred screens float around him: the Lisbon House listing from ₹26,000, the weekly food menu, live video visits and a scheduled visit">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/alfred/hero-bg-sm-cc780fa1-800.webp 800w, /img/alfred/hero-bg-sm-cc780fa1-1160.webp 1160w" sizes="100vw" width="1160" height="1125" />
+          <img class="al-photo" src="/img/alfred/hero-bg-d8e3b356-2160.webp" srcset="/img/alfred/hero-bg-d8e3b356-1440.webp 1440w, /img/alfred/hero-bg-d8e3b356-2160.webp 2160w, /img/alfred/hero-bg-d8e3b356-2880.webp 2880w" sizes="100vw" width="2880" height="1125" alt="" decoding="async" fetchpriority="high" />
+        </picture>
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/alfred/hero-man-sm-5708b484-800.webp 800w, /img/alfred/hero-man-sm-5708b484-1160.webp 1160w" sizes="100vw" width="1160" height="1125" />
+          <img class="al-photo al-man" src="/img/alfred/hero-man-ea7724e1-2160.webp" srcset="/img/alfred/hero-man-ea7724e1-1440.webp 1440w, /img/alfred/hero-man-ea7724e1-2160.webp 2160w, /img/alfred/hero-man-ea7724e1-2880.webp 2880w" sizes="100vw" width="2880" height="1125" alt="" decoding="async" fetchpriority="high" />
+        </picture>
+        <div class="al-cv d" aria-hidden="true">
+          <div class="al-fl" style="--x:136px;--y:40px;--r:-3deg;--d:1;--t:0s;width:240px"><div class="al-glass"><img src="/img/alfred/ui-listing-20c0d506-480.webp" width="480" height="442" alt="" decoding="async" /></div></div>
+          <div class="al-fl" style="--x:284px;--y:20px;--r:0deg;--d:1.4;--t:-2s"><span class="al-chip"><i></i>₹26,000 / month</span></div>
+          <div class="al-fl" style="--x:120px;--y:318px;--r:2deg;--d:1.2;--t:-4s;width:264px"><div class="al-glass"><span class="al-cap">Food menu · Day 1</span><img loading="lazy" src="/img/alfred/ui-food-f29ffc55-600.webp" width="600" height="300" alt="" decoding="async" /></div></div>
+          <div class="al-fl" style="--x:1068px;--y:40px;--r:3deg;--d:1;--t:-3s;width:240px"><div class="al-glass"><div class="al-visit"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>In-person visit scheduled successfully!</div></div></div>
+          <div class="al-fl" style="--x:1036px;--y:300px;--r:-2deg;--d:1.2;--t:-6s;width:328px"><div class="al-glass"><div class="al-cta"><p class="al-live"><b><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="6.5" width="12.5" height="11" rx="2.6"/><path d="M16.5 10.6l4.1-2.4c.4-.2.9.1.9.5v6.6c0 .4-.5.7-.9.5l-4.1-2.4z"/></svg></b><span><strong>Available now:</strong> live on-demand video call visits.</span></p><div class="al-btns"><span>Schedule Visit</span><span class="pri">Reserve Now</span></div></div></div></div>
+        </div>
+        <div class="al-cv m al-back" aria-hidden="true">
+          <div class="al-fl" style="--x:40px;--y:64px;--r:-8deg;--d:1;--t:0s;width:120px"><div class="al-glass"><img src="/img/alfred/ui-listing-20c0d506-480.webp" width="480" height="442" alt="" decoding="async" /></div></div>
+        </div>
+        <div class="al-cv m" aria-hidden="true">
+          <div class="al-fl" style="--x:236px;--y:28px;--r:4deg;--d:1;--t:-3s"><span class="al-chip"><i></i>Live video call visits</span></div>
+          <div class="al-fl" style="--x:12px;--y:236px;--r:-3deg;--d:1;--t:-2s"><span class="al-chip"><i></i>₹26,000 / month</span></div>
+          <div class="al-fl" style="--x:250px;--y:300px;--r:4deg;--d:1;--t:-5s"><span class="al-chip"><i class="b"></i>Visit booked</span></div>
+        </div>
+      </div>
+      <script>(function(){var st=document.querySelector('.al-stage');if(!st)return;var cvs=st.querySelectorAll('.al-cv');function fit(){var w=st.clientWidth;cvs.forEach(function(c){c.style.setProperty('--k',w/(c.classList.contains('m')?400:1440));});}fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(st);else addEventListener('resize',fit);if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){var fl=st.querySelectorAll('.al-cv.d .al-fl');st.parentNode.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fl.forEach(function(f){f.style.setProperty('--px',(-x*16).toFixed(2));f.style.setProperty('--py',(-y*12).toFixed(2));});});}})();</script>
     </section>
     <div class="sc-meta sc-wrap al-meta">
       <div><i class="sc-mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.8 4.3-5.8 7.5-5.8s6.1 2 7.5 5.8"/></svg></i><p><span>Role</span>Product designer</p></div>
@@ -192,7 +256,7 @@
         <span class="sc-label">01: The Opportunity</span>
         <h2 class="sc-h">Prospective residents were downloading an app <span class="serif">that had nothing for them.</span></h2>
         <div class="sc-body">
-          <img class="sc-shot bleed" src="/img/alfred/opportunity-e25ddd71-2126.webp" srcset="/img/alfred/opportunity-e25ddd71-1200.webp 1200w, /img/alfred/opportunity-e25ddd71-2126.webp 2126w" sizes="(max-width: 1248px) 100vw, 1200px" width="2126" height="740" alt="A house hunter who downloaded the app to find a PG, but finds only resident features and uninstalls it" decoding="async" loading="lazy" />
+          <picture><source media="(max-width: 600px)" srcset="/img/alfred/opportunity-m-a0f22c47-700.webp 700w, /img/alfred/opportunity-m-a0f22c47-1000.webp 1000w" sizes="100vw" width="1000" height="1000" /><img class="sc-shot bleed" src="/img/alfred/opportunity-0df69472-2400.webp" srcset="/img/alfred/opportunity-0df69472-1200.webp 1200w, /img/alfred/opportunity-0df69472-2400.webp 2400w" sizes="(max-width: 1248px) 100vw, 1200px" width="2400" height="836" alt="A house hunter who downloaded the app to find a PG, but finds only resident features and uninstalls it" decoding="async" loading="lazy" /></picture>
           <div class="sc-grid-2 al-white">
             <div class="sc-card sc-edge"><h3 class="sc-t">Why this problem mattered</h3><p class="sc-p">Prospects were finding Stanza on their own. Sales capacity was limited, and every conversation took a person’s time. We didn’t need more leads. We needed the people already showing up to understand Stanza well enough to take the next step on their own.</p></div>
             <div class="sc-card sc-edge"><h3 class="sc-t">Why native, with a website already live?</h3><p class="sc-p">Prospects were already downloading Alfred, and the app gave us nothing to offer them. A native journey met that interest where it was arriving. Because Alfred lists only Stanza’s own residences, it could go deeper on each home than an open marketplace.</p></div>
@@ -226,7 +290,7 @@
             <div class="sc-card sc-edge al-opt"><span class="sc-tag">Option B · Chosen</span><h3 class="sc-t">Browse-first + guest mode</h3><p class="sc-p">Gave people homes, prices and sharing options to explore on their own.</p></div>
           </div>
           <div class="al-steps"><b>Login moves to the moment of intent</b><span>Save a home</span><i aria-hidden="true">→</i><span>Book a visit</span><i aria-hidden="true">→</i><span>Reserve a bed</span></div>
-          <p class="sc-lead">I chose browse-first with guest mode. With limited sales capacity, a chat-first journey would put a conversation at the centre before someone had explored much. Browse-first changes the question from “how soon can we capture a lead?” to “how much can someone understand before they reach out?” My bet was that sales would then meet people later, with clearer intent. Chat stays one tap away for anyone who gets stuck.</p>
+          <p class="sc-lead">I went with browse-first, plus guest mode. Sales was stretched thin, and chat-first would have pushed people into a conversation before they’d seen much. Browse-first changed the question from “how fast can we get a lead?” to “how much can someone figure out alone?” My bet: people would reach sales later, already knowing what they wanted. Chat stayed one tap away for anyone stuck.</p>
           <p class="sc-callout"><b>The trade-off:</b> asking for details later may mean collecting fewer of them early. In exchange, people arrive with more context. This was a judgement call: we didn’t test the two directions against each other.</p>
         </div>
       </div>
@@ -240,7 +304,7 @@
         <div class="sc-body">
           <div>
             <h3 class="sc-sub">How every direction was judged</h3>
-            <div class="sc-grid-4"><div class="sc-card sc-edge"><h4 class="sc-t">Trust</h4><p class="sc-p">Does it provide value before it asks anything from the user?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Clarity</h4><p class="sc-p">Can someone decide if a home is worth the visit?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Signal</h4><p class="sc-p">Does sales learn enough to act, without chasing?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Effort</h4><p class="sc-p">Is the next step small enough from another city?</p></div></div>
+            <div class="sc-grid-4 al-crit"><div class="sc-card sc-edge"><h4 class="sc-t">Trust</h4><p class="sc-p">Does it provide value before it asks anything from the user?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Clarity</h4><p class="sc-p">Can someone decide if a home is worth the visit?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Signal</h4><p class="sc-p">Does sales learn enough to act, without chasing?</p></div><div class="sc-card sc-edge"><h4 class="sc-t">Effort</h4><p class="sc-p">Is the next step small enough from another city?</p></div></div>
           </div>
           <div>
             <div class="sc-chips" role="tablist" aria-label="Explorations"><button class="sc-chip" role="tab" aria-selected="true" aria-controls="al-ideation" data-k="flow">Flow iteration</button><button class="sc-chip" role="tab" aria-selected="false" aria-controls="al-ideation" data-k="city">Pick a city</button><button class="sc-chip" role="tab" aria-selected="false" aria-controls="al-ideation" data-k="listing">Listing screen</button><button class="sc-chip" role="tab" aria-selected="false" aria-controls="al-ideation" data-k="details">Details screen</button><button class="sc-chip" role="tab" aria-selected="false" aria-controls="al-ideation" data-k="components">Components</button></div>
