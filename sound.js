@@ -38,8 +38,12 @@
     if (ctx) return ctx;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+    try { ctx = new AC({ latencyHint: "playback" }); } catch (_) { ctx = new AC(); }
+    // a gentle limiter stops the summed voices from ever clipping (clipping is what crackles)
+    const limit = ctx.createDynamicsCompressor();
+    limit.threshold.value = -12; limit.knee.value = 8; limit.ratio.value = 12; limit.attack.value = 0.003; limit.release.value = 0.25;
+    limit.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = 0.8; master.connect(limit);
     musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
     sfxBus = ctx.createGain(); sfxBus.gain.value = 0.55; sfxBus.connect(master);
     // echo for plucks
@@ -61,11 +65,11 @@
   const CHORDS = [[50, 57, 61, 64, 69], [47, 54, 57, 62, 66], [43, 55, 59, 62, 66], [45, 57, 61, 64, 66]];
   const PENTA = [74, 76, 78, 81, 83, 86, 88];
   let step = 0;
-  function playChord() {
-    const t = ctx.currentTime, dur = 4.6;
+  function playChord(at) {
+    const t = at || ctx.currentTime, dur = 4.6;
     const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 950; lp.Q.value = 0.4;
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.055, t + 1.4); g.gain.linearRampToValueAtTime(0.045, t + dur - 1.2);
+    g.gain.linearRampToValueAtTime(0.02, t + 1.4); g.gain.linearRampToValueAtTime(0.016, t + dur - 1.2);
     g.gain.linearRampToValueAtTime(0, t + dur + 0.8);
     lp.connect(g); g.connect(musicBus);
     CHORDS[step++ % CHORDS.length].forEach((n, i) => {
@@ -77,13 +81,13 @@
       });
     });
   }
-  function pluck() {
+  function pluck(at) {
     if (Math.random() < 0.45) return;
-    const t = ctx.currentTime;
+    const t = at || ctx.currentTime;
     const o = ctx.createOscillator(); o.type = "sine";
     o.frequency.value = midi(PENTA[(Math.random() * PENTA.length) | 0]);
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    g.gain.linearRampToValueAtTime(0.04, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
     o.connect(g); g.connect(musicBus); g.connect(echo);
     o.start(t); o.stop(t + 1.5);
   }
@@ -105,8 +109,18 @@
     musicBus.gain.cancelScheduledValues(t);
     musicBus.gain.setValueAtTime(musicBus.gain.value, t);
     musicBus.gain.linearRampToValueAtTime(1, t + 1.5);
-    if (!musicTimer) { playChord(); musicTimer = setInterval(playChord, 4600); }
-    if (!pluckTimer) pluckTimer = setInterval(pluck, 820);
+    // schedule on the audio clock with a short lookahead, so busy pages never bunch notes together
+    if (!musicTimer) {
+      let nextChord = ctx.currentTime + 0.05, nextPluck = ctx.currentTime + 0.4;
+      musicTimer = setInterval(() => {
+        const now = ctx.currentTime;
+        if (nextChord < now - 1) nextChord = now + 0.05;
+        if (nextPluck < now - 1) nextPluck = now + 0.05;
+        while (nextChord < now + 0.6) { playChord(nextChord); nextChord += 4.6; }
+        while (nextPluck < now + 0.6) { pluck(nextPluck); nextPluck += 0.82; }
+      }, 200);
+      pluckTimer = 1;
+    }
     if (!breeze) startBreeze();
   }
   function stopMusic() {
@@ -115,7 +129,7 @@
     musicBus.gain.cancelScheduledValues(t);
     musicBus.gain.setValueAtTime(musicBus.gain.value, t);
     musicBus.gain.linearRampToValueAtTime(0, t + 0.6);
-    clearInterval(musicTimer); clearInterval(pluckTimer); musicTimer = pluckTimer = null;
+    clearInterval(musicTimer); musicTimer = pluckTimer = null;
     setTimeout(() => { if (!on && breeze) { breeze.forEach((n) => n.stop()); breeze = null; } }, 700);
   }
 
