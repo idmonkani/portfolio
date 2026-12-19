@@ -2203,3 +2203,25 @@ html body .cs-title { font-size: 32px; line-height: 40px; }
 @media (max-width: 1199px) { html body .cs-title { font-size: 28px; line-height: 36px; } }
 @media (max-width: 900px) { html body .cs-title { font-size: 24px; line-height: 32px; } }
 @media (max-width: 600px) { html body .cs-title { font-size: 18px; line-height: 24px; } html body .cs-title em { font-size: inherit; line-height: inherit; } }
+
+/* Case study cards v127 (2026-12-20): calmer card, brand-blue impact tiles, short labels, 3 across on every width */
+html body .cs-card { border: 1px solid rgba(31, 61, 255, .08); }
+html body .cs-card .cs-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: 16px 18px; border-radius: 16px; background: #f4f6fb; }
+html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { min-width: 0; color: var(--brand); }
+html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: balance; }
+@container cstext (max-width: 559.98px) {
+  html body .cs-card .cs-stats { gap: 8px; }
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 14px; }
+}
+@media (max-width: 600px) {
+  html body .cs-card .cs-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 20px; }
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { flex-direction: column; align-items: flex-start; gap: 0; padding: 12px; border-radius: 12px; }
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { font-size: 18px; line-height: 24px; letter-spacing: -.02em; }
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: 2px 0 0; font-size: 12px; line-height: 16px; }
+}
+@media (max-width: 360px) {
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 10px; }
+  html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { font-size: 16px; line-height: 20px; }
+}
+@media (max-width: 600px) { html body .cs-card .cs-stats { grid-template-columns: repeat(3, minmax(min-content, 1fr)); } }
