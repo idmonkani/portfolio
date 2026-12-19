@@ -425,6 +425,13 @@
       html body .sc .cm-hero .sc-result { margin-top: 20px; font-size: 14px; line-height: 22px; }
       html body .sc .cm-hero .sc-result b { display: block; margin: 0 auto 8px; max-width: 300px; font-size: 16px; line-height: 24px; font-weight: 600; }
     }
+    /* Tighter hero top and brief padding */
+    html body .sc-hero.cm-hero { padding-top: 120px; }
+    html body .sc .sc-body > .sc-brief { padding-top: 48px; padding-bottom: 48px; }
+    @media (max-width: 600px) {
+      html body .sc-hero.cm-hero { padding-top: 88px; }
+      html body .sc .sc-body > .sc-brief { padding-top: 20px; padding-bottom: 20px; }
+    }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "url": "https://www.animeshchandra.com/comms", "name": "Stanza Comms · Animesh Chandra", "description": "Case study: an AI-assisted announcement tool that lets Stanza Living's property managers reach the right residents, with 28,020 announcements created in 5.5 months.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://www.animeshchandra.com/#website", "name": "Animesh Chandra", "url": "https://www.animeshchandra.com/"}, "author": {"@type": "Person", "@id": "https://www.animeshchandra.com/#person", "name": "Animesh Chandra", "alternateName": "Ani", "url": "https://www.animeshchandra.com/", "sameAs": ["https://www.linkedin.com/in/animesh-chandra-45b0651a8"]}}</script>
 </head>
@@ -801,7 +808,7 @@
     })();
   </script>
   <script src="/about.js?v=27" defer></script>
-  <script src="/case-toc.js?v=6" defer></script>
+  <script src="/case-toc.js?v=7" defer></script>
   <script type="speculationrules">
   {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
   </script>

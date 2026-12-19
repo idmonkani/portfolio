@@ -97,3 +97,37 @@
   fit();
   update();
 })();
+
+/* Case-study images: fetch everything early on a fresh connection, and retry
+   any image that fails or stalls so nothing stays blank until a reload. */
+(() => {
+  const imgs = [...document.querySelectorAll("main img")];
+  const bust = (u, n) => u.replace(/([?&])r=\d+/, "").replace(/(\.\w+)(\?|$)/, "$1?r=" + n + "$2");
+  const retry = (img) => {
+    const n = (+img.dataset.retry || 0) + 1;
+    if (n > 3) return;
+    img.dataset.retry = n;
+    if (img.srcset) img.srcset = img.srcset.split(",").map((s) => { const [u, w] = s.trim().split(/\s+/); return bust(u, n) + (w ? " " + w : ""); }).join(", ");
+    img.src = bust(img.getAttribute("src"), n);
+  };
+  imgs.forEach((img) => img.addEventListener("error", () => setTimeout(() => retry(img), 600)));
+  /* a request that hangs: if a visible image has not loaded 6s after it came into view, ask again */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const img = e.target;
+      if (!e.isIntersecting || img.complete) return;
+      clearTimeout(img._t);
+      img._t = setTimeout(() => { if (!img.complete || !img.naturalWidth) retry(img); }, 6000);
+    }), { rootMargin: "200px" });
+    imgs.forEach((img) => io.observe(img));
+  }
+  /* after the page has loaded, pull every lazy image in, a few at a time */
+  const warm = () => {
+    const lazy = imgs.filter((i) => i.loading === "lazy");
+    let k = 0;
+    const step = () => { lazy.slice(k, k + 6).forEach((i) => (i.loading = "eager")); k += 6; if (k < lazy.length) setTimeout(step, 250); };
+    step();
+  };
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+  if (document.readyState === "complete") idle(warm); else addEventListener("load", () => idle(warm));
+})();
