@@ -56,7 +56,7 @@
 .ab-bio { max-width: 640px; padding-top: 8px; }
 .ab-bio > p { color: var(--muted); font-size: 17px; line-height: 1.65; }
 .ab-bio > p + p { margin-top: 16px; }
-.ab-lead.ab-lead { color: var(--ink); font-family: var(--display); font-weight: 720; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 22px; }
+.ab-lead.ab-lead { color: var(--ink); font-family: var(--body); font-weight: 600; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 22px; }
 
 .ab-facts { margin-top: 36px; border-top: 2px solid var(--ink); }
 .ab-facts > div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
