@@ -620,9 +620,7 @@ html body .wall::after {
 .ab-stat-t b { font-weight: 600; }
 .ab-stat-m { margin-top: auto; padding-top: 12px; font-size: 12px; line-height: 16px; color: var(--g, #8a8a8a); text-wrap: pretty; }
 .ab-stats > li.ab-stat-wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; padding: 20px 24px; background: rgba(31, 61, 255, .025); }
-.ab-stat-wide .ab-stat-n { grid-row: 1 / span 2; }
 .ab-stat-wide .ab-stat-t { margin-top: 0; }
-.ab-stat-wide .ab-stat-m { margin-top: 2px; padding-top: 0; }
 
 .ab-profile { margin: 28px 0 0; }
 .ab-profile > div { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
