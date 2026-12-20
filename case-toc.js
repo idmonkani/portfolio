@@ -98,7 +98,7 @@
   update();
 })();
 
-/* Case-study images: fetch everything early on a fresh connection, and retry
+/* Case-study images: lazy by default, warmed later on fast desktops, and retry
    any image that fails or stalls so nothing stays blank until a reload. */
 (() => {
   const imgs = [...document.querySelectorAll("main img")];
@@ -121,13 +121,18 @@
     }), { rootMargin: "200px" });
     imgs.forEach((img) => io.observe(img));
   }
-  /* after the page has loaded, pull every lazy image in, a few at a time */
+  /* Warm the rest of the images only on a fast desktop connection, well after the
+     first screen has settled, two at a time. Phones and data saver rely on native lazy loading. */
+  const c = navigator.connection || {};
+  const fast = !c.saveData && (!c.effectiveType || c.effectiveType === "4g") && matchMedia("(min-width: 900px)").matches;
   const warm = () => {
-    const lazy = imgs.filter((i) => i.loading === "lazy");
+    if (!fast) return;
+    const lazy = imgs.filter((i) => i.loading === "lazy" && !i.complete);
     let k = 0;
-    const step = () => { lazy.slice(k, k + 6).forEach((i) => (i.loading = "eager")); k += 6; if (k < lazy.length) setTimeout(step, 250); };
+    const step = () => { lazy.slice(k, k + 2).forEach((i) => (i.loading = "eager")); k += 2; if (k < lazy.length) setTimeout(step, 600); };
     step();
   };
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
-  if (document.readyState === "complete") idle(warm); else addEventListener("load", () => idle(warm));
+  const later = () => setTimeout(() => idle(warm), 4000);
+  if (document.readyState === "complete") later(); else addEventListener("load", later);
 })();
