@@ -25,7 +25,7 @@
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
   <link rel="preload" as="image" href="/img/about/ph-me-f5114dd4.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/style.css?v=128" />
+  <link rel="stylesheet" href="/style.css?v=129" />
   <link rel="stylesheet" href="/about.css?v=51" />
   <link rel="stylesheet" href="tools.css?v=3" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="logos.css?v=3" media="print" onload="this.media='all'" />
@@ -57,16 +57,16 @@
 
     <!-- ───────── Intro: who I am ───────── -->
     <section class="ab-hero">
-      <h1 class="ab-title reveal">Hi, I'm <span class="muted serif">Animesh.</span></h1>
-      <p class="section-note page-note reveal">I design products people get on the first try.</p>
+      <h1 class="ab-title">Hi, I'm <span class="muted serif">Animesh.</span></h1>
+      <p class="section-note page-note">I design products people get on the first try.</p>
 
       <div class="ab-intro">
-        <figure class="ab-portrait reveal" data-tilt-soft>
-          <div class="ab-portrait-img ph-me" role="img" aria-label="Animesh smiling with his guitar"></div>
+        <figure class="ab-portrait" data-tilt-soft>
+          <div class="ab-portrait-img ph-me" style="--ph:url(/img/about/ph-me-f5114dd4.webp)" role="img" aria-label="Animesh smiling with his guitar"></div>
         </figure>
 
         <div class="ab-bio">
-          <p class="ab-lead reveal">I'm a product designer for consumer apps, B2B tools and AI workflows. Looking for a full&#8209;time role where I own problems end to end.</p>
+          <p class="ab-lead">I'm a product designer for consumer apps, B2B tools and AI workflows. Looking for a full&#8209;time role where I own problems end to end.</p>
           <section class="ab-impact reveal" aria-labelledby="ab-impact-h">
             <h3 class="ab-pts-h" id="ab-impact-h">At Stanza Living</h3>
             <ul class="ab-stats">
@@ -307,9 +307,9 @@
 
   <!-- sound + custom cursor: desktop with a mouse only; phones and tablets skip both downloads -->
   <script>if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches) ["/cursor.js?v=3", "/sound.js?v=4"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); });</script>
-  <script src="/about.js?v=27" defer></script>
+  <script src="/about.js?v=28" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*#*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}]}
   </script>
 </body>
 </html>

@@ -32,7 +32,7 @@ self.addEventListener("install", (e) => {
     const html = await (await fetch(PAGE, { cache: "reload" })).text();
     if (!html.includes('data-state="404"')) throw new Error("error page missing");
     await c.put(PAGE, new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
-    await c.addAll(ASSETS.filter((u) => u !== PAGE).map((u) => new Request(u, { cache: "reload" })));
+    await c.addAll(ASSETS.filter((u) => u !== PAGE).map((u) => new Request(u, { cache: "default" })));
     await self.skipWaiting();
   })());
 });

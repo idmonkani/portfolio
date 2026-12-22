@@ -33,43 +33,31 @@
     wraps.forEach((w, i) => setTimeout(() => { w.classList.add("is-stuck"); window.acFx?.thud?.(); }, delay + i * step));
     setTimeout(() => intro.querySelectorAll(".stk-wrap").forEach((w) => w.classList.add("is-stuck")), delay + wraps.length * step + 200);
   }
-  if (intro) intro.classList.add("stick-ready");
+  // Mobile patches are visible from first paint; desktop retains the slap-in sequence.
+  if (intro && !matchMedia("(max-width: 720px)").matches) intro.classList.add("stick-ready");
   setTimeout(() => stickPatches(0), 7500); // safety net
 
   // coming back to Home: patches land in one quick burst instead of the full show
   if (!loader) { root.classList.remove("is-loading"); stickPatches(0, 40); return; }
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const minTime = reduce ? 300 : 2600;                     // letters run ~2.6s (CSS --k speeds them up)
-  let loaded = document.readyState === "complete";
-  addEventListener("load", () => { loaded = true; });
-  let shown = 0, finished = false, t0 = 0;
-  const fallback = setTimeout(() => finish(), 4200);
-
-  // silent intro: the letters write themselves in, no typewriter sound
-  const draw = () => { t0 = Date.now(); loader.classList.add("is-drawing"); };
-  if (document.fonts && document.fonts.load) {
-    Promise.race([document.fonts.load("italic 120px \"Instrument Serif\""), new Promise((r) => setTimeout(r, 400))]).then(draw);
-  } else draw();
-
-  const tick = setInterval(() => {
-    const t = t0 ? Math.min(1, (Date.now() - t0) / minTime) : 0; // timed from when the letters start
-    const target = loaded ? Math.round(t * 100) : Math.min(92, Math.round(t * 100));
-    shown = Math.max(shown, target);
-    if (pct) pct.textContent = shown;
-    if (shown >= 100) finish();
-  }, 40);
-
+  const duration = 740;
+  const started = window.acIntroStart || performance.now();
+  let finished = false, timer = 0;
+  loader.classList.add("is-drawing");
   function finish() {
     if (finished) return;
     finished = true;
-    clearInterval(tick); clearTimeout(fallback);
+    clearInterval(timer);
     if (pct) pct.textContent = 100;
-    setTimeout(() => {
-      loader.classList.add("is-done");
-      root.classList.remove("is-loading");
-      stickPatches(380);
-      setTimeout(() => loader.remove(), 900);
-    }, 100);
+    loader.classList.add("is-done");
+    root.classList.remove("is-loading");
+    stickPatches(80, 65);
+    setTimeout(() => loader.remove(), 400);
   }
+  timer = setInterval(() => {
+    const elapsed = performance.now() - started;
+    if (pct) pct.textContent = Math.min(100, Math.round(elapsed / duration * 100));
+    if (elapsed >= duration) finish();
+  }, 40);
+  if (performance.now() - started >= duration || !root.classList.contains("is-loading")) finish();
 })();

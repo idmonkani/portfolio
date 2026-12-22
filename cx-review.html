@@ -24,9 +24,9 @@
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://framerusercontent.com" />
-  <link rel="preload" as="image" href="/img/cx/hero-mock-ef6e25a6-1600.webp" imagesrcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" imagesizes="(max-width: 1200px) 100vw, 1152px" />
+  <link rel="preload" as="image" href="/img/cx/hero-mock-ef6e25a6-1600.webp" imagesrcset="/img/cx/hero-mock-ef6e25a6-800.webp 800w, /img/cx/hero-mock-ef6e25a6-1600.webp 1600w" imagesizes="(max-width: 1200px) 100vw, 1152px" fetchpriority="high" />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
-  <link rel="stylesheet" href="/style.css?v=79" />
+  <link rel="stylesheet" href="/style.css?v=129" />
   <link rel="stylesheet" href="/cx-review.css?v=2" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -393,10 +393,10 @@
       chips.forEach(function (c) { c.addEventListener("click", function () { if (c.getAttribute("aria-selected") === "true") return; chips.forEach(function (o) { o.setAttribute("aria-selected", o === c ? "true" : "false"); }); var was = rv && !rv.paused; rv.src = c.dataset.src; rv.load(); if (was) rv.play().catch(function () {}); rv.setAttribute("aria-label", c.textContent + " walkthrough"); }); });
     })();
   </script>
-  <script src="/about.js?v=26" defer></script>
-  <script src="/case-toc.js?v=2" defer></script>
+  <script src="/about.js?v=28" defer></script>
+  <script src="/case-toc.js?v=9" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*#*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}]}
   </script>
 </body>
 </html>

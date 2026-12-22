@@ -24,41 +24,43 @@
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.animeshchandra.com/#website","url":"https://www.animeshchandra.com/","name":"Animesh Chandra","alternateName":["Animesh Chandra portfolio","Ani"],"inLanguage":"en","publisher":{"@id":"https://www.animeshchandra.com/#person"}},{"@type":"Person","@id":"https://www.animeshchandra.com/#person","name":"Animesh Chandra","alternateName":["Ani","Animesh"],"givenName":"Animesh","familyName":"Chandra","url":"https://www.animeshchandra.com/","image":"https://www.animeshchandra.com/img/og/card-cbc9159d.jpg","jobTitle":"Product Designer","description":"Animesh Chandra is a product designer in Gurugram, India, working across enterprise SaaS, consumer apps and AI workflows. Explore shipped UX case studies from Stanza Living.","knowsAbout":["Product design","UX design","UI design","B2B SaaS","Consumer apps","Internal tools","AI workflows","Design systems","Framer"],"address":{"@type":"PostalAddress","addressLocality":"Gurugram","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"National Institute of Design"},"sameAs":["https://www.linkedin.com/in/animesh-chandra-45b0651a8","https://github.com/idmonkani"]}]}</script>
-  <link rel="preconnect" href="https://idmonk.framer.website" />
-  <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=128" />
-  <!-- above-the-fold images: ID photo + the stickers this screen size shows -->
+  <link rel="stylesheet" href="/style.css?v=129" />
+  <!-- prioritize the ID photo; stickers use responsive stylesheets -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-6c8e8a29.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-bd51d639.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-bd51d639.woff2" crossorigin media="(min-width: 721px)" />
   <link rel="preload" as="image" href="/img/card-dbe595f4.webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="/img/patches/stanza-51b7dd19.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/consumer-62af824a.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/years-acb4ed1f.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/hygge-e02b6a79.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/sustech-9a05229d.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/nid-d5dd614c.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/thinker-12510497.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/sm/stanza-d3e96cab.webp" media="(max-width: 720px)" />
-  <link rel="preload" as="image" href="/img/patches/sm/years-ca70748a.webp" media="(max-width: 720px)" />
-  <link rel="preload" as="image" href="/img/patches/sm/nid-7464980b.webp" media="(max-width: 720px)" />
+  <link rel="preload" as="image" href="/img/patches/stanza-51b7dd19.webp" media="(min-width: 721px)" fetchpriority="low" />
+  <link rel="preload" as="image" href="/img/patches/consumer-62af824a.webp" media="(min-width: 721px)" fetchpriority="low" />
+  <link rel="preload" as="image" href="/img/patches/years-acb4ed1f.webp" media="(min-width: 721px)" fetchpriority="low" />
+  <link rel="preload" as="image" href="/img/patches/hygge-e02b6a79.webp" media="(min-width: 721px)" fetchpriority="low" />
+  <link rel="preload" as="image" href="/img/patches/sustech-9a05229d.webp" media="(min-width: 721px)" fetchpriority="low" />
+  <link rel="preload" as="image" href="/img/patches/nid-d5dd614c.webp" media="(min-width: 721px)" fetchpriority="low" />
+  <link rel="preload" as="image" href="/img/patches/thinker-12510497.webp" media="(min-width: 721px)" fetchpriority="low" />
+  <link rel="preload" as="image" href="/img/patches/sm/stanza-d3e96cab.webp" media="(max-width: 720px)" fetchpriority="low" />
+  <link rel="preload" as="image" href="/img/patches/sm/years-ca70748a.webp" media="(max-width: 720px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/img/patches/sm/nid-7464980b.webp" media="(max-width: 720px)" fetchpriority="low" />
   <!-- stickers: phones get a small file with just the three they show -->
-  <script>(function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = matchMedia("(max-width: 720px)").matches ? "/patches-sm.css?v=2" : "/patches.css?v=5"; document.head.appendChild(l); })();</script>
-  <noscript><link rel="stylesheet" href="patches.css?v=5" /></noscript>
+  <link rel="stylesheet" href="/patches-sm.css?v=2" media="(max-width: 720px)" />
+  <link rel="stylesheet" href="/patches.css?v=5" media="(min-width: 721px)" />
 <script>
-  // hold the hero back until the loader lifts (safety net if scripts fail)
+  // a brief desktop intro; the hero stays ready underneath
   // the intro plays once per browser session; later visits to Home skip it
   // and never when you arrive from another page of this site (Work, About, a case study)
   var seen = false; try { seen = sessionStorage.getItem("ac-intro") === "1"; } catch (e) {}
   try { if (!seen && document.referrer && new URL(document.referrer).origin === location.origin) seen = true; } catch (e) {}
+  // Mobile, slow connections and reduced motion get the hero immediately.
+  try { if (matchMedia("(max-width: 720px)").matches || (navigator.connection && /(^|[^0-9])([23]g)/.test(navigator.connection.effectiveType || ""))) seen = true; } catch (e) {}
   // no intro at all with reduced motion or Data Saver
   try { if (matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)) seen = true; } catch (e) {}
   // automated browsers (crawlers, preview and screenshot tools) skip the intro
   if (navigator.webdriver) seen = true;
   if (seen) document.documentElement.classList.add("intro-seen");
   else document.documentElement.classList.add("is-loading");
-  setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 6500);
+  // Hard deadline even if a script or image stalls.
+  window.acIntroStart = performance.now();
+  setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 1200);
 </script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -112,12 +114,12 @@
   <span class="stk-wrap s-thinker" data-depth="10" style="--d:-1s;--r:-4deg;--s:1.02"><span class="patch pimg pimg-thinker" style="--w:185"><i class="sheen"></i></span></span>
 </div>
       <div class="hero-copy" data-hero-copy>
-        <h1 class="display reveal">
+        <h1 class="display">
           I design <span class="swap" data-swap><span class="swap-word">interfaces</span></span><br />
           <span class="muted">that feel <span class="o-ring">o</span>bvious.</span>
         </h1>
-        <p class="sub reveal" style="--delay:.1s;max-width:40em">Product designer with 3+ years across zero-to-one startups and an established company. I design consumer apps, B2B tools and AI workflows, and most of them have shipped.</p>
-        <div class="hero-ctas reveal" style="--delay:.2s">
+        <p class="sub" style="max-width:40em">Product designer with 3+ years across zero-to-one startups and an established company. I design consumer apps, B2B tools and AI workflows, and most of them have shipped.</p>
+        <div class="hero-ctas">
           <a class="pill cta cta-primary" href="https://www.linkedin.com/in/animesh-chandra-45b0651a8" target="_blank" rel="noopener" data-linkedin>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
             Follow on LinkedIn
@@ -134,7 +136,7 @@
               <div class="pass-face pass-front">
                 <span class="pass-slot" aria-hidden="true"></span>
                 <div class="pass-photo">
-                  <img class="pass-img" alt="Animesh Chandra smiling with his guitar" width="560" height="516" src="/img/card-dbe595f4.webp" />
+                  <img class="pass-img" alt="Animesh Chandra smiling with his guitar" width="560" height="516" src="/img/card-dbe595f4.webp" decoding="async" fetchpriority="high" />
                 </div>
                 <div class="pass-name" data-name>Animesh Chandra</div>
                 <div class="pass-row mono"><span class="ink-blue">PRODUCT DESIGNER · BUILDER</span><span>GURUGRAM</span></div>
@@ -177,7 +179,7 @@
       <div class="cs-list">
         <a class="cs-card reveal" href="/cx">
           <div class="cs-media">
-            <img decoding="async" class="cs-cover" src="/img/work/cover-cx-6129e8ba-800.webp" srcset="/img/work/cover-cx-6129e8ba-640.webp 640w, /img/work/cover-cx-6129e8ba-800.webp 800w, /img/work/cover-cx-6129e8ba-1200.webp 1200w, /img/work/cover-cx-6129e8ba-1600.webp 1600w" sizes="(max-width: 1023px) 90vw, (max-width: 1439px) 40vw, 540px" width="1600" height="1400" alt="CX Operations dashboard for Stanza Living, with live call cards" loading="eager" fetchpriority="high" />
+            <img decoding="async" class="cs-cover" src="/img/work/cover-cx-6129e8ba-800.webp" srcset="/img/work/cover-cx-6129e8ba-640.webp 640w, /img/work/cover-cx-6129e8ba-800.webp 800w, /img/work/cover-cx-6129e8ba-1200.webp 1200w, /img/work/cover-cx-6129e8ba-1600.webp 1600w" sizes="(max-width: 1023px) 90vw, (max-width: 1439px) 40vw, 540px" width="1600" height="1400" alt="CX Operations dashboard for Stanza Living, with live call cards" loading="lazy" fetchpriority="low" />
           </div>
           <div class="cs-text">
             <p class="cs-eyebrow">Stanza Living · CX Operations</p>
@@ -362,12 +364,12 @@
   <script>if (matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px)').matches) ["/cursor.js?v=3", "/sound.js?v=4"].forEach(function (s) { var e = document.createElement("script"); e.src = s; e.async = false; document.body.appendChild(e); });</script>
 
   <!-- voiceover paused for now: restore with <script src="vo.js"></script> -->
-  <script src="/loader.js?v=6" defer></script>
+  <script src="/loader.js?v=7" defer></script>
 
-  <script src="/script.js?v=28" defer></script>
-  <script src="/lanyard.js?v=3" defer></script>
+  <script src="/script.js?v=29" defer></script>
+  <script src="/lanyard.js?v=4" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*#*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}]}
   </script>
 </body>
 </html>

@@ -23,10 +23,11 @@
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://framerusercontent.com" />
-  <link rel="preload" as="image" href="/img/alfred/hero-bg-d8e3b356-2160.webp" imagesrcset="/img/alfred/hero-bg-d8e3b356-1440.webp 1440w, /img/alfred/hero-bg-d8e3b356-2160.webp 2160w, /img/alfred/hero-bg-d8e3b356-2880.webp 2880w" imagesizes="100vw" media="(min-width: 601px)" />
+  <link rel="preload" as="image" href="/img/alfred/hero-bg-d8e3b356-2160.webp" imagesrcset="/img/alfred/hero-bg-d8e3b356-1440.webp 1440w, /img/alfred/hero-bg-d8e3b356-2160.webp 2160w, /img/alfred/hero-bg-d8e3b356-2880.webp 2880w" imagesizes="100vw" media="(min-width: 601px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/img/alfred/hero-bg-sm-cc780fa1-800.webp" imagesrcset="/img/alfred/hero-bg-sm-cc780fa1-800.webp 800w, /img/alfred/hero-bg-sm-cc780fa1-1160.webp 1160w" imagesizes="100vw" media="(max-width: 600px)" fetchpriority="high" />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=128" />
+  <link rel="stylesheet" href="/style.css?v=129" />
   <link rel="stylesheet" href="/cx.css?v=140" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -208,7 +209,7 @@
         </picture>
         <picture>
           <source media="(max-width: 600px)" srcset="/img/alfred/hero-man-sm-5708b484-800.webp 800w, /img/alfred/hero-man-sm-5708b484-1160.webp 1160w" sizes="100vw" width="1160" height="1125" />
-          <img class="al-photo al-man" src="/img/alfred/hero-man-ea7724e1-2160.webp" srcset="/img/alfred/hero-man-ea7724e1-1440.webp 1440w, /img/alfred/hero-man-ea7724e1-2160.webp 2160w, /img/alfred/hero-man-ea7724e1-2880.webp 2880w" sizes="100vw" width="2880" height="1125" alt="" decoding="async" fetchpriority="high" />
+          <img class="al-photo al-man" src="/img/alfred/hero-man-ea7724e1-2160.webp" srcset="/img/alfred/hero-man-ea7724e1-1440.webp 1440w, /img/alfred/hero-man-ea7724e1-2160.webp 2160w, /img/alfred/hero-man-ea7724e1-2880.webp 2880w" sizes="100vw" width="2880" height="1125" alt="" decoding="async" fetchpriority="auto" />
         </picture>
         <div class="al-cv d" aria-hidden="true">
           <div class="al-fl" style="--x:136px;--y:40px;--r:-3deg;--d:1;--t:0s;width:240px"><div class="al-glass"><img src="/img/alfred/ui-listing-20c0d506-480.webp" width="480" height="442" alt="" decoding="async" /></div></div>
@@ -322,7 +323,7 @@
       <div class="sc-wrap">
         <span class="sc-label">05: The Final Product</span>
         <h2 class="sc-h">Launching the <span class="serif">Alfred native journey.</span></h2>
-        <video class="sc-video al-gap" src="https://framerusercontent.com/assets/Up4WNzZQs3Zv4OKIcSyJsU3KKMs.mp4#t=0.1" preload="metadata" controls playsinline width="1200" height="675" aria-label="Alfred native journey walkthrough"></video>
+        <video class="sc-video al-gap" src="https://framerusercontent.com/assets/Up4WNzZQs3Zv4OKIcSyJsU3KKMs.mp4#t=0.1" preload="none" controls playsinline width="1200" height="675" aria-label="Alfred native journey walkthrough"></video>
       </div>
     </section>
 
@@ -482,10 +483,10 @@
       if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target, hv = v.closest(".al-dec"); if (e.isIntersecting) { if (!v.src) { if (hv) v.preload = "metadata"; v.src = v.dataset.src + (hv ? "#t=0.1" : ""); } if (!hv) v.play().catch(function () {}); } else if (v.src) v.pause(); }); }, { rootMargin: "200px" }); vids.forEach(function (v) { io.observe(v); }); } else vids.forEach(function (v) { v.src = v.dataset.src; v.autoplay = true; });
     })();
   </script>
-  <script src="/about.js?v=27" defer></script>
-  <script src="/case-toc.js?v=8" defer></script>
+  <script src="/about.js?v=28" defer></script>
+  <script src="/case-toc.js?v=9" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}]}, "eagerness": "moderate"}]}
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*#*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}]}
   </script>
 </body>
 </html>

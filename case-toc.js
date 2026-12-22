@@ -98,7 +98,7 @@
   update();
 })();
 
-/* Case-study images: lazy by default, warmed later on fast desktops, and retry
+/* Case-study images: lazy by default, and retry
    any image that fails or stalls so nothing stays blank until a reload. */
 (() => {
   const imgs = [...document.querySelectorAll("main img")];
@@ -110,29 +110,20 @@
     if (img.srcset) img.srcset = img.srcset.split(",").map((s) => { const [u, w] = s.trim().split(/\s+/); return bust(u, n) + (w ? " " + w : ""); }).join(", ");
     img.src = bust(img.getAttribute("src"), n);
   };
-  imgs.forEach((img) => img.addEventListener("error", () => setTimeout(() => retry(img), 600)));
-  /* a request that hangs: if a visible image has not loaded 6s after it came into view, ask again */
+  imgs.forEach((img) => {
+    img.addEventListener("error", () => setTimeout(() => { if (!img.naturalWidth) retry(img); }, 600));
+    img.addEventListener("load", () => clearTimeout(img._t));
+  });
+  /* a request that hangs: if a visible image has not loaded 15s after it came into view, ask again */
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       const img = e.target;
-      if (!e.isIntersecting || img.complete) return;
       clearTimeout(img._t);
-      img._t = setTimeout(() => { if (!img.complete || !img.naturalWidth) retry(img); }, 6000);
+      if (!e.isIntersecting || img.complete) return;
+      img._t = setTimeout(() => { if (!img.complete || !img.naturalWidth) retry(img); }, 15000);
     }), { rootMargin: "200px" });
     imgs.forEach((img) => io.observe(img));
   }
-  /* Warm the rest of the images only on a fast desktop connection, well after the
-     first screen has settled, two at a time. Phones and data saver rely on native lazy loading. */
-  const c = navigator.connection || {};
-  const fast = !c.saveData && (!c.effectiveType || c.effectiveType === "4g") && matchMedia("(min-width: 900px)").matches;
-  const warm = () => {
-    if (!fast) return;
-    const lazy = imgs.filter((i) => i.loading === "lazy" && !i.complete);
-    let k = 0;
-    const step = () => { lazy.slice(k, k + 2).forEach((i) => (i.loading = "eager")); k += 2; if (k < lazy.length) setTimeout(step, 600); };
-    step();
-  };
-  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
-  const later = () => setTimeout(() => idle(warm), 4000);
-  if (document.readyState === "complete") later(); else addEventListener("load", later);
+  // Native lazy loading keeps remote and below-fold assets from competing
+  // with the hero or an image the reader has just scrolled into view.
 })();

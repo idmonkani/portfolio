@@ -516,7 +516,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 /* ── Loader ── */
 .loader {
   position: fixed; inset: 0; z-index: 100; background: #070b2e;
-  clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.75, 0, .2, 1);
+  clip-path: inset(0 0 0 0); transition: clip-path .32s cubic-bezier(.75, 0, .2, 1);
 }
 .loader.is-done { clip-path: inset(0 0 100% 0); pointer-events: none; }
 .loader-mat {
@@ -526,7 +526,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 }
 /* cinematic line: letters type on left to right out of a soft blur, each word
    timed to the moment it is spoken in the voiceover (--t = seconds) */
-.loader-line { position: relative; z-index: 1; text-align: center; padding: 0 6vw; color: #fff; --k: .46948; } /* 1 / 2.13 playback rate */
+.loader-line { position: relative; z-index: 1; text-align: center; padding: 0 6vw; color: #fff; --k: .125; } /* 1 / 2.13 playback rate */
 .loader-line p { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
 .loader-line .l1 { font-size: clamp(46px, 8.4vw, 128px); line-height: 1; }
 .loader-line .l2 { font-size: clamp(22px, 3.3vw, 48px); line-height: 1.15; margin-top: .55em; color: rgba(255,255,255,.82); }
@@ -589,8 +589,8 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .loader-tab b { font-weight: 500; color: var(--lime); font-variant-numeric: tabular-nums; }
 
 /* ── Intro choreography (after the loader lifts) ── */
-html.js.is-loading .intro .reveal { opacity: 0; transform: translateY(28px); }
-html.is-loading .lanyard { translate: 0 -115vh; }
+/* The hero is painted immediately; only the short intro overlay animates. */
+/* The ID card is present from first paint. */
 .lanyard { transition: translate 1.25s var(--spring) .2s; }
 
 /* ── Sound toggle ── */
@@ -2225,3 +2225,6 @@ html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: 4px 0 0; 
   html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { font-size: 16px; line-height: 20px; }
 }
 @media (max-width: 600px) { html body .cs-card .cs-stats { grid-template-columns: repeat(3, minmax(min-content, 1fr)); } }
+
+html:not(.is-loading) .loader:not(.is-done) { display: none; }
+@media (max-width: 720px) { .loader { display: none; } }

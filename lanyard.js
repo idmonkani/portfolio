@@ -6,10 +6,14 @@
   var badge = wrap.querySelector("[data-pass]");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var th = reduce ? 0 : 0.35, w = 0;        // swing angle (rad) and angular speed
-  var len = reduce ? 0 : -260, lv = 0;      // extra strap length (px): starts pulled up, drops in
+  var th = reduce ? 0 : 0.12, w = 0;        // swing angle (rad) and angular speed
+  var len = 0, lv = 0;      // extra strap length (px): start at rest
   var dragging = false, moved = 0, grab = null, lastTh = 0, lastT = 0;
-  var flipped = false, last = performance.now();
+  var flipped = false, last = performance.now(), frame = 0, visible = true;
+  function wake() {
+    if (reduce || !visible || document.hidden || frame) return;
+    last = performance.now(); frame = requestAnimationFrame(step);
+  }
 
   function anchor() {
     var r = wrap.getBoundingClientRect();
@@ -22,6 +26,8 @@
   }
 
   function step(now) {
+    frame = 0;
+    if (!visible || document.hidden) return;
     var dt = Math.min(0.033, (now - last) / 1000); last = now;
     if (!dragging) {
       w += (-38 * th - 2.6 * w) * dt;       // pendulum with damping
@@ -29,17 +35,20 @@
       lv += (-170 * len - 11 * lv) * dt;    // strap springs back to rest length
       len += lv * dt;
     }
+    if (!dragging && Math.abs(th) < .002 && Math.abs(w) < .008 && Math.abs(len) < .25 && Math.abs(lv) < .5) {
+      th = w = len = lv = 0; render(); return;
+    }
     render();
-    requestAnimationFrame(step);
+    frame = requestAnimationFrame(step);
   }
 
   /* brushing past nudges it */
   var px = null, py = null;
   addEventListener("pointermove", function (e) {
-    if (dragging || e.pointerType === "touch") return;
+    if (reduce || !visible || dragging || e.pointerType === "touch") return;
     var r = badge.getBoundingClientRect(), pad = 40;
     var near = e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
-    if (near && px !== null) w += Math.max(-1.2, Math.min(1.2, (e.clientX - px) * 0.018));
+    if (near && px !== null) { w += Math.max(-1.2, Math.min(1.2, (e.clientX - px) * 0.018)); wake(); }
     // tilt toward the cursor while hovering
     if (near) {
       var nx = (e.clientX - (r.left + r.width / 2)) / r.width, ny = (e.clientY - (r.top + r.height / 2)) / r.height;
@@ -55,7 +64,7 @@
   /* pull it */
   badge.addEventListener("pointerdown", function (e) {
     if (e.target.closest("a")) return;      // links on the back stay clickable
-    dragging = true; moved = 0;
+    dragging = true; moved = 0; wake();
     var a = anchor();
     grab = { d: Math.hypot(e.clientX - a.x, e.clientY - a.y) - len, x: e.clientX, y: e.clientY };
     lastTh = th; lastT = performance.now();
@@ -72,6 +81,7 @@
     var now = performance.now(), dt = Math.max(0.001, (now - lastT) / 1000);
     w = (th - lastTh) / dt; lastTh = th; lastT = now;
     lv = 0;
+    if (reduce) render(); else wake();
   });
   function release(e) {
     if (!dragging) return;
@@ -79,6 +89,7 @@
     badge.classList.remove("is-grabbed");
     w = Math.max(-8, Math.min(8, w));
     if (moved < 6) flip();
+    if (reduce) { th = w = len = lv = 0; render(); } else wake();
   }
   badge.addEventListener("pointerup", release);
   badge.addEventListener("pointercancel", release);
@@ -86,12 +97,16 @@
   function flip() {
     flipped = !flipped;
     badge.classList.toggle("is-flipped", flipped);
-    w += flipped ? 1.4 : -1.4;
+    w += flipped ? 1.4 : -1.4; wake();
   }
   badge.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
   });
 
   render();
-  if (!reduce) requestAnimationFrame(step);
+  if (!reduce && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; if (visible) wake(); }, { rootMargin: "100px" }).observe(wrap);
+  }
+  document.addEventListener("visibilitychange", wake);
+  wake();
 })();

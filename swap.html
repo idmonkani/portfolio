@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=128" />
+  <link rel="stylesheet" href="/style.css?v=129" />
   <style>
     body { background: #fff; }
     /* the case study fills one screen; scrolling past its end carries on into the footer */
@@ -133,9 +133,9 @@
       });
     })();
   </script>
-  <script src="/about.js?v=27" defer></script>
+  <script src="/about.js?v=28" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
+  {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*#*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/index*"}}]},"eagerness":"moderate"}]}
   </script>
 </body>
 </html>

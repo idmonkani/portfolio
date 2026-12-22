@@ -28,7 +28,6 @@ $$("[data-linkedin]").forEach((el) => (el.href = CONFIG.linkedin));
 $$("[data-resume]").forEach((el) => (el.href = CONFIG.resume));
 $("[data-city]").textContent = CONFIG.city;
 $("[data-year]").textContent = new Date().getFullYear();
-document.title = CONFIG.name + " · Product Designer & Builder";
 
 /* ── Giant footer name: split into letters that hop on hover ── */
 const giant = $(".giant");
@@ -426,9 +425,11 @@ const stickers = $$(".sticker", play);
   // ── autoplay ──
   const SPEED = 91; // px per second (1.3x of 70)
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let pos = 0, last = 0, holdUntil = 0, hovering = false, visible = false, mine = false;
+  let pos = 0, last = 0, holdUntil = 0, hovering = false, visible = false, mine = false, railFrame = 0;
   const hold = (ms = 2600) => { holdUntil = performance.now() + ms; };
   function tick(t) {
+    railFrame = 0;
+    if (!visible || document.hidden) { last = 0; return; }
     const dt = last ? Math.min(64, t - last) : 0; last = t;
     if (visible && !hovering && !down && t > holdUntil && !document.hidden) {
       pos += (SPEED * dt) / 1000;
@@ -436,12 +437,12 @@ const stickers = $$(".sticker", play);
       if (pos >= w) pos -= w;
       mine = true; rail.scrollLeft = pos;
     } else pos = rail.scrollLeft;
-    requestAnimationFrame(tick);
+    railFrame = requestAnimationFrame(tick);
   }
   rail.addEventListener("scroll", () => { if (mine) { mine = false; return; } wrap(); pos = rail.scrollLeft; }, { passive: true });
   if (!still) {
     new IntersectionObserver((es) => (visible = es[0].isIntersecting), { threshold: 0.2 }).observe(rail);
-    requestAnimationFrame(tick);
+    railFrame = requestAnimationFrame(tick);
   }
   rail.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
   rail.addEventListener("pointerleave", () => { hovering = false; hold(600); });
@@ -669,16 +670,18 @@ setInterval(tick, 15000);
    so the click is answered from cache instead of a fresh trip to the server. */
 (() => {
   const seen = new Set([location.pathname]);
+  const connection = navigator.connection;
+  const canWarm = () => !(connection && (connection.saveData || /2g|3g/.test(connection.effectiveType || "")));
   const warm = (href) => {
+    if (!canWarm()) return;
     let u; try { u = new URL(href, location.href); } catch (_) { return; }
     if (u.origin !== location.origin || /\.[a-z0-9]+$/i.test(u.pathname) || seen.has(u.pathname)) return;
     seen.add(u.pathname);
     fetch(u.pathname, { credentials: "same-origin", priority: "low" }).catch(() => {});
   };
-  const c = navigator.connection;
-  if (!(c && (c.saveData || /2g/.test(c.effectiveType || "")))) {
+  if (canWarm()) {
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1200));
-    const go = () => idle(() => document.querySelectorAll('nav a[href^="/"]').forEach((a) => warm(a.href)));
+    const go = () => setTimeout(() => idle(() => document.querySelectorAll('nav a[href^="/"]').forEach((a) => warm(a.href))), 1500);
     document.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
   }
   const intent = (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) warm(a.href); };

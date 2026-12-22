@@ -72,7 +72,8 @@
   const top = $("[data-to-top]");
   if (top) {
     const show = () => top.classList.toggle("is-shown", scrollY > innerHeight * 0.9);
-    addEventListener("scroll", show, { passive: true }); show();
+    let pending = false;
+    addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; show(); }); } }, { passive: true }); show();
     top.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
   }
 
@@ -287,16 +288,18 @@
    so the click is answered from cache instead of a fresh trip to the server. */
 (() => {
   const seen = new Set([location.pathname]);
+  const connection = navigator.connection;
+  const canWarm = () => !(connection && (connection.saveData || /2g|3g/.test(connection.effectiveType || "")));
   const warm = (href) => {
+    if (!canWarm()) return;
     let u; try { u = new URL(href, location.href); } catch (_) { return; }
     if (u.origin !== location.origin || /\.[a-z0-9]+$/i.test(u.pathname) || seen.has(u.pathname)) return;
     seen.add(u.pathname);
     fetch(u.pathname, { credentials: "same-origin", priority: "low" }).catch(() => {});
   };
-  const c = navigator.connection;
-  if (!(c && (c.saveData || /2g/.test(c.effectiveType || "")))) {
+  if (canWarm()) {
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1200));
-    const go = () => idle(() => document.querySelectorAll('nav a[href^="/"]').forEach((a) => warm(a.href)));
+    const go = () => setTimeout(() => idle(() => document.querySelectorAll('nav a[href^="/"]').forEach((a) => warm(a.href))), 1500);
     document.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
   }
   const intent = (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) warm(a.href); };

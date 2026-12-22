@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/(cursor|sound|about|script|loader|lanyard).js",
+      "source": "/(cursor|sound|about|script|loader|lanyard|case-toc).js",
       "headers": [
         {
           "key": "Cache-Control",
