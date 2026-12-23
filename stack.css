@@ -134,8 +134,8 @@ html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { opacity
 }
 /* navy section behind the stacks, with the site's 40px grid in white */
 html body #work::before {
-  background: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) -1px -1px / 40px 40px,
-    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px) -1px -1px / 40px 40px, #0c0e29;
+  background: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px, #0c0e29;
 }
 html body #work > :not(.cs-list) h2, html body #work > h2 { color: #fff; }
 html body #work .muted { color: rgba(255, 255, 255, .6); }
@@ -164,3 +164,51 @@ html body main .intro .display { font-size: calc(var(--h1) * 1.24); line-height:
 @media (max-width: 1000px) {
   html body main .intro .display { font-size: min(calc((100vw - 2 * var(--gutter, 16px) - 4px) / 10), 60px); line-height: 1.08; }
 }
+
+/* ───────── Home: Websites as tilted, framed cards in two staggered columns (2026-12-23) ─────────
+   Navy carries on from Selected work, so the two read as one zone. */
+#websites:not(.web-page) { position: relative; isolation: isolate; padding-bottom: calc(var(--sec-y) * 1.35); }
+#websites:not(.web-page)::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1;
+  background: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px, #0c0e29; }
+/* the grids meet on a whole tile at the join, so no double line shows */
+html body #work::before { background-position: left -1px bottom 0, left -1px bottom 0, 0 0; }
+#websites:not(.web-page)::before { background-position: left -1px top 0, left -1px top 0, 0 0; }
+html body #websites:not(.web-page) h2 { color: #fff; }
+html body #websites:not(.web-page) h2 .muted { color: rgba(255, 255, 255, .6); }
+html body #websites:not(.web-page) .section-note { color: rgba(255, 255, 255, .72); }
+.wt-grid { --drop: clamp(72px, 10vw, 150px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 48px); row-gap: clamp(48px, 6vw, 88px); padding: 16px 12px var(--drop); }
+.wt-card { display: block; padding: 14px; border-radius: 32px; background: #fff; color: var(--ink); text-decoration: none; rotate: -2deg; }
+.wt-card:nth-child(4n + 2), .wt-card:nth-child(4n + 3) { rotate: 1.5deg; }
+.wt-card:nth-child(even) { margin-top: var(--drop); margin-bottom: calc(-1 * var(--drop)); }
+/* reveal owns transform, so the tilt and lift use rotate and translate */
+html body .wt-card { transition: rotate .6s var(--spring), translate .6s var(--spring), opacity .7s ease var(--delay, 0s), transform 1s cubic-bezier(.22, 1, .36, 1) var(--delay, 0s); }
+@media (hover: hover) { html body .wt-card:hover { rotate: 0deg; translate: 0 -10px; } .wt-card:hover .wt-go { background: var(--brand); } }
+.wt-card:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; rotate: 0deg; }
+.wt-shot { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 22px; background: #1b1c22; }
+.wt-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wt-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 12px 12px; }
+.wt-text { min-width: 0; }
+/* same label as the case study cards: dot, Poppins 14/20, soft ink */
+.wt-kind { display: flex; align-items: center; gap: 8px; font-family: var(--body); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .01em; color: inherit; opacity: .72; }
+.wt-kind::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+@media (max-width: 600px) { .wt-kind { font-size: 12px; line-height: 16px; } }
+.wt-name { display: block; margin-top: 4px; font-family: "Poppins", system-ui, sans-serif; font-weight: 600; font-size: 28px; line-height: 36px; letter-spacing: -.025em; }
+.wt-go { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 20px; border-radius: 999px; background: #0c0e29; color: #fff; font-family: var(--body); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; transition: background .3s; }
+@media (max-width: 1000px) {
+  .wt-card { padding: 10px; border-radius: 26px; } .wt-shot { border-radius: 18px; }
+  .wt-meta { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 8px 8px; }
+  .wt-name { font-size: 24px; line-height: 32px; }
+}
+@media (max-width: 640px) {
+  .wt-grid { grid-template-columns: 1fr; row-gap: 40px; padding: 8px 4px 0; }
+  .wt-card:nth-child(even) { margin-block: 0; }
+  .wt-name { font-size: 20px; line-height: 28px; }
+  /* phones: no button, the whole card is the link */
+  .wt-go { display: none; }
+  .wt-meta { padding-bottom: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) { .wt-shot img { animation: mo-ease-back linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; } }
+}
+@media (prefers-reduced-motion: reduce) { html body .wt-card { transition: none; } html body .wt-card:hover { translate: none; } }

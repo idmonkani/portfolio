@@ -29,7 +29,7 @@
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="/style.css?v=129" />
-  <link rel="stylesheet" href="/stack.css?v=18" />
+  <link rel="stylesheet" href="/stack.css?v=22" />
   <!-- above-the-fold images: ID photo + the stickers this screen size shows -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-6c8e8a29.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-bd51d639.woff2" crossorigin />
@@ -91,7 +91,6 @@
       <a href="#home" class="is-active">Home</a>
       <a href="/about">About</a>
       <a href="/work">Work</a>
-      <a href="/websites">Websites</a>
     </nav>
     <a class="contact-btn" href="#contact" data-contact aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Contact</span></a>
   <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Sound off — turn on" title="Sound">
@@ -212,7 +211,6 @@
           </div>
         </a>
       </div>
-      <div class="cs-more reveal"><a class="pill cs-all" href="/work">See all 9 case studies <span class="arr">→</span></a></div>
     </section>
 
     <!-- ───────── Websites (Framer builds) ───────── -->
@@ -221,27 +219,24 @@
         <h2 class="display reveal">Websites, <span class="muted serif">live on the web.</span></h2>
         <p class="section-note reveal">Framer sites I designed and built end to end. Open one and click around.</p>
       </div>
-      <div class="web-grid">
-        <a class="web-card reveal" href="https://wealthsync.framer.website/" target="_blank" rel="noopener">
-          <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span class="web-url mono">wealthsync.framer.website</span></span>
-          <span class="web-shot"><img src="/img/sites/wealthsync-t640-1b45d954.webp" srcset="/img/sites/wealthsync-t640-1b45d954.webp 640w, /img/sites/wealthsync-t960-fa4164c6.webp 960w, /img/sites/wealthsync-t1280-f62764d7.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 400px" width="640" height="744" loading="lazy" decoding="async" alt="Wealthsync website shown on a laptop" /></span>
-          <span class="web-tag mono t-lime">Fintech</span>
-          <span class="web-meta"><span><b class="web-name">Wealthsync</b><span class="web-kind">Fintech landing page</span></span><span class="web-go" aria-hidden="true">↗</span></span>
+      <div class="wt-grid">
+        <a class="wt-card reveal" href="https://wealthsync.framer.website/" target="_blank" rel="noopener">
+          <span class="wt-shot"><img src="/img/sites/wealthsync-t640-1b45d954.webp" srcset="/img/sites/wealthsync-t640-1b45d954.webp 640w, /img/sites/wealthsync-t960-fa4164c6.webp 960w, /img/sites/wealthsync-t1280-f62764d7.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1280px) 46vw, 570px" width="640" height="744" loading="lazy" decoding="async" alt="Wealthsync website shown on a laptop" /></span>
+          <span class="wt-meta"><span class="wt-text"><span class="wt-kind">Fintech landing page</span><b class="wt-name">Wealthsync</b></span><span class="wt-go">Visit site <span class="arr arr-ne" aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="web-card reveal" href="https://socialai-template.framer.website/" target="_blank" rel="noopener" style="--delay:0.06s">
-          <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span class="web-url mono">socialai-template.framer.website</span></span>
-          <span class="web-shot"><img src="/img/sites/socialai-t640-c17a49a0.webp" srcset="/img/sites/socialai-t640-c17a49a0.webp 640w, /img/sites/socialai-t960-d8a0f613.webp 960w, /img/sites/socialai-t1280-eb55904a.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 400px" width="640" height="744" loading="lazy" decoding="async" alt="SocialAI 2.0 website shown on a laptop" /></span>
-          <span class="web-tag mono t-pink">SaaS · AI</span>
-          <span class="web-meta"><span><b class="web-name">SocialAI 2.0</b><span class="web-kind">SaaS AI, full website</span></span><span class="web-go" aria-hidden="true">↗</span></span>
+        <a class="wt-card reveal" href="https://socialai-template.framer.website/" target="_blank" rel="noopener" style="--delay:0.08s">
+          <span class="wt-shot"><img src="/img/sites/socialai-t640-c17a49a0.webp" srcset="/img/sites/socialai-t640-c17a49a0.webp 640w, /img/sites/socialai-t960-d8a0f613.webp 960w, /img/sites/socialai-t1280-eb55904a.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1280px) 46vw, 570px" width="640" height="744" loading="lazy" decoding="async" alt="SocialAI 2.0 website shown on a laptop" /></span>
+          <span class="wt-meta"><span class="wt-text"><span class="wt-kind">SaaS AI, full website</span><b class="wt-name">SocialAI 2.0</b></span><span class="wt-go">Visit site <span class="arr arr-ne" aria-hidden="true">↗</span></span></span>
         </a>
-        <a class="web-card reveal" href="https://wolfer2.framer.website/" target="_blank" rel="noopener" style="--delay:0.12s">
-          <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span class="web-url mono">wolfer2.framer.website</span></span>
-          <span class="web-shot"><img src="/img/sites/wolfer-dark-t640-50123de4.webp" srcset="/img/sites/wolfer-dark-t640-50123de4.webp 640w, /img/sites/wolfer-dark-t960-e562723e.webp 960w, /img/sites/wolfer-dark-t1280-1d58887b.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 400px" width="640" height="744" loading="lazy" decoding="async" alt="Wolfer Dark website shown on a laptop" /></span>
-          <span class="web-tag mono t-blue">Agency</span>
-          <span class="web-meta"><span><b class="web-name">Wolfer Dark</b><span class="web-kind">Agency landing page</span></span><span class="web-go" aria-hidden="true">↗</span></span>
+        <a class="wt-card reveal" href="https://wolfer2.framer.website/" target="_blank" rel="noopener">
+          <span class="wt-shot"><img src="/img/sites/wolfer-dark-t640-50123de4.webp" srcset="/img/sites/wolfer-dark-t640-50123de4.webp 640w, /img/sites/wolfer-dark-t960-e562723e.webp 960w, /img/sites/wolfer-dark-t1280-1d58887b.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1280px) 46vw, 570px" width="640" height="744" loading="lazy" decoding="async" alt="Wolfer Dark website shown on a laptop" /></span>
+          <span class="wt-meta"><span class="wt-text"><span class="wt-kind">Agency landing page</span><b class="wt-name">Wolfer Dark</b></span><span class="wt-go">Visit site <span class="arr arr-ne" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="wt-card reveal" href="https://weekendstartup.framer.website/" target="_blank" rel="noopener" style="--delay:0.08s">
+          <span class="wt-shot"><img src="/img/sites/weekend-t640-adf6c631.webp" srcset="/img/sites/weekend-t640-adf6c631.webp 640w, /img/sites/weekend-t960-4c14a17e.webp 960w, /img/sites/weekend-t1280-2566d02c.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1280px) 46vw, 570px" width="640" height="744" loading="lazy" decoding="async" alt="Weekend Startup website shown on a laptop" /></span>
+          <span class="wt-meta"><span class="wt-text"><span class="wt-kind">Course-selling landing page</span><b class="wt-name">Weekend Startup</b></span><span class="wt-go">Visit site <span class="arr arr-ne" aria-hidden="true">↗</span></span></span>
         </a>
       </div>
-      <div class="cs-more reveal"><a class="pill cs-all" href="/websites">See all 5 websites <span class="arr">→</span></a></div>
     </section>
 
     <!-- ───────── Play (draggable stickers) ───────── -->
