@@ -36,10 +36,10 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 }
 
 /* ── Hero ── */
-.sc-hero { position: relative; overflow: hidden; padding: calc(var(--sec-y) + var(--s-6)) var(--gutter) 0; color: #fff; text-align: center; background: #2f8ffa url("/img/cx/hero-bg-72f3f981-1600.webp") center top / cover no-repeat; }
+.sc-hero { position: relative; overflow: hidden; padding: calc(var(--hero-y) + var(--s-6)) var(--gutter) 0; color: #fff; text-align: center; background: #2f8ffa url("/img/cx/hero-bg-72f3f981-1600.webp") center top / cover no-repeat; }
 .sc-kicker { display: inline-flex; align-items: center; margin: 0 auto clamp(1rem, .5833rem + 1.852vw, 2.25rem); padding: clamp(.25rem, .125rem + .556vw, .625rem) clamp(.625rem, .4167rem + .926vw, 1.25rem); border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .18); color: #fff; font-family: var(--body); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .sc-hero-h { max-width: 1040px; margin: 0 auto; color: #fff; }
-.sc-result { max-width: var(--measure); margin: var(--s-4) auto 0; color: rgba(255, 255, 255, .95); text-shadow: 0 1px 14px rgba(15, 50, 150, .35); text-wrap: balance; }
+.sc-result { max-width: 860px; margin: var(--s-4) auto 0; color: rgba(255, 255, 255, .95); text-shadow: 0 1px 14px rgba(15, 50, 150, .35); }
 .sc-hero-mock { display: block; width: min(1152px, 100%); height: auto; margin: var(--block) auto 0; }
 @media (max-width: 899px) {
   /* deeper blue behind the words, clouds kept low and to the side */
@@ -72,21 +72,20 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 .sc-sub { margin: 0 0 var(--s-4); font-family: var(--body); font-weight: 600; color: var(--ink); }
 .sc-t { margin: 0; font-family: var(--body); font-weight: 600; letter-spacing: 0; color: var(--ink); }
 .sc-t .hl { font-style: normal; color: var(--brand); }
-.sc-lead { max-width: var(--measure); margin: var(--s-4) 0 0; color: var(--sc-soft); text-wrap: balance; }
-.sc-p { max-width: var(--measure); margin: 0; color: var(--sc-soft); text-wrap: balance; }
+.sc-lead { margin: var(--s-4) 0 0; color: var(--sc-soft); }
+.sc-p { margin: 0; color: var(--sc-soft); }
 .sc-lead + .sc-lead, .sc-p + .sc-p { margin-top: var(--s-4); }
 .sc-t + .sc-p, .sc-t + .sc-lead { margin-top: var(--s-2); }
-.sc-src { max-width: var(--measure); margin: var(--s-4) 0 0; color: var(--sc-soft); }
+.sc-src { margin: var(--s-4) 0 0; color: var(--sc-soft); }
 .sc-statement { margin: 0; font-family: var(--body); font-weight: 500; }
-.sc-callout { margin: 0; padding: var(--gap) max(var(--cs-pad), 100% - 60ch) var(--gap) var(--cs-pad); border-radius: 0 var(--cs-r-in) var(--cs-r-in) 0; background: var(--sc-tint); color: var(--sc-blue); font-weight: 500; box-shadow: inset 4px 0 0 var(--sc-blue); }
+.sc-callout { margin: 0; padding: var(--gap) var(--cs-pad); border-radius: 0 var(--cs-r-in) var(--cs-r-in) 0; background: var(--sc-tint); color: var(--sc-blue); font-weight: 500; box-shadow: inset 4px 0 0 var(--sc-blue); }
 .sc-over { display: grid; gap: var(--block); }
 .sc-body { margin-top: var(--block); }
 .sc-body > * + * { margin-top: var(--block); }
 .sc-body > .sc-statement + * { margin-top: var(--gap); }
 .sc-label + * { margin-top: 0; }
 .sc-t, .sc-sub { text-wrap: pretty; }
-.sc-callout, .sc-card p, .sc-note p, .sc-ins p, .sc-grid p { text-wrap: balance; }   /* short text never ends on a stranded word */
-.sc-over p { text-wrap: pretty; }   /* browsers only balance up to six lines */
+.sc p, .sc li, .sc figcaption { text-wrap: wrap; }   /* text fills its container before it breaks */
 @media (max-width: 599px) { .sc-h, .sc-h3 { text-wrap: pretty; } }   /* phone headings fill the line */
 @media (min-width: 900px) { .sc-over { grid-template-columns: 1fr 1fr; } }
 /* beside the contents rail the text starts at 272px, until the page is wide enough to centre */
@@ -223,7 +222,7 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 .sc-ins-top { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--gap); background: linear-gradient(160deg, #4d66ff, var(--brand)); color: #fff; }
 .sc-ins-top img { display: block; width: clamp(2.5rem, 2rem + 2.222vw, 4rem); height: auto; aspect-ratio: 1; }
 .sc-ins-top b { font-family: var(--display); font-weight: 600; letter-spacing: .02em; }
-.sc-ins p { flex: 1; max-width: var(--measure); margin: 0; padding: var(--gap); color: rgba(0, 0, 0, .8); }
+.sc-ins p { flex: 1; margin: 0; padding: var(--gap); color: rgba(0, 0, 0, .8); }
 .sc-ins p b { display: block; margin-bottom: var(--s-2); font-weight: 600; color: var(--ink); }
 @media (min-width: 600px) {
   .sc-insights { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: var(--cs-pad); border: 1px solid rgba(31, 61, 255, .12); border-radius: var(--cs-r); background: #f7f8ff; }
@@ -241,7 +240,7 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 .sc-brief { padding: clamp(1.5rem, .8333rem + 2.963vw, 3.5rem) var(--cs-pad); border: 1px solid rgba(31, 61, 255, .12); border-radius: var(--cs-r); background: #fff; text-align: center; box-shadow: 5px 5px 0 0 var(--brand); }
 .sc-brief span { display: block; margin-bottom: var(--s-3); color: var(--sc-soft); }
 .sc-brief q { display: block; max-width: 880px; margin: 0 auto; font-family: var(--display); font-weight: 500; letter-spacing: -.015em; color: var(--sc-blue); quotes: "“" "”"; text-wrap: balance; }
-.sc-brief-was { max-width: var(--measure); margin: 0 auto var(--gap); color: rgba(20, 20, 20, .5); text-wrap: balance; }
+.sc-brief-was { margin: 0 0 var(--gap); color: rgba(20, 20, 20, .5); }
 .sc-brief-was s { text-decoration-color: rgba(20, 20, 20, .4); }
 
 /* ── Roles: two columns as soon as each card has 320px ── */
@@ -263,11 +262,9 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 .sc-dec > .sc-tag { justify-self: start; margin-bottom: var(--s-3); }
 .sc-dec > .sc-callout { margin-top: var(--gap); }
 @media (min-width: 900px) {
-  /* title on the left, reason beside it, evidence below */
+  /* title, then the reason at full width, then evidence; two callouts sit side by side */
   .sc-dec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
   .sc-dec > * { grid-column: 1 / -1; }
-  .sc-dec > .sc-h3 { grid-column: 1; }
-  .sc-dec > .sc-lead { grid-column: 2; margin-top: 0; }
   .sc-dec > .sc-callout:has(+ .sc-callout) { grid-column: 1; }
   .sc-dec > .sc-callout + .sc-callout { grid-column: 2; }
 }
@@ -276,7 +273,7 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 .sc-ba { display: grid; gap: var(--gap); margin-top: var(--gap); }
 .sc-ba .after .sc-t { color: var(--sc-blue); }
 .sc-how ul, .sc-how ol { margin: 0; padding: 0; list-style: none; }
-.sc-how-note { max-width: var(--measure); margin: var(--gap) 0 0; color: var(--sc-soft); }
+.sc-how-note { margin: var(--gap) 0 0; color: var(--sc-soft); }
 .sc-q-flow, .sc-ai-cols, .sc-tiles { display: grid; gap: var(--cs-gap); }
 .sc-q-step, .sc-ai-col, .sc-tiles li { padding: var(--gap); border-radius: var(--cs-r-in); background: var(--sc-alt); }
 .sc-q-k { display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sc-soft); }
@@ -314,7 +311,7 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 .sc-im-from { margin-top: auto; padding-top: var(--gap); }
 .sc-im-from::before { content: ""; display: block; height: 1px; margin-bottom: var(--gap); background: rgba(37, 56, 234, .1); }
 .sc-im-from small { display: block; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
-.sc-im-from p { max-width: var(--measure); margin: var(--s-1) 0 var(--s-3); color: var(--ink); }
+.sc-im-from p { margin: var(--s-1) 0 var(--s-3); color: var(--ink); }
 .sc-im-fix::before { content: "Fix · "; opacity: .7; }
 @media (min-width: 600px) { .sc-ims { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 600px) and (max-width: 1199px) { .sc-im-from p { min-height: calc(3 * 1.45em); } }   /* dividers line up across a row */
@@ -366,16 +363,18 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 }
 
 /* ── Type sizes: the only place these are set ── */
-/* case studies are long, so phones start smaller and reach the shared sizes by 900px */
-.sc {
-  --t-lead:  clamp(.875rem, min(.732rem + .588vw, .9583rem + .185vw), 1.125rem);   /* 14 → 18 */
-  --t-h4:    clamp(1rem, min(.809rem + .784vw, 1.0417rem + .37vw), 1.375rem);      /* 16 → 22 */
-  --t-quote: clamp(1rem, min(.67rem + 1.36vw, .9167rem + .926vw), 1.75rem);        /* 16 → 28  design brief, pull quotes */
-  --t-body:  clamp(.875rem, .779rem + .392vw, 1rem);                               /* 14 → 16 */
-  --t-small: clamp(.8125rem, .7645rem + .196vw, .875rem);                          /* 13 → 14  descriptions */
-  --t-cap:   clamp(.75rem, .654rem + .392vw, .875rem);                             /* 12 → 14  labels, chips, captions */
+/* case studies are long, so their text runs smaller than the rest of the site; the next project card keeps its Home sizes */
+.sc > :not(.sc-next-sec), .sc-next-h {
+  --t-title: clamp(1.875rem, 1.463rem + 1.847vw, 3.125rem);   /* 30 → 50 */
+  --t-h2:    clamp(1.75rem, 1.463rem + 1.291vw, 2.625rem);    /* 28 → 42 */
+  --t-case:  clamp(1.5rem, 1.13rem + 1.661vw, 2.625rem);      /* 24 → 42 */
+  --t-h3:    clamp(1.25rem, .963rem + 1.291vw, 2.125rem);     /* 20 → 34 */
+  --t-mid:   clamp(1.125rem, .963rem + .735vw, 1.625rem);     /* 18 → 26 */
+  --t-quote: clamp(1rem, .768rem + .952vw, 1.625rem);         /* 16 → 26  design brief, pull quotes */
+  --t-h4:    clamp(1rem, .907rem + .381vw, 1.25rem);          /* 16 → 20 */
+  --t-lead:  clamp(.875rem, .829rem + .19vw, 1rem);           /* 14 → 16 */
+  --t-body: .875rem;  --t-small: .8125rem;  --t-cap: .75rem;  /* 14, 13, 12 */
 }
-.sc-next-sec { --t-small: .875rem; }   /* the next project card keeps its Home size */
 .sc-hero-h { font-size: var(--t-case); line-height: 1.2; }
 .sc-im-n { font-size: var(--t-title); line-height: 1.1; }
 .sc-h { font-size: var(--t-h3); line-height: 1.2; }

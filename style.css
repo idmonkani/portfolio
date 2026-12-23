@@ -347,7 +347,8 @@
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px;  --s-4: 16px;
   --s-5: 24px; --s-6: 32px; --s-7: 48px;  --s-8: 64px;
   /* Spacing between things: scales with the screen */
-  --sec-y:    clamp(3.5rem, 2.6667rem + 3.704vw, 6rem);        /* 56 → 96  top and bottom of a section */
+  --sec-y:    clamp(4.75rem, 3.6667rem + 4.815vw, 8rem);       /* 76 → 128  top and bottom of a section */
+  --hero-y:   clamp(3.5rem, 2.6667rem + 3.704vw, 6rem);        /* 56 → 96  above a page title */
   --block:    clamp(1.5rem, 1rem + 2.222vw, 3rem);             /* 24 → 48  heading to content */
   --gap:      clamp(1rem, 0.8333rem + 0.741vw, 1.5rem);        /* 16 → 24  between cards */
   --card-pad: clamp(1rem, 0.3333rem + 2.963vw, 3rem);          /* 16 → 48  large cards */

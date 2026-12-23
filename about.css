@@ -609,7 +609,7 @@ html body .header .sound { background: #fff; opacity: 1; }
 
 /* ───────── Spacing ───────── */
 /* the fixed menu needs 54px on top of the normal section padding */
-.ab-hero { margin: 0 auto; padding: calc(var(--sec-y) + 54px) var(--gutter) 0; }
+.ab-hero { margin: 0 auto; padding: calc(var(--hero-y) + 54px) var(--gutter) 0; }
 .ab-hero.wk-hero { padding-bottom: var(--block); }
 .ab-title { margin-top: var(--s-4); }
 .ab-intro { gap: var(--block) var(--s-8); margin-top: var(--block); padding: var(--sec-y) 0; }
