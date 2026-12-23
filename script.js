@@ -28,7 +28,6 @@ $$("[data-linkedin]").forEach((el) => (el.href = CONFIG.linkedin));
 $$("[data-resume]").forEach((el) => (el.href = CONFIG.resume));
 $("[data-city]").textContent = CONFIG.city;
 $("[data-year]").textContent = new Date().getFullYear();
-document.title = CONFIG.name + " · Product Designer & Builder";
 
 /* ── Giant footer name: split into letters that hop on hover ── */
 const giant = $(".giant");
