@@ -29,7 +29,7 @@
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="/style.css?v=149" />
-  <link rel="stylesheet" href="/cx.css?v=149" />
+  <link rel="stylesheet" href="/cx.css?v=150" />
   <link rel="stylesheet" href="/stack.css?v=29" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -66,7 +66,7 @@
       .cm-fh-call p::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #8fdccb; vertical-align: 1px; }
     }
     @media (min-width: 900px) {
-      .cm-fh-card { padding: 20px; border-radius: var(--cs-r); }
+      .cm-fh-card { padding: 20px; border-radius: clamp(1rem, .9167rem + .37vw, 1.25rem); }
       .cm-fh-in { left: max(3%, calc(50% - 540px)); top: 168px; width: 260px; }
       .cm-fh-stat { left: max(6%, calc(50% - 440px)); top: 372px; width: 200px; }
       .cm-fh-out { right: max(4%, calc(50% - 520px)); top: 336px; width: 220px; }
@@ -76,7 +76,7 @@
       .cm-fh-card ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
       .cm-fh-card li { display: flex; align-items: center; gap: 12px; font-size: var(--t-ui); line-height: 1.45; font-weight: 500; }
       .cm-fh-card li svg { flex: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: rgba(78, 195, 176, .2); color: #8fdccb; }
-      .cm-fh-call { left: calc(50% + var(--pw) * .625); top: calc(72px + var(--pw) * .175); width: 220px; padding: 16px 20px; border-radius: var(--cs-r); }
+      .cm-fh-call { left: calc(50% + var(--pw) * .625); top: calc(72px + var(--pw) * .175); width: 220px; padding: 16px 20px; border-radius: clamp(1rem, .9167rem + .37vw, 1.25rem); }
       .cm-fh-call p { margin-top: 4px; }
       .cm-fh-call::before { content: ""; position: absolute; right: 100%; top: 50%; width: calc(var(--pw) * .35); height: 1px; background: linear-gradient(90deg, #8fdccb, rgba(143, 220, 203, .2)); }
       .cm-fh-call::after { content: ""; position: absolute; right: calc(100% + var(--pw) * .35 - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #8fdccb; }
@@ -93,7 +93,7 @@
     @keyframes cm-shimmer { 0% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
     /* ── AI marks, in Sybil colours ── */
     .cm-ai, .cm-who.ai { border: 1px solid rgba(255, 255, 255, .12); background: linear-gradient(110deg, #1c2a52 0%, #1d3440 30%, #2b6b63 50%, #1d3440 70%, #1c2a52 100%) 0 0 / 300% 100%; color: #fff; font-weight: 600; animation: cm-ping 3.2s ease-in-out infinite; }
-    .cm-ai { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; font-size: var(--t-label); line-height: 1.35; letter-spacing: .02em; white-space: nowrap; }
+    .cm-ai { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; font-size: var(--t-label); line-height: 1.35; letter-spacing: .02em; white-space: nowrap; }
     .cm-ai::before, .cm-who.ai::before { content: ""; flex: none; width: 10px; height: 16px; background: url("/img/comms/sybil-mark-90cd55cd.webp") center / contain no-repeat; }
     @keyframes cm-ping { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
     .cm-key { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-4) 0 0; font-size: var(--t-ui); line-height: 1.45; color: var(--sc-soft); }
@@ -110,7 +110,7 @@
     .cm-jd { display: flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
     .cm-jd i { flex: none; box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.3); background: #fff; font-size: 0; }
     .cm-journey .is-win i { border-color: var(--brand); background: var(--brand); }
-    .cm-jc { flex: 1; margin-top: var(--s-3); padding: var(--gap); border-radius: var(--cs-r); background: #fff; }
+    .cm-jc { flex: 1; margin-top: var(--s-3); padding: var(--gap); background: #fff; }
     .cm-jc h3, .cm-proc h4 { margin: 0; font-size: var(--t-body); line-height: 1.5; font-weight: 600; }
     .cm-jc p, .cm-proc p { margin: var(--s-1) 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--sc-soft); }
     @media (max-width: 599px) {
@@ -126,7 +126,7 @@
     @media (min-width: 1200px) { .cm-journey { grid-template-columns: repeat(6, minmax(0, 1fr)); } .cm-jc { padding: var(--s-4); } }
     /* ── Four steps ── */
     .cm-proc { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--cs-gap); }
-    .cm-proc li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s-3); align-content: start; padding: var(--gap); border-radius: var(--cs-r); background: #fff; }
+    .cm-proc li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s-3); align-content: start; padding: var(--gap); background: #fff; }
     .cm-pn-n { grid-row: 1 / 3; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sc-tint); color: var(--brand); font-size: var(--t-label); line-height: 1.35; font-weight: 600; }
     .cm-proc p { grid-column: 2; }
     @media (min-width: 600px) { .cm-proc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -137,7 +137,7 @@
     }
     /* ── Boards of screens: a swipe row until every phone fits, then a grid. Rows line up through subgrid ── */
     :where(.cm-board) { margin: 0; }
-    .cm-board { padding: var(--cs-pad); border-radius: var(--cs-r); background: var(--sc-alt); }
+    .cm-board { padding: var(--cs-pad); background: var(--sc-alt); }
     .alt .cm-board { background: #fff; }
     .cm-board-h { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--gap); padding-bottom: var(--s-4); border-bottom: 1px solid rgba(0,0,0,.08); }
     .cm-board-t { margin: 0; font-size: var(--t-h4); line-height: 1.3; font-weight: 600; color: var(--ink); }
@@ -166,13 +166,13 @@
     }
     /* ── Failures, reasons ── */
     .cm-fails { display: grid; gap: var(--gap); }
-    .cm-fail { display: flex; flex-direction: column; padding: var(--cs-pad); border-radius: var(--cs-r); background: #fff; }
+    .cm-fail { display: flex; flex-direction: column; padding: var(--cs-pad); background: #fff; }
     .cm-fn { margin-bottom: var(--s-2); color: var(--brand); }
     .cm-fail h3 { margin: 0; font-size: var(--t-h4); line-height: 1.3; font-weight: 600; }
     .cm-fail p { margin: var(--s-2) 0 var(--s-4); font-size: var(--t-body); line-height: 1.6; color: var(--sc-soft); }
     .cm-fail p b { font-weight: 600; color: var(--ink); }
     .cm-fail .cm-cost { max-width: none; margin: auto 0 0; padding-top: var(--s-4); border-top: 1px solid rgba(0,0,0,.08); font-size: var(--t-small); line-height: 1.45; color: var(--ink); }
-    .cm-why { display: grid; gap: var(--s-3) var(--block); padding: var(--cs-pad); border-radius: var(--cs-r); background: var(--sc-alt); }
+    .cm-why { display: grid; gap: var(--s-3) var(--block); padding: var(--cs-pad); background: var(--sc-alt); }
     .alt .cm-why { background: #fff; }
     .cm-why > span { display: flex; align-items: center; gap: var(--s-2); color: var(--brand); }
     .cm-why > span::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
@@ -187,7 +187,7 @@
       .cm-why-out { grid-column: 2; }
     }
     /* ── Sybil takeover ── */
-    .cm-sybil { display: grid; gap: var(--block); align-items: center; padding: clamp(1.5rem, .8333rem + 2.963vw, 3.5rem); border-radius: var(--cs-r); color: #fff;
+    .cm-sybil { display: grid; gap: var(--block); align-items: center; padding: clamp(1.5rem, .8333rem + 2.963vw, 3.5rem); color: #fff;
       background: radial-gradient(70% 80% at 90% 10%, rgba(36, 71, 158, .5) 0%, rgba(36, 71, 158, 0) 70%), radial-gradient(60% 60% at 70% 100%, rgba(78, 195, 176, .18) 0%, rgba(78, 195, 176, 0) 70%), #0c0f11; }
     .cm-sybil h3 { margin: var(--gap) 0 var(--s-3); font-size: var(--t-h3); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
     .cm-sybil h3 .serif { color: #8fdccb; }
@@ -203,12 +203,12 @@
     .cm-sybil-v2 figcaption { color: #8fdccb; }
     @media (min-width: 600px) { .cm-sybil { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     /* ── Who leads: step, owner, what they do ── */
-    .cm-split { list-style: none; margin: 0; padding: 0 var(--cs-pad); border-radius: var(--cs-r); background: var(--sc-alt); }
+    .cm-split { list-style: none; margin: 0; padding: 0 var(--cs-pad); background: var(--sc-alt); }
     .cm-row { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--gap); align-items: center; padding: var(--s-4) 0; }
     .cm-row + .cm-row { border-top: 1px solid rgba(0,0,0,.08); }
     .cm-row > .cm-step { font-size: var(--t-body); line-height: 1.5; font-weight: 600; }
     .cm-how { grid-column: 1 / -1; font-size: var(--t-small); line-height: 1.45; color: #4a4a4a; }
-    .cm-who { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(0,0,0,.06); color: #3a3a3a; font-size: var(--t-label); line-height: 1.35; font-weight: 500; white-space: nowrap; }
+    .cm-who { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: rgba(0,0,0,.06); color: #3a3a3a; font-size: var(--t-label); line-height: 1.35; font-weight: 500; white-space: nowrap; }
     .cm-who.hu { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); color: var(--ink); }
     @media (min-width: 900px) { .cm-row { grid-template-columns: 1fr 120px 2fr; } .cm-how { grid-column: auto; } }
     .cm-attr { margin: var(--s-3) 0 0; font-size: var(--t-ui); line-height: 1.45; color: var(--sc-soft); }
