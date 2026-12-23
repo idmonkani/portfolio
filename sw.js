@@ -50,7 +50,8 @@ async function errorPage(state) {
   const cached = await caches.match(PAGE);
   if (!cached) return Response.error();
   const html = (await cached.text()).replace('data-state="404"', 'data-state="' + state + '"');
-  return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  // 503, never 200: a page prefetched during a network blip would otherwise be kept as good and shown on the next click
+  return new Response(html, { status: 503, statusText: "Service Unavailable", headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
 async function navigate(request, preload) {

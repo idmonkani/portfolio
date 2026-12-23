@@ -25,8 +25,8 @@
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
   <link rel="preload" as="image" href="/img/about/ph-me-f5114dd4.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/style.css?v=129" />
-  <link rel="stylesheet" href="/about.css?v=55" />
+  <link rel="stylesheet" href="/style.css?v=132" />
+  <link rel="stylesheet" href="/about.css?v=56" />
   <link rel="stylesheet" href="tools.css?v=3" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="logos.css?v=3" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="photos.css?v=8" media="print" onload="this.media='all'" />
@@ -311,7 +311,7 @@
   <script src="/about.js?v=27" defer></script>
   <script src="/motion.js?v=1" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}]}, "eagerness": "eager"}]}
   </script>
 </body>
 </html>

@@ -49,6 +49,7 @@
 
   const wide = matchMedia("(min-width: 1200px)");
   const footer = document.querySelector("footer.contact, #contact");
+  const nextSec = document.querySelector(".sc-next-sec"); // navy: the index leaves before it
   const firstWrap = secs[0].querySelector(".sc-wrap") || secs[0];
   let cur = -1, ticking = false;
 
@@ -68,14 +69,14 @@
     const startTop = firstWrap.getBoundingClientRect().top;
     if (wide.matches) {
       /* sit in line with the first chapter, stick below the top bar, leave with the end of the case study */
-      const endBottom = main.getBoundingClientRect().bottom - 96;
+      const endBottom = nextSec ? nextSec.getBoundingClientRect().top - 48 : main.getBoundingClientRect().bottom - 96;
       const top = Math.min(Math.max(104, startTop), endBottom - nav.offsetHeight);
       nav.style.top = Math.round(top) + "px";
       nav.classList.add("is-on");
     } else {
       nav.style.top = "";
       const started = startTop < vh * 0.9;
-      const ended = footer && footer.getBoundingClientRect().top < vh;
+      const end = nextSec || footer, ended = end && end.getBoundingClientRect().top < vh;
       nav.classList.toggle("is-on", started && !ended);
       if (!started || ended) close();
     }

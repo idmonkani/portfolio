@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=129" />
+  <link rel="stylesheet" href="/style.css?v=132" />
   <style>
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
     body { background: #fff; }
@@ -107,7 +107,7 @@
       <a href="/about">About</a>
       <a href="/work" class="is-active">Work</a>
       <i class="sep" aria-hidden="true"></i>
-      <a href="/pet" class="nx" aria-label="Next: Pet Emergency"><span class="label">Next: Pet Emergency</span> <span class="arr">→</span></a>
+      <a href="/pet" class="nx" aria-label="Next: Pet Emergency"><span class="nx-k">Next</span><b class="nx-n">Pet Emergency</b><span class="arr">→</span></a>
     </nav>
   </header>
   <main class="case-frame">
@@ -158,7 +158,7 @@
   </script>
   <script src="/about.js?v=27" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"source": "list", "urls": ["/"], "eagerness": "moderate"}, {"source": "list", "urls": ["/work", "/about"], "eagerness": "immediate"}, {"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/"}}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/index*"}}]}, "eagerness": "moderate"}], "prefetch": [{"source": "list", "urls": ["/"], "eagerness": "immediate"}, {"where": {"href_matches": "/*"}, "eagerness": "eager"}]}
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}]}, "eagerness": "eager"}]}
   </script>
 </body>
 </html>

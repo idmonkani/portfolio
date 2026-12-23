@@ -26,8 +26,9 @@
   <link rel="preload" as="image" href="/img/alfred/hero-bg-d8e3b356-2160.webp" imagesrcset="/img/alfred/hero-bg-d8e3b356-1440.webp 1440w, /img/alfred/hero-bg-d8e3b356-2160.webp 2160w, /img/alfred/hero-bg-d8e3b356-2880.webp 2880w" imagesizes="100vw" media="(min-width: 601px)" />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=129" />
+  <link rel="stylesheet" href="/style.css?v=132" />
   <link rel="stylesheet" href="/cx.css?v=140" />
+  <link rel="stylesheet" href="/stack.css?v=24" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
@@ -191,7 +192,7 @@
       <a href="/about">About</a>
       <a href="/work" class="is-active">Work</a>
       <i class="sep" aria-hidden="true"></i>
-      <a href="/comms" class="nx" aria-label="Next: Comms"><span class="label">Next: Comms</span> <span class="arr">→</span></a>
+      <a href="/comms" class="nx" aria-label="Next: Comms"><span class="nx-k">Next</span><b class="nx-n">Comms</b><span class="arr">→</span></a>
     </nav>
   </header>
 
@@ -401,17 +402,22 @@
     <section class="sc-sec sc-next-sec" aria-labelledby="next-title">
       <div class="sc-wrap">
         <h2 id="next-title" class="sc-next-h">Next project</h2>
-        <a class="cs-card cs-comms" href="/comms">
-          <div class="cs-media">
-            <img decoding="async" class="cs-cover" src="/img/work/cover-comms-82fa38c3-800.webp" srcset="/img/work/cover-comms-82fa38c3-640.webp 640w, /img/work/cover-comms-82fa38c3-800.webp 800w, /img/work/cover-comms-82fa38c3-1200.webp 1200w, /img/work/cover-comms-82fa38c3-1600.webp 1600w" sizes="(max-width: 1023px) 90vw, (max-width: 1439px) 40vw, 540px" width="1600" height="1400" alt="Comms screens: a prompt, a Sybil-drafted announcement and Sybil generating" loading="lazy" />
-          </div>
-          <div class="cs-text">
-            <p class="cs-eyebrow">Stanza Living · Comms with Sybil AI</p>
-            <h3 class="cs-title">Resident announcements, <em>written with AI.</em></h3>
-            <div class="cs-stats"><div class="cs-stat hl"><b>3.1&nbsp;million</b><span>messages sent</span></div><div class="cs-stat"><b>95%</b><span>of active staff</span></div><div class="cs-stat"><b>0.4%</b><span>AI failures</span></div></div>
-            <div class="cs-foot"><span class="cs-go"><span class="cs-go-t">Read case study</span></span></div>
-          </div>
-        </a>
+        <div class="cs-list is-stack nx-stack" style="--n:1">
+          <a class="cs-card cs-comms" style="--i:0" href="/comms">
+            <span class="st-tab" aria-hidden="true"><b>03</b>Comms</span>
+            <div class="st-body"><div class="st-in">
+              <div class="cs-media">
+                <img decoding="async" class="cs-cover" src="/img/work/cover-comms-c8c0c7c3-800.webp" srcset="/img/work/cover-comms-c8c0c7c3-640.webp 640w, /img/work/cover-comms-c8c0c7c3-800.webp 800w, /img/work/cover-comms-c8c0c7c3-1200.webp 1200w, /img/work/cover-comms-c8c0c7c3-1600.webp 1600w" sizes="(max-width: 1023px) 90vw, (max-width: 1439px) 40vw, 540px" width="1600" height="1400" alt="Comms screens: a prompt, a Sybil-drafted announcement and Sybil generating" loading="lazy" />
+              </div>
+              <div class="cs-text">
+                <p class="cs-eyebrow">Stanza Living · Comms with Sybil AI</p>
+                <h3 class="cs-title">Resident announcements, <em>written with AI.</em></h3>
+                <div class="cs-stats"><div class="cs-stat hl"><b>3.1&nbsp;million</b><span>messages sent</span></div><div class="cs-stat"><b>95%</b><span>of active staff</span></div><div class="cs-stat"><b>0.4%</b><span>AI failures</span></div></div>
+                <div class="cs-foot"><span class="cs-go"><span class="cs-go-t">Read case study</span></span></div>
+              </div>
+            </div></div>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -484,10 +490,10 @@
     })();
   </script>
   <script src="/about.js?v=27" defer></script>
-  <script src="/case-toc.js?v=8" defer></script>
+  <script src="/case-toc.js?v=9" defer></script>
   <script src="/motion.js?v=1" defer></script>
   <script type="speculationrules">
-  {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}]}, "eagerness": "moderate"}]}
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}]}, "eagerness": "eager"}]}
   </script>
 </body>
 </html>

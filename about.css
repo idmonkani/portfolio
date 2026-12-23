@@ -665,6 +665,10 @@ html body main .display { font-size: 44px; line-height: 48px; letter-spacing: -.
 /* ───────── Intro on the navy grid (2026-12-23) ─────────
    Same navy and 40px grid as the case study stacks. The title above stays on white, as on Work. */
 main .ab-hero { padding-bottom: 0; }
+/* Work and Websites: the same gap under the page header as the navy block has here */
+main .ab-hero.wk-hero { padding-bottom: 48px; }
+@media (max-width: 900px) { main .ab-hero.wk-hero { padding-bottom: 40px; } }
+@media (max-width: 600px) { main .ab-hero.wk-hero { padding-bottom: 32px; } }
 html body .ab-intro { position: relative; isolation: isolate; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px clamp(48px, 6vw, 88px); align-items: center; margin-top: 48px; padding: 80px 0 72px; }
 .ab-intro::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1;
   background: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px,

@@ -1998,6 +1998,8 @@ main .ab-hero { padding-bottom: calc(var(--sec-y) * .5); }
 
 /* iPhone: no double-tap zoom (pinch zoom still works) */
 html { touch-action: manipulation; }
+/* a sideways trackpad or touch drift while scrolling must not trigger the browser's back/forward swipe */
+html, body { overscroll-behavior-x: none; }
 /* case study card chips: grey fill, same grey as the stat tiles (2026-12-16) */
 .cs-card .cs-tags span { background: var(--p1); box-shadow: none; color: rgba(20,20,20,.6); }
 /* phone type scale across the site: even sizes, 4px line heights (2026-12-16) */
@@ -2228,3 +2230,7 @@ html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: 4px 0 0; 
 
 /* Phones: section headings stand alone, no small line under them (2026-12-23) */
 @media (max-width: 720px) { html body .section-note:not(.page-note) { display: none; } }
+
+/* Case study menu: next project is a plain link like the others. The project name stays in the aria-label (2026-12-23) */
+.case-bar .nav.one .nx { gap: 6px; font-weight: 500; }
+.case-bar .nav.one .nx .nx-n { display: none; }
