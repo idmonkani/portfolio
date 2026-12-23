@@ -1,0 +1,159 @@
+/* ───────── Case study cards: stacked folders (experiment, 2026-12-23) ─────────
+   stack.js adds .is-stack to each .cs-list. Without it the normal cards show.
+   Every card is sticky at the same top. Its tab keeps its own slot, so earlier tabs stay visible. */
+html body .cs-list.is-stack {
+  --tab-h: 50px; --st-gap: 48px; --st-top: 76px; --st-h: 560px;
+  display: flex; flex-direction: column; gap: var(--st-gap); position: relative; isolation: isolate;
+}
+html body .cs-list.is-stack .cs-card {
+  --c: #c8f560; --t: #141414; --st-acc: var(--brand); --st-on: #fff;
+  position: sticky; top: var(--st-top); flex: none; display: block; width: 100%; padding: var(--tab-h) 0 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; translate: none; color: var(--t);
+  pointer-events: none; outline: none;
+}
+/* Site palette only: brand blue, lime, white, plus the Kind words orange once.
+   Buttons follow one rule: lime on blue, brand blue on lime and white. */
+html body .cs-list.is-stack :is(.cs-cx, .cs-karbon, .cs-pet)  { --c: var(--brand); --t: #fff; --st-acc: var(--lime); --st-on: var(--ink); }
+html body .cs-list.is-stack :is(.cs-alf, .cs-cng, .cs-scoot)  { --c: var(--lime); --t: var(--ink); --st-acc: var(--brand); --st-on: #fff; }
+html body .cs-list.is-stack :is(.cs-comms, .cs-pill)          { --c: #fff; --sh: .1; --t: var(--ink); --st-acc: var(--brand); --st-on: #fff; }
+html body .cs-list.is-stack .cs-chowk                         { --c: #ff9a3c; --t: var(--ink); --st-acc: var(--ink); --st-on: #fff; }
+
+/* tabs, and the dashed slots waiting for the next ones */
+.st-tab, .st-slot {
+  position: absolute; left: calc(var(--i) * var(--slot) + 14px); width: calc(var(--slot) - 28px);
+  display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 16px 16px 0 0;
+  font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; pointer-events: auto; cursor: pointer;
+}
+.is-stack { --slot: min(calc(100% / var(--n)), 196px); }
+/* the first folder's tab sits flush with its left edge */
+.cs-card:first-child > .st-tab { left: 0; width: calc(var(--slot) - 14px); }
+/* the folder's shadow falls on its tabs and on the folder below, never on the page */
+.st-tab { z-index: 0; top: 0; height: calc(var(--tab-h) + 1px); background: linear-gradient(to top, rgba(8, 10, 40, var(--sh, .24)), rgba(8, 10, 40, calc(var(--sh, .24) / 4)) 40%, transparent 70%) var(--c); color: var(--t); }
+html body .is-stack .cs-card::before { content: ""; position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--tab-h) - 40px); height: 54px; background: linear-gradient(to top, rgba(8, 10, 40, .34) 14px, rgba(8, 10, 40, .1) 55%, transparent); opacity: var(--s, 0); pointer-events: none; }
+.st-tab::after, .st-tab::before { content: ""; position: absolute; bottom: 0; width: 14px; height: 14px; pointer-events: none; }
+.st-tab::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent 13.5px, color-mix(in srgb, #080a28 calc(var(--sh, .24) * 80%), var(--c)) 14px); }
+.cs-card:not(:first-child) > .st-tab::before { right: 100%; background: radial-gradient(circle at 0 0, transparent 13.5px, color-mix(in srgb, #080a28 calc(var(--sh, .24) * 80%), var(--c)) 14px); }
+.st-tab b, .st-slot b { font-weight: 500; opacity: .7; font-variant-numeric: tabular-nums; }
+.st-slot { z-index: 0; top: 8px; height: calc(var(--tab-h) - 8px); color: var(--muted); border: 1.5px dashed rgba(20, 20, 20, .22); border-bottom: 0; transition: color .2s, border-color .2s; }
+.st-slot:hover { color: var(--ink); border-color: rgba(20, 20, 20, .5); }
+
+/* The folder never changes size, so its top-left corner stays flush under its tab.
+   As the next one slides over (--p goes 0 to 1) only the content shrinks and drifts up, and the folder dims. */
+.st-body {
+  position: relative; z-index: 1; height: var(--st-h); border-radius: 14px 14px 30px 30px; background: var(--c); color: var(--t);
+  overflow: hidden; isolation: isolate; pointer-events: auto;
+}
+.cs-card:first-child > .st-body { border-top-left-radius: 0; }
+.st-in { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  transform: translateY(calc(-28px * var(--p, 0))) scale(calc(1 - .08 * var(--p, 0))); transform-origin: 50% 0; }
+.st-body::after { content: ""; position: absolute; inset: 0; z-index: 3; background: #0c0e2b; opacity: calc(.42 * var(--p, 0)); pointer-events: none; }
+html body .is-stack .cs-card:focus-visible .st-body { box-shadow: inset 0 0 0 3px var(--st-acc); }
+
+html body .is-stack .cs-card .cs-text { order: 0; height: 100%; padding: 32px 24px 32px 40px; }
+html body .is-stack .cs-card .cs-eyebrow { font-size: 14px; line-height: 20px; color: inherit; opacity: .8; }
+html body .is-stack .cs-card .cs-eyebrow::before { background: currentColor; }
+html body .is-stack .cs-card .cs-title { margin-top: auto; padding-top: 24px; font-size: 32px; line-height: 40px; letter-spacing: -.025em; color: inherit; }
+html body .is-stack .cs-card .cs-stats { padding-top: 24px; gap: 8px; }
+html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 16px; color: inherit; background: color-mix(in srgb, var(--t) 10%, transparent); }
+html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { color: inherit; }
+html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { color: inherit; opacity: .8; }
+/* white folders keep the site's own tile: pale blue with brand blue numbers */
+html body .is-stack :is(.cs-comms, .cs-pill).cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { background: #f0f3fc; }
+html body .is-stack :is(.cs-comms, .cs-pill).cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { color: var(--brand); }
+html body .is-stack .cs-card .cs-foot { margin-top: 0; padding-top: 24px; }
+html body .is-stack .cs-card .cs-go, html body .is-stack .cs-card:hover .cs-go { background: var(--st-acc); color: var(--st-on); }
+
+/* cover: tilted, straightens on hover */
+html body .is-stack .cs-card .cs-media {
+  order: 1; margin: 32px 40px 32px 16px; min-height: 0; aspect-ratio: auto; border-radius: 24px;
+  rotate: 2.5deg; transition: rotate .7s var(--ease);
+}
+@media (hover: hover) { html body .is-stack .cs-card:hover .cs-media { rotate: 0deg; } }
+
+
+@media (max-width: 1199px) {
+  html body .is-stack .cs-card .cs-title { font-size: 28px; line-height: 36px; }
+  html body .is-stack .cs-card .cs-text { padding: 28px 16px 28px 28px; }
+  html body .is-stack .cs-card .cs-media { margin: 28px 28px 28px 12px; }
+}
+/* tablet and phone: cover on top, it takes whatever height the text leaves */
+@media (max-width: 900px) {
+  html body .cs-list.is-stack { --tab-h: 44px; --st-gap: 28px; }
+  .st-body { border-radius: 14px 14px 24px 24px; }
+  .st-in { display: flex; flex-direction: column; }
+  html body .is-stack .cs-card .cs-media { order: 0; flex: 1 1 0; margin: 20px 20px 0; border-radius: 16px; rotate: 1.5deg; }
+  html body .is-stack .cs-card .cs-text { order: 1; flex: none; height: auto; padding: 24px; }
+  html body .is-stack .cs-card .cs-title { margin-top: 8px; padding-top: 0; font-size: 24px; line-height: 32px; }
+  html body .is-stack .cs-card .cs-stats, html body .is-stack .cs-card .cs-foot { padding-top: 16px; }
+}
+@media (max-width: 600px) {
+  .st-tab, .st-slot { left: calc(var(--i) * var(--slot) + 6px); width: calc(var(--slot) - 12px); font-size: 12px; line-height: 16px; border-radius: 12px 12px 0 0; }
+  .cs-card:first-child > .st-tab { width: calc(var(--slot) - 6px); }
+  .st-tab::after, .st-tab::before { width: 6px; height: 6px; }
+  .st-tab::after { background: radial-gradient(circle at 100% 0, transparent 5.5px, color-mix(in srgb, #080a28 calc(var(--sh, .24) * 80%), var(--c)) 6px); }
+  .cs-card:not(:first-child) > .st-tab::before { background: radial-gradient(circle at 0 0, transparent 5.5px, color-mix(in srgb, #080a28 calc(var(--sh, .24) * 80%), var(--c)) 6px); }
+  .st-tab b, .st-slot b { display: none; }
+  html body .is-stack .cs-card .cs-media { margin: 16px 16px 0; }
+  html body .is-stack .cs-card .cs-text { padding: 20px 16px 16px; }
+  html body .is-stack .cs-card .cs-eyebrow { font-size: 12px; line-height: 16px; }
+  html body .is-stack .cs-card .cs-title { font-size: 18px; line-height: 24px; letter-spacing: -.02em; }
+  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 12px; border-radius: 12px; }
+  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { font-size: 12px; line-height: 16px; }
+  html body .is-stack .cs-card .cs-foot { margin-top: 0; }
+}
+/* Calm spacing: one 48px margin on every side, 32px between groups, 12px between tiles.
+   Three clear type steps: title 36, numbers 28, labels 14. Short screens keep the tighter set above. */
+html body .is-stack .cs-card .cs-eyebrow { opacity: .72; }
+html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { opacity: .72; }
+@media (min-width: 1280px) and (min-height: 700px) {
+  html body .is-stack .cs-card .cs-text { padding: 48px 32px 48px 48px; }
+  html body .is-stack .cs-card .cs-title { font-size: 36px; line-height: 44px; letter-spacing: -.025em; }
+  html body .is-stack .cs-card .cs-stats { padding-top: 32px; gap: 12px; }
+  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 20px; border-radius: 20px; }
+  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { font-size: 28px; line-height: 32px; letter-spacing: -.03em; }
+  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin-top: 4px; font-size: 14px; line-height: 20px; }
+  html body .is-stack .cs-card .cs-foot { padding-top: 32px; }
+  html body .is-stack .cs-card .cs-media { margin: 48px 48px 48px 24px; rotate: 2deg; }
+}
+@media (min-width: 375px) and (max-width: 600px) {
+  html body .is-stack .cs-card .cs-title { font-size: 20px; line-height: 28px; }
+  html body .is-stack .cs-card .cs-stats { padding-top: 20px; }
+  html body .is-stack .cs-card .cs-foot { padding-top: 16px; }
+}
+/* phones: no button, the whole card is the link */
+@media (max-width: 600px) {
+  html body .is-stack .cs-card .cs-foot { display: none; }
+  html body .is-stack .cs-card .cs-text { padding-bottom: 20px; }
+}
+/* navy section behind the stacks, with the site's 40px grid in white */
+html body #work::before {
+  background: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) -1px -1px / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px) -1px -1px / 40px 40px, #0c0e29;
+}
+html body #work > :not(.cs-list) h2, html body #work > h2 { color: #fff; }
+html body #work .muted { color: rgba(255, 255, 255, .6); }
+html body #work .section-note { color: rgba(255, 255, 255, .72); }
+html body #work .st-slot { color: rgba(255, 255, 255, .64); border-color: rgba(255, 255, 255, .28); }
+html body #work .st-slot:hover { color: #fff; border-color: rgba(255, 255, 255, .6); }
+/* the see-through header buttons turn grey over navy, so they go solid here */
+html body .header .contact-btn { background: #fff; }
+html body .header .sound { background: #fff; opacity: 1; }
+html body .to-top.is-shown { background: #fff; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-in { transform: none; }
+  html body .is-stack .cs-card .cs-media { transition: none; }
+}
+
+/* Home: section headings match About, and the hero headline comes down in step (2026-12-23) */
+html body main .display { font-size: 44px; line-height: 48px; letter-spacing: -.025em; }
+@media (max-width: 1199px) { html body main .display { font-size: 36px; line-height: 40px; } }
+@media (max-width: 900px)  { html body main .display { font-size: 32px; line-height: 36px; } }
+@media (max-width: 600px)  { html body main .display { font-size: 28px; line-height: 32px; } }
+html body main .intro .display { font-size: calc(var(--h1) * 1.24); line-height: 1.04; }
+@media ((max-width: 1600px) or (max-height: 860px)) and (min-width: 1001px) {
+  html body main .intro .display { font-size: min(calc(var(--h1) * 1.24), 4.4vw, 8.4svh); }
+}
+@media (max-width: 1000px) {
+  html body main .intro .display { font-size: min(calc((100vw - 2 * var(--gutter, 16px) - 4px) / 10), 60px); line-height: 1.08; }
+}

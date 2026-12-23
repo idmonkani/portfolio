@@ -41,8 +41,8 @@
 }
 @media (max-width: 600px) { .ab-title.wk-title { line-height: 32px; } .wk-h { line-height: 24px; } }
 /* Work headers on the type grid */
-.ab-title.wk-title { font-size: 64px; line-height: 68px; }
-.wk-h { font-size: 28px; line-height: 36px; }
-@media (max-width: 1199px) { .ab-title.wk-title { font-size: 56px; line-height: 60px; } .wk-h { font-size: 24px; line-height: 32px; } }
-@media (max-width: 900px) { .ab-title.wk-title { font-size: 44px; line-height: 48px; } }
+.ab-title.wk-title { font-size: 52px; line-height: 56px; }
+.wk-h { font-size: 24px; line-height: 32px; }
+@media (max-width: 1199px) { .ab-title.wk-title { font-size: 44px; line-height: 48px; } .wk-h { font-size: 20px; line-height: 28px; } }
+@media (max-width: 900px) { .ab-title.wk-title { font-size: 36px; line-height: 40px; } }
 @media (max-width: 600px) { .ab-title.wk-title { font-size: 28px; line-height: 32px; } .wk-h { font-size: 18px; line-height: 24px; } }

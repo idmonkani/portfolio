@@ -1,0 +1,93 @@
+/* Case study cards as stacked folders (experiment, 2026-12-23). Styles in stack.css. */
+(() => {
+  const NAMES = { "/cx": "CX", "/alfred": "Alfred", "/comms": "Comms", "/karbon": "Karbon", "/cng": "CNG",
+    "/chowk-bazaar": "Chowk", "/pet": "Pet", "/pill": "Pill", "/scooter": "Scooter" };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const el = (cls, html) => { const e = document.createElement("span"); e.className = cls; e.setAttribute("aria-hidden", "true"); e.innerHTML = html; return e; };
+  let no = 0;
+
+  const stacks = [...document.querySelectorAll(".cs-list")].map((list) => {
+    const cards = [...list.querySelectorAll(":scope > .cs-card")];
+    if (cards.length < 2) return null;
+    const label = cards.map((c) => `<b>${String(++no).padStart(2, "0")}</b>${NAMES[c.getAttribute("href")] || ""}`);
+    const s = { list, cards, bodies: [], top: 0, h: 0, gap: 0 };
+    const go = (i) => (e) => { e.preventDefault(); e.stopPropagation(); jump(s, i); };
+    cards.forEach((card, i) => {
+      card.classList.remove("reveal");
+      if (card.getAttribute("href") === "/cx") card.classList.add("cs-cx");
+      card.style.setProperty("--i", i);
+      const body = document.createElement("div"); body.className = "st-body";
+      const inner = document.createElement("div"); inner.className = "st-in";
+      inner.append(...card.childNodes); body.append(inner);
+      const tab = el("st-tab", label[i]);
+      tab.addEventListener("click", go(i));
+      card.append(tab, body);
+      s.bodies.push(body);
+      card.addEventListener("focus", () => { if (card.matches(":focus-visible")) jump(s, i); });
+    });
+    /* dashed slots sit behind everything, inside the first folder */
+    cards.slice(1).forEach((_, k) => {
+      const slot = el("st-slot", label[k + 1]); slot.style.setProperty("--i", k + 1);
+      slot.addEventListener("click", go(k + 1)); cards[0].prepend(slot);
+    });
+    list.style.setProperty("--n", cards.length);
+    return s;
+  }).filter(Boolean);
+  if (!stacks.length) return;
+
+  function jump(s, i) {
+    const y = s.list.getBoundingClientRect().top + scrollY + i * (s.cards[0].offsetHeight + s.gap) - s.top;
+    scrollTo({ top: Math.round(y), behavior: calm.matches ? "instant" : "smooth" });
+  }
+
+  /* one height per stack: tall enough for the longest text, never taller than the space under the nav */
+  function measure() {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;top:0;height:100svh;visibility:hidden"; document.body.append(probe);
+    const vh = probe.offsetHeight; probe.remove();
+    const nav = document.querySelector(".header .nav"), narrow = innerWidth <= 900;
+    const bottom = nav ? nav.getBoundingClientRect().bottom : 0;
+    const top = Math.round((bottom > 0 && bottom < 120 ? bottom : 60) + (narrow ? 8 : 16));
+    stacks.forEach((s) => {
+      s.list.classList.add("is-stack");
+      const cs = getComputedStyle(s.list), tab = parseFloat(cs.getPropertyValue("--tab-h"));
+      s.gap = parseFloat(cs.rowGap);
+      const room = vh - top - tab - 16;
+      const text = Math.max(...s.bodies.map((b) => { const t = b.querySelector(".cs-text"); t.style.cssText = narrow ? "height:auto" : "height:auto;align-self:start"; const h = t.offsetHeight; t.style.cssText = ""; return h; }));
+      const need = text + (narrow ? 160 : 0);
+      s.h = Math.max(need, Math.min(room, narrow ? text + innerWidth * .62 : 580));
+      /* a folder taller than the screen pins higher, so its button is never cut off */
+      s.top = Math.min(top, vh - tab - s.h - 12);
+      s.list.style.setProperty("--st-h", Math.round(s.h) + "px");
+      s.list.style.setProperty("--st-top", Math.round(s.top) + "px");
+    });
+    draw();
+  }
+
+  let queued = false;
+  function draw() {
+    queued = false;
+    stacks.forEach((s) => {
+      const tops = s.cards.map((c) => c.getBoundingClientRect().top);
+      s.bodies.forEach((b, i) => {
+        const p = i === tops.length - 1 ? 0 : Math.min(1, Math.max(0, 1 - (tops[i + 1] - tops[i]) / (s.cards[i].offsetHeight + s.gap)));
+        if (b._p !== p) { b._p = p; b.style.setProperty("--p", p.toFixed(3)); }
+        /* the next folder casts its shadow only while it overlaps this one */
+        const next = s.cards[i + 1];
+        if (next) {
+          const left = tops[i + 1] - tops[i], over = s.h - left, k = Math.max(0, Math.min(1, over / 80, left / 60)).toFixed(2);
+          if (next._s !== k) { next._s = k; next.style.setProperty("--s", k); }
+        }
+      });
+    });
+  }
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+  let w = innerWidth, h = innerHeight;
+  addEventListener("resize", () => {
+    /* phones resize when the address bar hides: ignore height-only changes there */
+    if (innerWidth === w && (innerWidth <= 900 || innerHeight === h)) return;
+    w = innerWidth; h = innerHeight; measure();
+  });
+  measure();
+  if (document.fonts) document.fonts.ready.then(measure);
+})();

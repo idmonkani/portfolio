@@ -1,0 +1,68 @@
+/* Site motion (2026-12-23). One idea: every page and section behaves like a folder sliding over the last.
+   To switch it all off, remove motion.css and motion.js from the pages.
+   Everything sits inside no-preference, so reduced-motion visitors get the plain site. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --glide: cubic-bezier(.22, 1, .36, 1); }
+
+  /* ── Page to page: the new page slides up over the old one, which sinks back ── */
+  ::view-transition { background: #0c0e29; }
+  ::view-transition-image-pair(root) { isolation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .6s; animation-timing-function: var(--glide); animation-fill-mode: both; }
+  ::view-transition-old(root) { z-index: 1; animation-name: mo-sink; }
+  ::view-transition-new(root) { z-index: 2; animation-name: mo-sheet; }
+  .header .contact-btn { view-transition-name: site-contact; }
+  .header .sound { view-transition-name: site-sound; }
+  ::view-transition-group(site-nav), ::view-transition-group(site-contact), ::view-transition-group(site-sound) { z-index: 5; animation-duration: .45s; animation-timing-function: var(--glide); }
+  @keyframes mo-sheet { from { transform: translateY(100%); clip-path: inset(0 round 40px 40px 0 0); } to { transform: none; clip-path: inset(0 round 0); } }
+  @keyframes mo-sink { to { transform: translateY(-6%) scale(.95); filter: brightness(.55); } }
+  /* going back: the page on top slides away and the one below comes forward */
+  html:active-view-transition-type(back)::view-transition-old(root) { z-index: 2; animation-name: mo-sheet-out; }
+  html:active-view-transition-type(back)::view-transition-new(root) { z-index: 1; animation-name: mo-rise-back; }
+  @keyframes mo-sheet-out { to { transform: translateY(100%); clip-path: inset(0 round 40px 40px 0 0); } }
+  @keyframes mo-rise-back { from { transform: translateY(-6%) scale(.95); filter: brightness(.55); } }
+
+  /* ── Reveals: a longer, softer settle ── */
+  html.js .reveal.mo-r, html.js .reveal.mo-r.in { opacity: 0; transform: translateY(32px); }
+  html.js .reveal.mo-r.go { opacity: 1; transform: none; transition: opacity .7s ease calc(var(--delay, 0s) * 1.4), transform 1s var(--glide) calc(var(--delay, 0s) * 1.4); }
+
+  /* ── Headlines: words rise out of the line, one after another ── */
+  html.js .reveal.mo-r.mo-split, html.js .reveal.mo-r.mo-split.in, html.js .reveal.mo-r.mo-split.go { opacity: 1; transform: none; transition: none; }
+  .mo-w { display: inline-block; clip-path: inset(-.15em -.2em -.22em -.2em); }
+  .mo-w > i { display: inline-block; font-style: inherit; transform: translateY(125%); }
+  .mo-split.go .mo-w > i { transform: none; transition: transform .95s var(--glide) calc(var(--w) * 60ms + var(--lag, 0ms)); }
+
+  /* ── Case study cards: text settles in and the cover eases back as each folder arrives ── */
+  .mo-card .cs-text > * { opacity: 0; translate: 0 28px; }
+  .mo-card .cs-cover { transform: scale(1.12); }
+  .mo-card.go .cs-text > * { opacity: var(--mo-o, 1); translate: 0 0; transition: opacity .6s ease var(--d, 0s), translate .9s var(--glide) var(--d, 0s); }
+  .mo-card.go .cs-text > :nth-child(2) { --d: .07s; }
+  .mo-card.go .cs-text > :nth-child(3) { --d: .14s; }
+  .mo-card.go .cs-text > :nth-child(4) { --d: .21s; }
+  html body .mo-card.go .cs-cover { transform: none; transition: transform 1.4s var(--glide), scale 1.4s var(--ease); }
+
+  /* ── Case study pages: each block settles in as you reach it ── */
+  .mo-b { opacity: 0; translate: 0 24px; }
+  .mo-b.go { opacity: 1; translate: 0 0; transition: opacity .7s ease var(--d, 0s), translate .9s var(--glide) var(--d, 0s); }
+
+  /* ── Footer name: letters climb up in a wave ── */
+  .mo-foot .giant .ch { opacity: 0; translate: 0 70%; }
+  .mo-foot.go .giant .ch { opacity: 1; translate: 0 0; transition: opacity .5s ease calc(var(--w) * 28ms), translate .9s var(--glide) calc(var(--w) * 28ms), transform .5s var(--spring); }
+
+  /* ── Tied to the scroll itself, so they follow your hand in both directions ── */
+  @supports (animation-timeline: view()) {
+    /* the navy section arrives as a rounded folder and opens to full width */
+    html body #work::before { animation: mo-open linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes mo-open { from { clip-path: inset(0 var(--mo-in, 64px) 0 round 56px 56px 0 0); } to { clip-path: inset(0 0 0 round 0); } }
+    /* website shots drift back to size as they cross the screen */
+    .web-shot img { animation: mo-ease-back linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    @keyframes mo-ease-back { from { transform: scale(1.14); } to { transform: none; } }
+    /* the footer's contents catch up with its blue sheet */
+    .contact-inner { animation: mo-catch linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes mo-catch { from { transform: translateY(-72px); } to { transform: none; } }
+  }
+  @media (max-width: 720px) {
+    html body #work::before { --mo-in: 12px; }
+    html.js .reveal.mo-r, html.js .reveal.mo-r.in { transform: translateY(24px); }
+  }
+}
+@media print { .mo-b, .mo-r, .mo-card .cs-text > *, .giant .ch { opacity: 1 !important; translate: none !important; transform: none !important; } .mo-w > i { transform: none !important; } }

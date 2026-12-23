@@ -2225,3 +2225,6 @@ html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: 4px 0 0; 
   html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { font-size: 16px; line-height: 20px; }
 }
 @media (max-width: 600px) { html body .cs-card .cs-stats { grid-template-columns: repeat(3, minmax(min-content, 1fr)); } }
+
+/* Phones: section headings stand alone, no small line under them (2026-12-23) */
+@media (max-width: 720px) { html body .section-note:not(.page-note) { display: none; } }

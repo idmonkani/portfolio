@@ -1,0 +1,73 @@
+/* Site motion (2026-12-23). Adds classes only; the looks live in motion.css.
+   Each piece cleans up after itself, so finished elements are exactly as they were. */
+(() => {
+  if (!document.documentElement.classList.contains("js") || !("IntersectionObserver" in window) ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* start when a piece is a little way into the screen; anything already scrolled past just shows */
+  const after = new Map();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+    const el = e.target, { ms, done } = after.get(el);
+    io.unobserve(el); el.classList.add("go"); setTimeout(done, ms);
+  }), { rootMargin: "0px 0px -9% 0px" });
+  const watch = (el, ms, done) => { after.set(el, { ms, done }); io.observe(el); };
+  const secs = (el) => (parseFloat(el.style.getPropertyValue("--delay")) || 0) * 1400;
+
+  /* headlines: wrap each word, then put the original markup back once they have landed */
+  function split(h) {
+    const html = h.innerHTML; let n = 0;
+    const walk = (node) => [...node.childNodes].forEach((c) => {
+      if (c.nodeType === 1) return walk(c);
+      if (c.nodeType !== 3 || !c.data.trim()) return;
+      const f = document.createDocumentFragment();
+      c.data.split(/(\s+)/).forEach((t) => {
+        if (!t) return;
+        if (!t.trim()) return f.append(t);
+        const w = document.createElement("span"), i = document.createElement("i");
+        w.className = "mo-w"; i.textContent = t; i.style.setProperty("--w", n++); w.append(i); f.append(w);
+      });
+      c.replaceWith(f);
+    });
+    walk(h); h.classList.add("mo-split");
+    if (h.matches("h1")) h.style.setProperty("--lag", "120ms");
+    return { ms: 1300 + n * 60, done: () => { h.innerHTML = html; h.classList.remove("mo-split", "mo-r", "go"); h.style.removeProperty("--lag"); } };
+  }
+
+  $$(".reveal").forEach((el) => {
+    if (el.closest(".intro")) return;               // the Home hero has its own entrance
+    el.classList.add("mo-r");
+    if (el.matches("h1, h2")) { const s = split(el); watch(el, s.ms, s.done); }
+    else watch(el, 1100 + secs(el), () => el.classList.remove("mo-r", "go"));
+  });
+
+  $$(".is-stack .cs-card").forEach((c) => {
+    const body = c.querySelector(".st-body");
+    body.classList.add("mo-card");
+    $$(".cs-text > *", body).forEach((x) => x.classList.contains("cs-eyebrow") && x.style.setProperty("--mo-o", ".72"));
+    watch(body, 1700, () => { body.classList.remove("mo-card", "go"); $$(".cs-eyebrow", body).forEach((x) => x.style.removeProperty("--mo-o")); });
+  });
+
+  /* case study pages: blocks below the first screen */
+  $$("main.sc .sc-sec .sc-wrap").forEach((wrap) => [...wrap.children].forEach((el, i) => {
+    const r = el.getBoundingClientRect(), pos = getComputedStyle(el).position;
+    if (!r.height || r.top < innerHeight || pos === "absolute" || pos === "sticky" || pos === "fixed") return;
+    el.classList.add("mo-b");
+    if (getComputedStyle(wrap).display === "grid") el.style.setProperty("--d", Math.min(i, 4) * 0.08 + "s");
+    watch(el, 1400, () => { el.classList.remove("mo-b", "go"); el.style.removeProperty("--d"); });
+  }));
+
+  const giant = document.querySelector(".contact .giant");
+  if (giant) {
+    const foot = giant.parentElement, ch = $$(".ch", giant);
+    ch.forEach((c, i) => c.style.setProperty("--w", i));
+    foot.classList.add("mo-foot");
+    const g = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      g.disconnect(); foot.classList.add("go");
+      setTimeout(() => foot.classList.remove("mo-foot", "go"), 1000 + ch.length * 28);
+    }, { threshold: 0.2 });
+    g.observe(giant);
+  }
+})();

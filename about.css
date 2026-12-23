@@ -504,12 +504,12 @@ html body .ab-title .muted { display: inline; text-wrap: inherit; white-space: n
 /* Page titles (About, Work, Websites) use the home section-heading pattern (2026-12-18):
    sans lead-in + grey italic serif phrase, then a short grey note below.
    Sizes step down with the screen but never fall below the home section headings. */
-html body .ab-title { font-size: 64px; line-height: 68px; letter-spacing: -.035em; }
+html body .ab-title { font-size: 52px; line-height: 56px; letter-spacing: -.03em; }
 html body .ab-title .muted.serif { color: var(--muted-2, #8c8c87); }
 html body .page-note { max-width: 520px; margin-top: 16px; font-size: 16px; line-height: 24px; }
-@media (max-width: 1199px) { html body .ab-title { font-size: 56px; line-height: 60px; } }
-@media (max-width: 900px)  { html body .ab-title { font-size: 44px; line-height: 48px; } }
-@media (max-width: 600px)  { html body .ab-title, html body .ab-title.wk-title { font-size: 36px; line-height: 40px; letter-spacing: -.03em; } html body .page-note { margin-top: 12px; font-size: 14px; line-height: 20px; } }
+@media (max-width: 1199px) { html body .ab-title { font-size: 44px; line-height: 48px; } }
+@media (max-width: 900px)  { html body .ab-title { font-size: 36px; line-height: 40px; } }
+@media (max-width: 600px)  { html body .ab-title, html body .ab-title.wk-title { font-size: 28px; line-height: 32px; letter-spacing: -.03em; } html body .page-note { margin-top: 12px; font-size: 14px; line-height: 20px; } }
 
 /* Page header notes (About, Work, Websites) in italic (2026-12-18) */
 html body .page-note { font-style: italic; font-synthesis: style; }
@@ -521,10 +521,10 @@ html body .page-note { font-family: "Instrument Serif", Georgia, serif; font-sty
 @media (max-width: 600px) { html body .page-note { font-size: 20px; line-height: 28px; margin-top: 12px; } }
 
 /* Page header notes at the same size as the title's serif phrase (title size × 1.14) */
-html body .page-note { font-size: calc(64px * 1.14); line-height: 72px; letter-spacing: -.01em; max-width: none; margin-top: 4px; }
-@media (max-width: 1199px) { html body .page-note { font-size: calc(56px * 1.14); line-height: 64px; } }
-@media (max-width: 900px)  { html body .page-note { font-size: calc(44px * 1.14); line-height: 52px; } }
-@media (max-width: 600px)  { html body .page-note { font-size: 36px; line-height: 40px; margin-top: 4px; } }
+html body .page-note { font-size: calc(52px * 1.14); line-height: 60px; letter-spacing: -.01em; max-width: none; margin-top: 4px; }
+@media (max-width: 1199px) { html body .page-note { font-size: calc(44px * 1.14); line-height: 52px; } }
+@media (max-width: 900px)  { html body .page-note { font-size: calc(36px * 1.14); line-height: 44px; } }
+@media (max-width: 600px)  { html body .page-note { font-size: 28px; line-height: 32px; margin-top: 4px; } }
 
 /* Perf (2026-12-18): the moving sheen gets its own blurred layer that only slides (GPU),
    instead of re-blurring the whole wall every frame via background-position. Same look:
@@ -655,3 +655,9 @@ html body .wall::after {
 .tl-yr small { display: block; margin-top: 12px; font: 500 12px/16px var(--body); letter-spacing: 0; text-transform: none; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--g); }
 @media (max-width: 720px) { .tl-yr small { display: inline; margin-top: 0; } }
 @media (max-width: 600px) { .tl-yr small { font-size: 12px; } }
+
+/* Section headings: one calm step below the page title (2026-12-23). Same sizes as Home, which has them in stack.css */
+html body main .display { font-size: 44px; line-height: 48px; letter-spacing: -.025em; }
+@media (max-width: 1199px) { html body main .display { font-size: 36px; line-height: 40px; } }
+@media (max-width: 900px)  { html body main .display { font-size: 32px; line-height: 36px; } }
+@media (max-width: 600px)  { html body main .display { font-size: 28px; line-height: 32px; } }

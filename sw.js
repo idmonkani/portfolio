@@ -57,7 +57,7 @@ async function navigate(request, preload) {
   let timer;
   const slow = new Promise((resolve) => { timer = setTimeout(() => resolve("slow"), SLOW_MS); });
   try {
-    const res = await Promise.race([Promise.resolve(preload).then((r) => r || fetch(request)), slow]);
+    const res = await Promise.race([Promise.resolve(preload).catch(() => null).then((r) => r || fetch(request)), slow]);
     if (res === "slow") return errorPage("slow");
     clearTimeout(timer);
     if (res.status >= 500) return errorPage("server");
