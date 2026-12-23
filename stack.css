@@ -18,6 +18,13 @@ html body .cs-list.is-stack :is(.cs-alf, .cs-cng, .cs-scoot)  { --c: var(--lime)
 html body .cs-list.is-stack :is(.cs-comms, .cs-pill)          { --c: #fff; --sh: .1; --t: var(--ink); --st-acc: var(--brand); --st-on: #fff; }
 html body .cs-list.is-stack .cs-chowk                         { --c: #ff9a3c; --t: var(--ink); --st-acc: var(--ink); --st-on: #fff; }
 
+/* The heading stays pinned under the nav while its own cards stack below it.
+   Its bottom margin reserves one folder's height (the list takes it back), so heading and folders let go at the same moment. */
+html body .st-stage.is-pinned > .st-head { position: sticky; top: var(--hd-top); z-index: 0; margin-bottom: calc(var(--hd-gap) + var(--hd-hold)); }
+html body .st-stage.is-pinned > .cs-list { margin-top: calc(-1 * var(--hd-hold)); }
+html body .st-stage + .st-stage { margin-top: clamp(48px, 7vw, 88px); }
+@media (max-width: 720px) { html body .st-stage + .st-stage { margin-top: 40px; } }
+
 /* tabs, and the dashed slots waiting for the next ones */
 .st-tab, .st-slot {
   position: absolute; left: calc(var(--i) * var(--slot) + 14px); width: calc(var(--slot) - 28px);

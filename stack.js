@@ -31,6 +31,12 @@
       slot.addEventListener("click", go(k + 1)); cards[0].prepend(slot);
     });
     list.style.setProperty("--n", cards.length);
+    /* the heading above and its cards share one frame, so they pin and let go together */
+    const head = list.previousElementSibling;
+    if (head && head.matches(".section-head, .wk-group")) {
+      const stage = document.createElement("div"); stage.className = "st-stage";
+      head.before(stage); stage.append(head, list); head.classList.add("st-head"); s.head = head; s.stage = stage;
+    }
     return s;
   }).filter(Boolean);
   if (!stacks.length) return;
@@ -52,12 +58,31 @@
       s.list.classList.add("is-stack");
       const cs = getComputedStyle(s.list), tab = parseFloat(cs.getPropertyValue("--tab-h"));
       s.gap = parseFloat(cs.rowGap);
-      const room = vh - top - tab - 16;
       const text = Math.max(...s.bodies.map((b) => { const t = b.querySelector(".cs-text"); t.style.cssText = narrow ? "height:auto" : "height:auto;align-self:start"; const h = t.offsetHeight; t.style.cssText = ""; return h; }));
-      const need = text + (narrow ? 160 : 0);
-      s.h = Math.max(need, Math.min(room, narrow ? text + innerWidth * .62 : 580));
-      /* a folder taller than the screen pins higher, so its button is never cut off */
-      s.top = Math.min(top, vh - tab - s.h - 12);
+      const fit = (from) => { const room = vh - from - tab - 16; return { room, h: Math.max(text + (narrow ? 160 : 0), Math.min(room, narrow ? text + innerWidth * .62 : 580)) }; };
+      /* heading pinned under the nav, folders right below it. Roomy spacing first, tighter on short screens */
+      let pin = 0;
+      if (s.head) {
+        const hh = s.head.offsetHeight, least = text + (narrow ? 112 : 0);
+        for (const [above, below] of narrow ? [[12, 20], [8, 12]] : [[24, 32], [12, 20], [4, 12]]) {
+          const from = Math.round((top - (narrow ? 8 : 16)) + above + hh + below), room = vh - from - tab - 16;
+          pin = room >= least ? from : 0;
+          if (pin) { s.gapHead = below; s.headTop = from - below - hh; }
+          if (room >= (narrow ? text + 200 : 500)) break;
+        }
+      }
+      if (pin) { s.top = pin; s.h = Math.max(text + (narrow ? 112 : 0), Math.min(vh - pin - tab - 16, narrow ? text + innerWidth * .62 : 580)); }
+      else {
+        s.h = fit(top).h;
+        /* a folder taller than the screen pins higher, so its button is never cut off */
+        s.top = Math.min(top, vh - tab - s.h - 12);
+      }
+      if (s.stage) {
+        s.stage.classList.toggle("is-pinned", !!pin);
+        s.stage.style.setProperty("--hd-top", (s.headTop || 0) + "px");
+        s.stage.style.setProperty("--hd-gap", (s.gapHead || 0) + "px");
+        s.stage.style.setProperty("--hd-hold", Math.round(s.h) + tab + "px");
+      }
       s.list.style.setProperty("--st-h", Math.round(s.h) + "px");
       s.list.style.setProperty("--st-top", Math.round(s.top) + "px");
     });
