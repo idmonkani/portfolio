@@ -1268,31 +1268,15 @@ p, li, .sub, .section-note { text-wrap: pretty; }
 .contact-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .header .contact-btn { margin-left: auto; }
 .header .contact-btn + .sound { margin-left: 0; }
-.case-bar .contact-btn { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; }
 @media (max-width: 599px) {
-  .header .contact-btn { margin-left: 0; height: 40px;  }
+  .header .contact-btn { display: none; }   /* phones: just the menu; contact links are in the footer */
   .header { gap: 8px; }
-  .case-bar .contact-btn { position: static; translate: none; height: 40px;  margin-left: 8px; }
 }
 
 /* header: Contact + sound sit on the navbar's centre line; round sound, pill Contact */
 @media (min-width: 600px) { .header .nav { top: 50%; translate: -50% -50%; } }
 .sound { border-radius: 50%; }
 .contact-btn { border-radius: 999px; }
-
-/* Contact: text on wide screens, a round mail icon where space is tight */
-.contact-btn svg { display: none; width: 18px; height: 18px; }
-@media (max-width: 599px) {
-  .header .contact-btn { width: 40px; padding: 0; justify-content: center; }
-  .header .contact-btn svg { display: block; }
-  .header .contact-btn span { display: none; }
-}
-
-@media (max-width: 899px) {
-  .case-bar .contact-btn { width: 40px; padding: 0; justify-content: center; }
-  .case-bar .contact-btn svg { display: block; }
-  .case-bar .contact-btn span { display: none; }
-}
 
 /* ── Footer on phones: compact; the lime clock becomes one slim full-width strip ── */
 @media (max-width: 599px) {
