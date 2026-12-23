@@ -36,7 +36,7 @@
   }
 
   /* phones: the first screen of About and Work comes in with the page, so its text must not move again (see motion.css) */
-  const phone = matchMedia("(max-width: 720px)").matches;
+  const phone = matchMedia("(max-width: 599px)").matches;
   const still = ".ab-title, .page-note, .ab-portrait, .ab-lead, .ab-seek, #work > .wk-group:first-child, #work > .st-stage:first-child > .wk-group";
 
   $$(".reveal").forEach((el) => {

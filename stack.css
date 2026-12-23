@@ -22,14 +22,12 @@ html body .cs-list.is-stack .cs-chowk                         { --c: #ff9a3c; --
    Its bottom margin reserves one folder's height (the list takes it back), so heading and folders let go at the same moment. */
 html body .st-stage.is-pinned > .st-head { position: sticky; top: var(--hd-top); z-index: 0; margin-bottom: calc(var(--hd-gap) + var(--hd-hold)); }
 html body .st-stage.is-pinned > .cs-list { margin-top: calc(-1 * var(--hd-hold)); }
-html body .st-stage + .st-stage { margin-top: clamp(48px, 7vw, 88px); }
-@media (max-width: 720px) { html body .st-stage + .st-stage { margin-top: 40px; } }
 
 /* tabs, and the dashed slots waiting for the next ones */
 .st-tab, .st-slot {
   position: absolute; left: calc(var(--i) * var(--slot) + 14px); width: calc(var(--slot) - 28px);
   display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 16px 16px 0 0;
-  font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; pointer-events: auto; cursor: pointer;
+    font-weight: 600; letter-spacing: -.005em; white-space: nowrap; pointer-events: auto; cursor: pointer;
 }
 .is-stack { --slot: min(calc(100% / var(--n)), 196px); }
 /* the first folder's tab sits flush with its left edge */
@@ -61,81 +59,65 @@ html body .is-stack .cs-card::before { content: ""; position: absolute; z-index:
 .st-body::after { content: ""; position: absolute; inset: 0; z-index: 3; background: #0c0e2b; opacity: calc(.42 * var(--p, 0)); pointer-events: none; }
 html body .is-stack .cs-card:focus-visible .st-body { box-shadow: inset 0 0 0 3px var(--st-acc); }
 
-html body .is-stack .cs-card .cs-text { order: 0; height: 100%; padding: 32px 24px 32px 40px; }
-html body .is-stack .cs-card .cs-eyebrow { font-size: 14px; line-height: 20px; color: inherit; opacity: .8; }
+html body .is-stack .cs-card .cs-text { order: 0; height: 100%;  }
+html body .is-stack .cs-card .cs-eyebrow {   color: inherit; }
 html body .is-stack .cs-card .cs-eyebrow::before { background: currentColor; }
-html body .is-stack .cs-card .cs-title { margin-top: auto; padding-top: 24px; font-size: 32px; line-height: 40px; letter-spacing: -.025em; color: inherit; }
-html body .is-stack .cs-card .cs-stats { padding-top: 24px; gap: 8px; }
-html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 16px; color: inherit; background: color-mix(in srgb, var(--t) 10%, transparent); }
+html body .is-stack .cs-card .cs-title {     letter-spacing: -.025em; color: inherit; }
+
+html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) {  color: inherit; background: color-mix(in srgb, var(--t) 10%, transparent); }
 html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { color: inherit; }
-html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { color: inherit; opacity: .8; }
+html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { color: inherit; }
 /* white folders keep the site's own tile: pale blue with brand blue numbers */
 html body .is-stack :is(.cs-comms, .cs-pill).cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { background: #f0f3fc; }
 html body .is-stack :is(.cs-comms, .cs-pill).cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { color: var(--brand); }
-html body .is-stack .cs-card .cs-foot { margin-top: 0; padding-top: 24px; }
+
 html body .is-stack .cs-card .cs-go, html body .is-stack .cs-card:hover .cs-go { background: var(--st-acc); color: var(--st-on); }
 
 /* cover: tilted, straightens on hover */
 html body .is-stack .cs-card .cs-media {
-  order: 1; margin: 32px 40px 32px 16px; min-height: 0; aspect-ratio: auto; border-radius: 24px;
+  order: 1;  min-height: 0; aspect-ratio: auto; border-radius: 24px;
   rotate: 2.5deg; transition: rotate .7s var(--ease);
 }
 @media (hover: hover) { html body .is-stack .cs-card:hover .cs-media { rotate: 0deg; } }
 
-
-@media (max-width: 1199px) {
-  html body .is-stack .cs-card .cs-title { font-size: 28px; line-height: 36px; }
-  html body .is-stack .cs-card .cs-text { padding: 28px 16px 28px 28px; }
-  html body .is-stack .cs-card .cs-media { margin: 28px 28px 28px 12px; }
-}
 /* tablet and phone: cover on top, it takes whatever height the text leaves */
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   html body .cs-list.is-stack { --tab-h: 44px; --st-gap: 28px; }
   .st-body { border-radius: 14px 14px 24px 24px; }
   .st-in { display: flex; flex-direction: column; }
-  html body .is-stack .cs-card .cs-media { order: 0; flex: 1 1 0; margin: 20px 20px 0; border-radius: 16px; rotate: 1.5deg; }
-  html body .is-stack .cs-card .cs-text { order: 1; flex: none; height: auto; padding: 24px; }
-  html body .is-stack .cs-card .cs-title { margin-top: 8px; padding-top: 0; font-size: 24px; line-height: 32px; }
-  html body .is-stack .cs-card .cs-stats, html body .is-stack .cs-card .cs-foot { padding-top: 16px; }
+  html body .is-stack .cs-card .cs-media { order: 0; flex: 1 1 0;  border-radius: 16px; rotate: 1.5deg; }
+  html body .is-stack .cs-card .cs-text { order: 1; flex: none; height: auto;  }
+
 }
-@media (max-width: 600px) {
-  .st-tab, .st-slot { left: calc(var(--i) * var(--slot) + 6px); width: calc(var(--slot) - 12px); font-size: 12px; line-height: 16px; border-radius: 12px 12px 0 0; }
+@media (max-width: 599px) {
+  .st-tab, .st-slot { left: calc(var(--i) * var(--slot) + 6px); width: calc(var(--slot) - 12px);   border-radius: 12px 12px 0 0; }
   .cs-card:first-child > .st-tab { width: calc(var(--slot) - 6px); }
   /* straight sides on phones: there is no room for the curved feet */
   html body .cs-card > .st-tab::after, html body .cs-card > .st-tab::before { display: none; }
   .is-full .cs-card > .st-last { width: calc(var(--slot) - 6px); }
   .st-tab b, .st-slot b { display: none; }
-  html body .is-stack .cs-card .cs-media { margin: 16px 16px 0; }
-  html body .is-stack .cs-card .cs-text { padding: 20px 16px 16px; }
-  html body .is-stack .cs-card .cs-eyebrow { font-size: 12px; line-height: 16px; }
-  html body .is-stack .cs-card .cs-title { font-size: 18px; line-height: 24px; letter-spacing: -.02em; }
-  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 12px; border-radius: 12px; }
-  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { font-size: 12px; line-height: 16px; }
-  html body .is-stack .cs-card .cs-foot { margin-top: 0; }
+
+  html body .is-stack .cs-card .cs-title {   letter-spacing: -.02em; }
+  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) {  border-radius: 12px; }
+
 }
 /* Calm spacing: one 48px margin on every side, 32px between groups, 12px between tiles.
    Three clear type steps: title 36, numbers 28, labels 14. Short screens keep the tighter set above. */
 html body .is-stack .cs-card .cs-eyebrow { opacity: .72; }
 html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { opacity: .72; }
-@media (min-width: 1280px) and (min-height: 700px) {
-  html body .is-stack .cs-card .cs-text { padding: 48px 32px 48px 48px; }
-  html body .is-stack .cs-card .cs-title { font-size: 36px; line-height: 44px; letter-spacing: -.025em; }
-  html body .is-stack .cs-card .cs-stats { padding-top: 32px; gap: 12px; }
-  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: 20px; border-radius: 20px; }
-  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b { font-size: 28px; line-height: 32px; letter-spacing: -.03em; }
-  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin-top: 4px; font-size: 14px; line-height: 20px; }
-  html body .is-stack .cs-card .cs-foot { padding-top: 32px; }
-  html body .is-stack .cs-card .cs-media { margin: 48px 48px 48px 24px; rotate: 2deg; }
-}
-@media (min-width: 375px) and (max-width: 600px) {
-  html body .is-stack .cs-card .cs-title { font-size: 20px; line-height: 28px; }
-  html body .is-stack .cs-card .cs-stats { padding-top: 20px; }
-  html body .is-stack .cs-card .cs-foot { padding-top: 16px; }
+@media (min-width: 1200px) and (min-height: 700px) {
+
+  html body .is-stack .cs-card .cs-title {   letter-spacing: -.025em; }
+
+  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) {  border-radius: 20px; }
+  html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) b {   letter-spacing: -.03em; }
+
+  html body .is-stack .cs-card .cs-media {  rotate: 2deg; }
 }
 /* phones: no button, the whole card is the link */
-@media (max-width: 600px) {
+@media (max-width: 599px) {
   html body .is-stack .cs-card .cs-foot { display: none; }
-  html body .is-stack .cs-card .cs-text { padding-bottom: 20px; }
+
 }
 /* navy section behind the stacks, with the site's 40px grid in white */
 html body #work::before {
@@ -158,21 +140,11 @@ html body .to-top.is-shown { background: #fff; opacity: 1; }
 }
 
 /* Home: section headings match About, and the hero headline comes down in step (2026-12-23) */
-html body main .display { font-size: 44px; line-height: 48px; letter-spacing: -.025em; }
-@media (max-width: 1199px) { html body main .display { font-size: 36px; line-height: 40px; } }
-@media (max-width: 900px)  { html body main .display { font-size: 32px; line-height: 36px; } }
-@media (max-width: 600px)  { html body main .display { font-size: 28px; line-height: 32px; } }
-html body main .intro .display { font-size: calc(var(--h1) * 1.24); line-height: 1.04; }
-@media ((max-width: 1600px) or (max-height: 860px)) and (min-width: 1001px) {
-  html body main .intro .display { font-size: min(calc(var(--h1) * 1.24), 4.4vw, 8.4svh); }
-}
-@media (max-width: 1000px) {
-  html body main .intro .display { font-size: min(calc((100vw - 2 * var(--gutter, 16px) - 4px) / 10), 60px); line-height: 1.08; }
-}
+html body main .display {   letter-spacing: -.025em; }
 
 /* ───────── Home: Websites as tilted, framed cards in two staggered columns (2026-12-23) ─────────
    Navy carries on from Selected work, so the two read as one zone. */
-#websites:not(.web-page) { position: relative; isolation: isolate; padding-bottom: calc(var(--sec-y) * 1.35); }
+#websites:not(.web-page) { position: relative; isolation: isolate;  }
 #websites:not(.web-page)::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1;
   background: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px,
     linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px, #0c0e29; }
@@ -183,7 +155,7 @@ html body #websites:not(.web-page) h2 { color: #fff; }
 html body #websites:not(.web-page) h2 .muted { color: rgba(255, 255, 255, .6); }
 html body #websites:not(.web-page) .section-note { color: rgba(255, 255, 255, .72); }
 .wt-grid { --drop: clamp(72px, 10vw, 150px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 48px); row-gap: clamp(48px, 6vw, 88px); padding: 16px 12px var(--drop); }
-.wt-card { display: block; padding: 14px; border-radius: 32px; background: #fff; color: var(--ink); text-decoration: none; rotate: -2deg; }
+.wt-card { display: block;  border-radius: 32px; background: #fff; color: var(--ink); text-decoration: none; rotate: -2deg; }
 .wt-card:nth-child(4n + 2), .wt-card:nth-child(4n + 3) { rotate: 1.5deg; }
 .wt-card:nth-child(even) { margin-top: var(--drop); margin-bottom: calc(-1 * var(--drop)); }
 /* reveal owns transform, so the tilt and lift use rotate and translate */
@@ -192,26 +164,26 @@ html body .wt-card { transition: rotate .6s var(--spring), translate .6s var(--s
 .wt-card:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; rotate: 0deg; }
 .wt-shot { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 22px; background: #1b1c22; }
 .wt-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wt-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 12px 12px; }
+.wt-meta { display: flex; align-items: center; justify-content: space-between;   }
 .wt-text { min-width: 0; }
 /* same label as the case study cards: dot, Poppins 14/20, soft ink */
-.wt-kind { display: flex; align-items: center; gap: 8px; font-family: var(--body); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .01em; color: inherit; opacity: .72; }
+.wt-kind { display: flex; align-items: center; gap: var(--s-2); font-family: var(--body);   font-weight: 500; letter-spacing: .01em; color: inherit; opacity: .72; }
 .wt-kind::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-@media (max-width: 600px) { .wt-kind { font-size: 12px; line-height: 16px; } }
-.wt-name { display: block; margin-top: 4px; font-family: "Poppins", system-ui, sans-serif; font-weight: 600; font-size: 28px; line-height: 36px; letter-spacing: -.025em; }
-.wt-go { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 20px; border-radius: 999px; background: var(--brand); color: #fff; font-family: var(--body); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; transition: background .3s; }
-@media (max-width: 1000px) {
-  .wt-card { padding: 10px; border-radius: 26px; } .wt-shot { border-radius: 18px; }
-  .wt-meta { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 8px 8px; }
-  .wt-name { font-size: 24px; line-height: 32px; }
+
+.wt-name { display: block; margin-top: var(--s-1); font-family: "Poppins", system-ui, sans-serif; font-weight: 600;   letter-spacing: -.025em; }
+.wt-go { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 20px; border-radius: 999px; background: var(--brand); color: #fff; font-family: var(--body);   font-weight: 600; letter-spacing: -.005em; white-space: nowrap; transition: background .3s; }
+@media (max-width: 899px) {
+  .wt-card {  border-radius: 26px; } .wt-shot { border-radius: 18px; }
+  .wt-meta { flex-direction: column; align-items: flex-start;   }
+
 }
-@media (max-width: 640px) {
+@media (max-width: 599px) {
   .wt-grid { grid-template-columns: 1fr; row-gap: 40px; padding: 8px 4px 0; }
   .wt-card:nth-child(even) { margin-block: 0; }
-  .wt-name { font-size: 20px; line-height: 28px; }
+
   /* phones: no button, the whole card is the link */
   .wt-go { display: none; }
-  .wt-meta { padding-bottom: 12px; }
+
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) { .wt-shot img { animation: mo-ease-back linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; } }
@@ -219,14 +191,14 @@ html body .wt-card { transition: rotate .6s var(--spring), translate .6s var(--s
 @media (prefers-reduced-motion: reduce) { html body .wt-card { transition: none; } html body .wt-card:hover { translate: none; } }
 
 /* Case study pages: "Next project" is one folder from the Work stack, on the same navy grid (2026-12-23) */
-main.sc .sc-sec.sc-next-sec { padding: 80px 0 160px; margin: 0;
+main.sc .sc-sec.sc-next-sec {
   background: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px,
     linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px, #0c0e29; }
-html body.page-case main.sc.sc.sc .sc-next-sec > .sc-wrap { width: auto; max-width: 1280px; margin-inline: auto; padding-inline: var(--gutter); }
+html body.page-case main.sc.sc.sc .sc-next-sec > .sc-wrap { width: auto; max-width: 1280px;   }
 html body .cs-list.nx-stack .cs-card { --sh: 0; }
 html body .nx-stack.is-stack .cs-card::before { display: none; }
 main.sc.sc .sc-next-sec h2.sc-next-h { color: #fff; }
-body.page-case main.sc:has(.sc-next-sec) ~ .contact { margin-top: -40px; position: relative; z-index: 2; }
+body.page-case main.sc:has(.sc-next-sec) ~ .contact {  position: relative; z-index: 2; }
 html body .nx-stack.is-stack .cs-card { position: relative; top: auto; }
 html body .nx-stack .st-body { height: auto; }
 /* same folder size as Home and Work, where stack.js fits it to the window: 580px, less on short screens */
@@ -236,13 +208,45 @@ html body .nx-stack .st-in { position: relative; inset: auto; min-height: clamp(
 html body .nx-stack .cs-card:first-child > .st-tab { width: min(100% / 3 - 12px, 168px); }
 html body .nx-stack.is-stack .cs-card .cs-text { height: auto; }
 html body .nx-stack.is-stack .cs-card:focus-visible { outline: 3px solid var(--lime); outline-offset: 6px; border-radius: 24px; }
-@media (max-width: 900px) {
-  main.sc .sc-sec.sc-next-sec { padding: 56px 0 96px; }
+@media (max-width: 899px) {
+
   html body .nx-stack .st-in { min-height: calc(62vw + 268px); }
   html body .nx-stack.is-stack .cs-card .cs-media { flex: 1 1 calc(62vw - 20px); }
 }
-@media (max-width: 600px) {
-  main.sc .sc-sec.sc-next-sec { padding: 40px 0 88px; }
+@media (max-width: 599px) {
+
   html body .nx-stack .st-in { min-height: calc(62vw + 222px); }
   html body .nx-stack.is-stack .cs-card .cs-media { flex-basis: calc(62vw - 16px); }
 }
+
+/* ── Type ── */
+.wt-name { font-size: var(--t-mid); line-height: 1.25; }
+.wt-go { font-size: var(--t-small); line-height: 1.45; }
+.st-tab, .st-slot, .wt-kind { font-size: var(--t-note); line-height: 1.4; }
+
+/* ───────── Spacing ───────── */
+.st-stage + .st-stage { margin-top: var(--sec-y); }
+/* folder: tighter by default so it fits short laptops, 48px margins once there is room */
+html body .is-stack .cs-card .cs-text { padding: var(--s-6) var(--s-5) var(--s-6) var(--s-6); }
+html body .is-stack .cs-card .cs-media { margin: var(--s-6) var(--s-6) var(--s-6) var(--s-4); }
+html body .is-stack .cs-card .cs-title { margin-top: auto; padding-top: var(--s-5); }
+html body .is-stack .cs-card .cs-stats { padding-top: var(--s-5); gap: var(--s-2); }
+html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: var(--s-4); }
+html body .is-stack .cs-card .cs-foot { margin-top: 0; padding-top: var(--s-5); }
+@media (min-width: 1200px) and (min-height: 700px) {
+  html body .is-stack .cs-card .cs-text { padding: var(--s-7) var(--s-6) var(--s-7) var(--s-7); }
+  html body .is-stack .cs-card .cs-media { margin: var(--s-7) var(--s-7) var(--s-7) var(--s-5); }
+  html body .is-stack .cs-card :is(.cs-stats, .cs-foot) { padding-top: var(--s-6); }
+  html body .is-stack .cs-card .cs-stats { gap: var(--s-3); }
+}
+@media (max-width: 899px) {
+  html body .is-stack .cs-card .cs-text { padding: var(--card-pad); }
+  html body .is-stack .cs-card .cs-media { margin: var(--card-pad) var(--card-pad) 0; }
+  html body .is-stack .cs-card .cs-title { margin-top: var(--s-2); padding-top: 0; }
+  html body .is-stack .cs-card :is(.cs-stats, .cs-foot) { padding-top: var(--s-4); }
+}
+@media (max-width: 599px) { html body .is-stack .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) { padding: var(--s-3); } }
+.wt-card { padding: var(--s-3); }
+.wt-meta { gap: var(--s-3); padding: var(--s-4) var(--s-3) var(--s-3); }
+main.sc .sc-sec.sc-next-sec { padding: var(--sec-y) 0 calc(var(--sec-y) + 40px); margin: 0; }
+body.page-case main.sc:has(.sc-next-sec) ~ .contact { margin-top: -40px; }

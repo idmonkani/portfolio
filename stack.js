@@ -51,7 +51,7 @@
     const probe = document.createElement("div");
     probe.style.cssText = "position:fixed;top:0;height:100svh;visibility:hidden"; document.body.append(probe);
     const vh = probe.offsetHeight; probe.remove();
-    const nav = document.querySelector(".header .nav"), narrow = innerWidth <= 900;
+    const nav = document.querySelector(".header .nav"), narrow = innerWidth < 900;
     const bottom = nav ? nav.getBoundingClientRect().bottom : 0;
     const top = Math.round((bottom > 0 && bottom < 120 ? bottom : 60) + (narrow ? 8 : 16));
     stacks.forEach((s) => {
@@ -59,7 +59,7 @@
       const cs = getComputedStyle(s.list), tab = parseFloat(cs.getPropertyValue("--tab-h"));
       s.gap = parseFloat(cs.rowGap);
       /* tabs fill the whole width: the last one then sits flush with the right edge (see .is-full) */
-      s.list.classList.toggle("is-full", innerWidth <= 600 || s.cards.length * 196 >= s.list.clientWidth - 16);
+      s.list.classList.toggle("is-full", innerWidth < 600 || s.cards.length * 196 >= s.list.clientWidth - 16);
       const text = Math.max(...s.bodies.map((b) => { const t = b.querySelector(".cs-text"); t.style.cssText = narrow ? "height:auto" : "height:auto;align-self:start"; const h = t.offsetHeight; t.style.cssText = ""; return h; }));
       const fit = (from) => { const room = vh - from - tab - 16; return { room, h: Math.max(text + (narrow ? 160 : 0), Math.min(room, narrow ? text + innerWidth * .62 : 580)) }; };
       /* heading pinned under the nav, folders right below it. Roomy spacing first, tighter on short screens */
@@ -112,7 +112,7 @@
   let w = innerWidth, h = innerHeight;
   addEventListener("resize", () => {
     /* phones resize when the address bar hides: ignore height-only changes there */
-    if (innerWidth === w && (innerWidth <= 900 || innerHeight === h)) return;
+    if (innerWidth === w && (innerWidth < 900 || innerHeight === h)) return;
     w = innerWidth; h = innerHeight; measure();
   });
   measure();

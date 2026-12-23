@@ -50,7 +50,7 @@
       const ps = getComputedStyle(giant.parentElement);
       const w = giant.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - 4;
       const SX = 1.18; giant.style.setProperty("--sx", SX);
-      giant.style.fontSize = Math.min(300, (96 * w * (matchMedia("(max-width: 600px)").matches ? 0.86 : 1)) / (natural * SX)) + "px";
+      giant.style.fontSize = Math.min(300, (96 * w * (matchMedia("(max-width: 599px)").matches ? 0.86 : 1)) / (natural * SX)) + "px";
     };
     fit(); addEventListener("resize", fit);
     document.fonts && document.fonts.ready.then(fit);
@@ -176,7 +176,7 @@
     7: [[12, 4, -8], [37, 11, 5], [62, 2, -3], [87, 9, 6], [25, 50, 4], [50, 43, -6], [75, 52, 3]],
     8: [[11, 3, -8], [35, 11, 5], [59, 1, -3], [83, 9, 7], [18, 51, 4], [42, 43, -6], [66, 53, 3], [89, 45, -5]],
   };
-  const phoneMQ = matchMedia("(max-width: 720px)");
+  const phoneMQ = matchMedia("(max-width: 599px)");
   function lay(cards) {
     const n = Math.min(cards.length, 8), phone = phoneMQ.matches;
     const row = phone ? Math.round(innerWidth * 0.4 * 1.27) + 14 : 0;   // a print is ~1.27× as tall as it is wide

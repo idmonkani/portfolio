@@ -28,25 +28,25 @@
   <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=136" />
-  <link rel="stylesheet" href="/stack.css?v=26" />
+  <link rel="stylesheet" href="/style.css?v=139" />
+  <link rel="stylesheet" href="/stack.css?v=28" />
   <!-- above-the-fold images: ID photo + the stickers this screen size shows -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-6c8e8a29.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-bd51d639.woff2" crossorigin />
   <link rel="preload" as="image" href="/img/card-dbe595f4.webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="/img/patches/stanza-6d2583ee.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/consumer-7b7710df.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/years-59ab605d.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/hygge-ce80e1ba.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/sustech-aa767789.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/nid-acbf69eb.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/thinker-288072b5.webp" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="/img/patches/sm/stanza-c8d7fa67.webp" media="(max-width: 720px)" />
-  <link rel="preload" as="image" href="/img/patches/sm/years-0ea62091.webp" media="(max-width: 720px)" />
-  <link rel="preload" as="image" href="/img/patches/sm/nid-de118654.webp" media="(max-width: 720px)" />
+  <link rel="preload" as="image" href="/img/patches/stanza-6d2583ee.webp" media="(min-width: 600px)" />
+  <link rel="preload" as="image" href="/img/patches/consumer-7b7710df.webp" media="(min-width: 600px)" />
+  <link rel="preload" as="image" href="/img/patches/years-59ab605d.webp" media="(min-width: 600px)" />
+  <link rel="preload" as="image" href="/img/patches/hygge-ce80e1ba.webp" media="(min-width: 600px)" />
+  <link rel="preload" as="image" href="/img/patches/sustech-aa767789.webp" media="(min-width: 600px)" />
+  <link rel="preload" as="image" href="/img/patches/nid-acbf69eb.webp" media="(min-width: 600px)" />
+  <link rel="preload" as="image" href="/img/patches/thinker-288072b5.webp" media="(min-width: 600px)" />
+  <link rel="preload" as="image" href="/img/patches/sm/stanza-c8d7fa67.webp" media="(max-width: 599px)" />
+  <link rel="preload" as="image" href="/img/patches/sm/years-0ea62091.webp" media="(max-width: 599px)" />
+  <link rel="preload" as="image" href="/img/patches/sm/nid-de118654.webp" media="(max-width: 599px)" />
   <!-- stickers: phones get a small file with just the three they show -->
-  <script>(function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = matchMedia("(max-width: 720px)").matches ? "/patches-sm.css?v=4" : "/patches.css?v=7"; document.head.appendChild(l); })();</script>
-  <noscript><link rel="stylesheet" href="patches.css?v=7" /></noscript>
+  <link rel="stylesheet" href="patches-sm.css?v=4" media="(max-width: 599px)" />
+  <link rel="stylesheet" href="patches.css?v=7" media="(min-width: 600px)" />
 <script>
   // hold the hero back until the loader lifts (safety net if scripts fail)
   // the intro plays once per browser session; later visits to Home skip it
@@ -64,7 +64,7 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
-  <link rel="stylesheet" href="/motion.css?v=3" />
+  <link rel="stylesheet" href="/motion.css?v=4" />
   <script>addEventListener("pagereveal", function (e) { try { var a = navigation.activation; if (e.viewTransition && a.navigationType === "traverse" && a.entry.index < a.from.index) e.viewTransition.types.add("back"); } catch (_) {} });</script>
 </head>
 <body>
@@ -362,10 +362,10 @@
   <!-- voiceover paused for now: restore with <script src="vo.js"></script> -->
   <script src="/loader.js?v=6" defer></script>
 
-  <script src="/script.js?v=29" defer></script>
-  <script src="/stack.js?v=9" defer></script>
+  <script src="/script.js?v=30" defer></script>
+  <script src="/stack.js?v=10" defer></script>
   <script src="/lanyard.js?v=3" defer></script>
-  <script src="/motion.js?v=2" defer></script>
+  <script src="/motion.js?v=3" defer></script>
   <script type="speculationrules">
   {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}]}, "eagerness": "eager"}]}
   </script>

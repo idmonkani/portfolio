@@ -43,7 +43,7 @@ function fitGiant() {
   const ps = getComputedStyle(giant.parentElement);
   const w = giant.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - 4;
   giant.style.setProperty("--sx", GIANT_SX);
-  giant.style.fontSize = Math.min(300, (96 * w * (matchMedia("(max-width: 600px)").matches ? 0.86 : 1)) / (natural * GIANT_SX)) + "px";
+  giant.style.fontSize = Math.min(300, (96 * w * (matchMedia("(max-width: 599px)").matches ? 0.86 : 1)) / (natural * GIANT_SX)) + "px";
 }
 fitGiant();
 addEventListener("resize", fitGiant);
@@ -534,7 +534,7 @@ setInterval(tick, 15000);
   const layer = $(".intro .tokens");
   if (!layer) return;
   const stickers = $$(".stk-wrap", layer);
-  const mq = matchMedia("(max-width: 720px)");
+  const mq = matchMedia("(max-width: 599px)");
   const key = () => "ac-patches3-" + (mq.matches ? "m" : "d");
   const load = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; } };
   const save = (all) => { try { localStorage.setItem(key(), JSON.stringify(all)); } catch {} };

@@ -22,422 +22,216 @@
   <meta property="og:image:alt" content="Stanza Comms by Animesh Chandra" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" as="image" href="/img/comms/hero-mock-6b0c9357-1800.webp" imagesrcset="/img/comms/hero-mock-6b0c9357-1000.webp 1000w, /img/comms/hero-mock-6b0c9357-1800.webp 1800w, /img/comms/hero-mock-6b0c9357-2880.webp 2880w" imagesizes="100vw" media="(min-width: 601px)" />
+  <link rel="preload" as="image" href="/img/comms/hero-mock-6b0c9357-1800.webp" imagesrcset="/img/comms/hero-mock-6b0c9357-1000.webp 1000w, /img/comms/hero-mock-6b0c9357-1800.webp 1800w, /img/comms/hero-mock-6b0c9357-2880.webp 2880w" imagesizes="100vw" media="(min-width: 600px)" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/poppins-fffe793f.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/poppins-7e48d54b.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-bd51d639.woff2" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=136" />
-  <link rel="stylesheet" href="/cx.css?v=140" />
-  <link rel="stylesheet" href="/stack.css?v=26" />
+  <link rel="stylesheet" href="/style.css?v=139" />
+  <link rel="stylesheet" href="/cx.css?v=143" />
+  <link rel="stylesheet" href="/stack.css?v=28" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
   <style>
-    .al-hero { background: linear-gradient(180deg, #17816d 0%, #2a9883 55%, #4cb29d 100%); padding-bottom: 0; }
-    .al-hero .sc-hero-mock { width: calc(100% + 2 * var(--gutter)); max-width: none; margin: 40px calc(-1 * var(--gutter)) 0; }
-    .al-badge { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; margin-bottom: 24px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); font-size: var(--fs-label); font-weight: 500; }
-    .sc .al-white .sc-card { background: #fff; }
-    .al-focus .sc-tag { margin-bottom: 16px; }
-    .al-tabimg { aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 32px; background: #1c1c1c; border-radius: 24px; overflow: hidden; }
-    .al-ideaimg { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .sc-video.al-gap { margin-top: 40px; }
-    .al-dec { margin-top: 40px; }
-    .al-dec + .al-dec { margin-top: 120px; }
-    .al-dec .sc-h3 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); }
-    .al-dl { font-size: var(--fs-lead); line-height: var(--lh-lead); }
-    .al-why, .al-con { font-size: var(--fs-body); line-height: var(--lh-body); }
-    .al-steps b { font-size: var(--fs-h4); line-height: var(--lh-h4); }
-    .al-dl { margin: 16px 0 0; color: rgba(0,0,0,.5); max-width: none; }
-    .al-why, .al-con { position: relative; margin: 40px 0 0; padding: 24px; background: var(--sc-tint); color: var(--brand); }
-    .al-con { margin-top: 16px; padding: 24px; background: #fafafa; color: #4a4a4a; }
-    .al-why::after, .al-con::after { content: ""; position: absolute; inset: 0; border-left: 3px solid var(--brand); pointer-events: none; }
-    .al-con::after { border-color: #4a4a4a; }
-    .al-why b, .al-con b { font-weight: 600; }
-    .al-fig { margin: 0; }
-    .al-fig.full { grid-column: 1 / -1; }
-    .al-fig figcaption { margin-top: 16px; font-size: var(--fs-small); line-height: var(--lh-small); font-style: italic; color: var(--sc-soft); max-width: none; }
-    .al-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
-    .al-panel { position: relative; aspect-ratio: 586 / 400; container-type: size; background: #f5f7ff; overflow: clip; border-radius: 24px; }
-    .al-panel::after { content: ""; position: absolute; inset: 0; border: .5px solid var(--brand); border-radius: inherit; pointer-events: none; z-index: 3; }
-    .al-panel.full { aspect-ratio: 1204 / 400; }
-    .al-panel.full.d1 { aspect-ratio: 1204 / 560; }
-    .al-panel.tall { aspect-ratio: 586 / 733; }
-    .al-panel.full.d4 { aspect-ratio: 1204 / 600; }
-    .al-panel.d5, .al-panel.d6 { aspect-ratio: 586 / 600; }
-    .al-dec video { cursor: pointer; }
-    .al-panel > img, .al-panel > video { position: absolute; display: block; height: auto; max-width: none; }
-    .al-panel > img + img { z-index: 1; }
-    .al-panel > video { aspect-ratio: 4 / 5; object-fit: cover; }
-    .al-panel .fill { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
-    .al-v6 { position: absolute; left: 0; right: 0; top: 3cqh; height: 95cqh; }
-    .al-v6 .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .al-opt .sc-t { margin-top: 16px; }
-    .al-muted { background: #eef0f3; color: rgba(0,0,0,.55); }
-    .al-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: var(--fs-body); }
-    .al-steps b { width: 100%; font-weight: 600; margin-bottom: 8px; }
-    .al-steps span { padding: 8px 16px; border-radius: 999px; background: var(--sc-tint); color: var(--brand); font-weight: 500; }
-    .al-steps i { font-style: normal; color: var(--sc-soft); }
-    .al-tabimg { margin-top: 24px; }
-    .al-stats .sc-card { padding: 40px; }
-    .al-stats .sc-num { display: block; margin: 16px 0 32px; color: var(--brand); }
-    .al-stats .sc-t + .sc-p { margin-top: 16px; }
-    .al-list { margin: 16px 0 0; padding-left: 24px; font-size: var(--fs-body); line-height: 32px; }
-    .al-focus .sc-tag { margin-bottom: 16px; }
-    /* ── Comms · calm pass (2026-12-18): Sybil palette (charcoal #111416, navy #24479e, teal #4ec3b0), one iPhone 15 frame ── */
-    .cm-hero { position: relative; padding-bottom: 0; overflow: hidden; color: #fff;
+    /* Sybil palette: charcoal #111416, navy #24479e, teal #4ec3b0 */
+    /* ── Hero: --pw is the phone's width, everything around it follows ── */
+    .cm-hero { color: #fff;
       background: radial-gradient(60% 70% at 18% 0%, rgba(36, 71, 158, .55) 0%, rgba(36, 71, 158, 0) 70%),
                   radial-gradient(50% 60% at 88% 78%, rgba(78, 195, 176, .22) 0%, rgba(78, 195, 176, 0) 70%),
                   #0c0f11; }
     .cm-hero .sc-kicker { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.04); color: rgba(255,255,255,.86); }
+    .cm-hero .sc-hero-h, .cm-hero .sc-result { text-wrap: balance; }
     .cm-hero .sc-hero-h .serif { color: #8fdccb; }
-    .cm-flowhero { position: relative; height: 600px; width: calc(100% + 2 * var(--gutter)); margin: 48px calc(-1 * var(--gutter)) 0; }
-    .cm-fh-word { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font-size: 240px; line-height: 1; font-weight: 700; letter-spacing: .04em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(143, 220, 203, .16), rgba(143, 220, 203, 0) 85%); -webkit-background-clip: text; background-clip: text; pointer-events: none; }
+    .cm-hero .sc-result b { display: block; margin-bottom: var(--s-1); font-weight: 400; color: #fff; }
+    .cm-flowhero { --pw: clamp(14.375rem, 11.667rem + 11.111vw, 20rem); position: relative; height: clamp(32.5rem, 30.1rem + 9.877vw, 37.5rem); width: calc(100% + 2 * var(--gutter)); margin: var(--block) calc(-1 * var(--gutter)) 0; }
+    .cm-fh-word { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font-size: clamp(6rem, 1.667rem + 17.778vw, 15rem); line-height: 1; font-weight: 700; letter-spacing: .04em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(143, 220, 203, .16), rgba(143, 220, 203, 0) 85%); -webkit-background-clip: text; background-clip: text; pointer-events: none; }
     .cm-fh-grid { position: absolute; left: -10%; right: -10%; bottom: 0; height: 280px; background-image: linear-gradient(rgba(143, 220, 203, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 220, 203, .12) 1px, transparent 1px); background-size: 64px 64px; transform: perspective(400px) rotateX(58deg); transform-origin: bottom; -webkit-mask-image: radial-gradient(60% 90% at 50% 100%, #000 0%, transparent 75%); mask-image: radial-gradient(60% 90% at 50% 100%, #000 0%, transparent 75%); }
-    .cm-fh-phone { position: absolute; left: 50%; top: 72px; width: 320px; transform: translateX(-50%); z-index: 2; container-type: inline-size; }
+    .cm-fh-phone { position: absolute; left: 50%; top: 72px; width: var(--pw); transform: translateX(-50%); z-index: 2; container-type: inline-size; }
     .cm-fh-phone::before { content: ""; position: absolute; inset: -30% -90% -10%; z-index: -1; background: radial-gradient(closest-side, rgba(36, 71, 158, .75), rgba(78, 195, 176, .22) 55%, rgba(78, 195, 176, 0)); }
     .cm-fh-phone .cm-ph { box-shadow: inset 0 0 0 1px #3a3a3c, 0 0 0 1px rgba(143, 220, 203, .4); }
-    .cm-fh-card { position: absolute; z-index: 3; width: 240px; padding: 20px; border-radius: 20px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); text-align: left; }
-    .cm-fh-in { left: calc(50% - 540px); top: 168px; width: 260px; }
-    .cm-fh-stat { left: calc(50% - 440px); top: 372px; width: 200px; }
-    .cm-fh-out { right: calc(50% - 520px); top: 336px; width: 220px; }
     .cm-scr { position: relative; overflow: hidden; border-radius: 12cqw; }
-    .cm-scr img { border-radius: 0; }
+    .cm-ph .cm-scr img { border-radius: 0; }
     .cm-tap { position: absolute; left: 76.5%; top: 11.3%; width: 13cqw; height: 13cqw; margin: -6.5cqw 0 0 -6.5cqw; border-radius: 50%; border: 2px solid #8fdccb; animation: cm-tap 2.4s cubic-bezier(.2, .7, .3, 1) infinite; pointer-events: none; }
     @keyframes cm-tap { 0% { transform: scale(.9); opacity: 1; box-shadow: 0 0 0 0 rgba(143, 220, 203, .5); } 70%, 100% { transform: scale(1.25); opacity: 0; box-shadow: 0 0 0 6px rgba(143, 220, 203, 0); } }
-    @media (prefers-reduced-motion: reduce) { .cm-tap { animation: none; } }
-    .cm-fh-call { position: absolute; z-index: 3; left: calc(50% + 200px); top: 128px; width: 220px; padding: 16px 20px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); text-align: left; }
-    .cm-fh-call::before { content: ""; position: absolute; right: 100%; top: 50%; width: 112px; height: 1px; background: linear-gradient(90deg, #8fdccb, rgba(143, 220, 203, .2)); }
-    .cm-fh-call::after { content: ""; position: absolute; right: calc(100% + 108px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #8fdccb; }
-    .cm-fh-call p { margin: 4px 0 0; font-size: 14px; line-height: 24px; color: rgba(255, 255, 255, .86); }
-    .cm-fh-k { display: block; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8fdccb; }
-    .cm-fh-card p { margin: 8px 0 0; font-size: var(--fs-small); line-height: var(--lh-small); color: rgba(255, 255, 255, .8); }
-    .cm-fh-card b { display: block; margin-top: 8px; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; color: #fff; }
-    .cm-fh-stat p { margin-top: 0; color: rgba(255, 255, 255, .6); }
-    .cm-fh-card ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
-    .cm-fh-card li { display: flex; align-items: center; gap: 12px; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 500; color: #fff; }
-    .cm-fh-card li svg { width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: rgba(78, 195, 176, .2); color: #8fdccb; flex: none; }
-    @media (max-width: 1280px) {
-      .cm-fh-in { left: 3%; width: 240px; }
-      .cm-fh-stat { left: 9%; }
-      .cm-fh-out { right: 4%; }
-    }
-    @media (max-width: 1100px) { .cm-fh-stat { display: none; } .cm-fh-in { width: 220px; } .cm-fh-out { width: 200px; } }
-    /* iPhone 15 frame: one radius everywhere (scales with the phone) */
-    .cm-shot, .cm-sybil-ph figure { container-type: inline-size; }
-    .cm-ph { position: relative; padding: 3cqw; border-radius: 15cqw; background: #151515; box-shadow: inset 0 0 0 1px #2e2e30, 0 0 0 1px rgba(0,0,0,.08); }
-    .cm-ph::before { content: ""; position: absolute; z-index: 2; top: 5.6cqw; left: 50%; width: 27cqw; height: 7.6cqw; transform: translateX(-50%); border-radius: 999px; background: #000; }
-    .cm-ph img { display: block; width: 100%; height: auto; border-radius: 12cqw; }
-
-    /* AI marks, in Sybil colours */
-    .cm-ai { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); background: linear-gradient(110deg, #1c2a52 0%, #1d3440 30%, #2b6b63 50%, #1d3440 70%, #1c2a52 100%); background-size: 300% 100%; color: #fff; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; flex: none; animation: cm-ping 3.2s ease-in-out infinite; }
-    .cm-ai::before { content: ""; width: 12px; height: 18px; flex: none; background: url("/img/comms/sybil-mark-90cd55cd.webp") center / contain no-repeat; }
-    @keyframes cm-ping { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
-    @media (prefers-reduced-motion: reduce) { .cm-ai { animation: none; } }
-    .cm-pin { position: absolute; z-index: 3; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: rgba(17, 20, 22, .86); color: #fff; font-style: normal; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
-    .cm-pin::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ec3b0; }
-    .cm-key { display: flex; align-items: center; gap: 12px; margin: 24px 0 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--sc-soft); }
-
-    /* Boards: quiet canvas, screens first, words under them */
-    .cm-board { margin: 56px 0 0; padding: 40px 48px 48px; border-radius: 24px; background: var(--sc-alt); }
-    .sc-sec.alt .cm-board { background: #fff; }
-    .cm-board-t { margin: 0 0 48px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
-    .cm-board-c { margin: 40px 0 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--sc-soft); }
-    .cm-shots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 32px; }
-    .cm-shot { position: relative; display: flex; flex-direction: column; flex: 1 1 0; min-width: 184px; max-width: 248px; }
-    .cm-board.is-3 .cm-shots { gap: 56px 48px; }
-    .cm-shots[style*="--n:5"] { gap: 48px 24px; }
-    .cm-shots[style*="--n:5"] .cm-shot { min-width: 160px; }
-    @container (max-width: 228px) { .cm-pin { width: 20px; height: 20px; padding: 0; font-size: 0; gap: 0; background: rgba(78, 195, 176, .12); border: 2px solid #4ec3b0; } .cm-pin::before { display: none; } }
-    .cm-shot .cm-ph { order: 0; }
-    .cm-shot-h { order: -1; display: flex; justify-content: center; height: 32px; margin-bottom: 16px; }
-    .cm-shots:has(.cm-shot-h) .cm-shot:not(:has(.cm-shot-h))::before { content: ""; order: -1; height: 48px; flex: none; }
-    .cm-shot h4 { order: 2; margin: 24px 0 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -.005em; color: #141414; }
-    .cm-shot > p, .cm-shot > ul { order: 3; }
-    .cm-shot > p { margin: 4px 0 0; font-size: 14px; line-height: 24px; color: #6b6b6b; }
-    .cm-shot.is-no .cm-ph { opacity: .5; }
-    .cm-swipe { display: none; }
-    .sc-dec .cm-board { margin-top: 40px; }
-
-    /* Option notes */
-    .cm-pc { list-style: none; margin: 16px 0 0; padding: 16px 0 0; display: grid; gap: 8px; border-top: 1px solid rgba(0,0,0,.08); }
-    .cm-pc li { position: relative; padding-left: 20px; font-size: var(--fs-small); line-height: var(--lh-small); color: #4a4a4a; }
-    .cm-pc li::before { position: absolute; left: 0; top: 0; color: #9a9a9a; }
-    .cm-pc .is-pro::before { content: "+"; color: #2f8f7f; }
-    .cm-pc .is-con::before { content: "–"; }
-    .cm-ship { margin: 32px 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: #4a4a4a; }
-    .cm-ship b { color: #141414; font-weight: 600; }
-    .cm-tag { display: inline-flex; margin-bottom: 16px; }
-    .cm-fixes { margin: 0 0 12px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
-    .sc .cm-plain .sc-card { background: var(--sc-alt); border: 0; box-shadow: none; }
-    .sc .sc-body > .sc-brief { margin-top: 64px; padding: 72px 64px; }
-    .cm-why-out { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 16px 0 0; }
-    .cm-why-out div { display: flex; align-items: baseline; gap: 8px; }
-    .cm-why-out dt { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-    .cm-why-out dd { margin: 0; font-size: 14px; line-height: 24px; color: #4a4a4a; }
-    @media (max-width: 600px) { .sc .sc-body > .sc-brief { margin-top: 40px; padding: 48px 24px; } .cm-why-out { flex-direction: column; } }
-    main.sc { --fs-small: 14px; }
-    @media (max-width: 1024px) { main.sc { --fs-lead: 16px; --fs-chip: 14px; } }
-    @media (max-width: 600px) { main.sc { --fs-h2: 28px; --lh-h2: 36px; --fs-h4: 18px; --fs-body: 16px; --lh-body: 24px; --fs-label: 14px; } }
-    @media (max-width: 600px) {
-      main.sc.sc-m.sc-m.sc-m.sc-m.sc-m { --fs-display: 24px; --lh-display: 32px; --fs-h2: 22px; --lh-h2: 28px; --fs-h3: 18px; --lh-h3: 24px; --fs-h4: 16px; --lh-h4: 24px; --fs-lead: 16px; --lh-lead: 24px; --fs-body: 14px; --lh-body: 24px; --fs-small: 14px; --lh-small: 20px; --fs-label: 12px; }
-      main.sc.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-h, .sc-h.sc-h-75) { font-size: 22px; line-height: 28px; }
-      main.sc.sc-m.sc-m.sc-m.sc-m.sc-m :is(h2.sc-h3, h3.sc-h3) { font-size: 18px; line-height: 24px; }
-      main.sc.sc-m.sc-m.sc-m.sc-m.sc-m :is(.sc-sub, h3.sc-t, h4.sc-t, h4.sc-sub, .sc-t, .sc-t .hl, em.hl) { font-size: 16px; line-height: 24px; }
-    }
-    @media (max-width: 900px) {
-      .cm-flowhero { height: clamp(368px, 52vw, 440px); margin-top: 24px; }
-      .cm-fh-word { font-size: 88px; top: 16px; }
-      .cm-fh-phone { width: clamp(248px, 36vw, 300px); top: 48px; }
+    .cm-fh-card, .cm-fh-call { position: absolute; z-index: 3; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); text-align: left; }
+    .cm-fh-k { display: block; font-size: var(--t-label); line-height: 1.35; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8fdccb; }
+    .cm-fh-call p { margin: 0; font-size: var(--t-small); line-height: 1.45; color: rgba(255, 255, 255, .86); }
+    @media (max-width: 899px) {
       .cm-fh-phone .cm-ph { -webkit-mask-image: linear-gradient(#000 52%, transparent 88%); mask-image: linear-gradient(#000 52%, transparent 88%); }
       .cm-fh-phone::before { inset: -20% -40% 0; }
-      .sc .cm-fh-card { display: none; }
-      .cm-flowhero .cm-fh-call { display: flex; align-items: center; gap: 8px; left: 50%; right: auto; top: auto; bottom: 24px; width: max-content; max-width: calc(100% - 48px); transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; }
-      .cm-fh-call::before, .cm-fh-call::after, .cm-fh-call .cm-fh-k { display: none; }
-      .cm-fh-call p { margin: 0; font-size: 14px; line-height: 20px; }
+      .cm-fh-card, .cm-fh-call .cm-fh-k { display: none; }
+      .cm-fh-call { left: 50%; bottom: 24px; width: max-content; max-width: calc(100% - 48px); transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; }
       .cm-fh-call p::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #8fdccb; vertical-align: 1px; }
     }
-    .sc .cm-principle { background: var(--sc-alt); }
-    @media (prefers-reduced-motion: reduce) { .cm-who.ai { animation: none; } }
-    .cm-why { margin-top: 40px; max-width: 720px; padding-left: 20px; border-left: 2px solid var(--brand); }
-    .cm-why span { display: block; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
-    .cm-why p { margin: 8px 0 0; font-size: 16px; line-height: 28px; color: #141414; }
-    .cm-why + .cm-ship { margin-top: 24px; }
-
-    /* Sybil takeover */
-    .cm-sybil { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin: 64px 0 0; padding: 64px; border-radius: 24px; color: #fff;
-      background: radial-gradient(70% 80% at 90% 10%, rgba(36, 71, 158, .5) 0%, rgba(36, 71, 158, 0) 70%), radial-gradient(60% 60% at 70% 100%, rgba(78, 195, 176, .18) 0%, rgba(78, 195, 176, 0) 70%), #0c0f11; }
-    .cm-sybil h3 { margin: 24px 0 16px; font-weight: 600; font-size: 32px; line-height: 40px; letter-spacing: -.01em; }
-    .cm-sybil h3 .serif { color: #8fdccb; }
-    .cm-sybil-t > p { margin: 0; max-width: 400px; font-size: var(--fs-body); line-height: var(--lh-body); color: rgba(255,255,255,.64); }
-    .cm-sybil ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
-    .cm-sybil li { display: flex; align-items: center; gap: 12px; font-size: var(--fs-body); line-height: 24px; color: rgba(255,255,255,.86); }
-    .cm-sybil li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8fdccb; flex: none; }
-    .cm-sybil-ph { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-    .cm-sybil-ph figure { margin: 0; }
-    .cm-sybil-ph .cm-ph { box-shadow: inset 0 0 0 1px #2e2e30, 0 0 0 1px rgba(255,255,255,.1); }
-    .cm-sybil-v1 .cm-ph { opacity: .6; }
-    .cm-sybil figcaption { margin: 20px 0 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); }
-    .cm-sybil-v2 figcaption { color: #8fdccb; }
-    .cm-sybil figcaption { text-align: center; }
-    .cm-shot h4, .cm-shot > p, .cm-shot > ul { padding: 0 8px; }
-    .cm-shot > .cm-pc { margin-top: 24px; padding-top: 24px; gap: 12px; }
-    html body .sc .sc-grid-2:is(.cm-plain, .cm-white, .cm-learn) { gap: 24px; }
-    .cm-hero .sc-result { color: rgba(255,255,255,.72); }
-    .cm-hero .sc-result b { color: #fff; }
-
-    /* Journey, quiet */
-    .cm-journey { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-    .cm-journey::before { content: ""; position: absolute; left: 6px; right: 6px; top: 9.5px; height: 1px; background: rgba(0,0,0,.14); }
-    .cm-journey li { display: flex; flex-direction: column; }
-    .cm-jd { position: relative; display: flex; align-items: center; gap: 12px; }
-    .cm-jd i { width: 16px; height: 16px; flex: none; border-radius: 50%; font-size: 0; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), 0 0 0 6px var(--sc-alt); }
-    .cm-journey .is-win .cm-jd i { background: var(--brand); box-shadow: 0 0 0 6px var(--sc-alt); }
-    .cm-jd b { padding-right: 8px; background: var(--sc-alt); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); white-space: nowrap; }
-    .cm-jc { flex: 1; margin-top: 20px; padding: 24px; background: #fff; border-radius: 20px; }
-    .cm-jc h3 { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; }
-    .cm-jc p { margin: 8px 0 0; font-size: var(--fs-small); line-height: var(--lh-small); color: #4a4a4a; }
-
-    /* Who leads */
-    .cm-split { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 20px; }
-    .sc-sec:not(.alt) .cm-split { background: var(--sc-alt); }
-    .cm-row { display: grid; grid-template-columns: 260px 160px 1fr; gap: 24px; align-items: center; padding: 20px 32px; }
-    .cm-row + .cm-row { border-top: 1px solid rgba(0,0,0,.06); }
-    .cm-step { font-weight: 600; font-size: var(--fs-body); line-height: var(--lh-body); }
-    .cm-who { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; background: rgba(0,0,0,.05); color: #3a3a3a; }
-    .cm-who.ai { height: 28px; padding: 0 12px 0 8px; border: 1px solid rgba(255, 255, 255, .12); background: linear-gradient(110deg, #1c2a52 0%, #1d3440 30%, #2b6b63 50%, #1d3440 70%, #1c2a52 100%); background-size: 300% 100%; color: #fff; font-weight: 600; animation: cm-ping 3.2s ease-in-out infinite; }
-    .cm-who.ai::before { content: ""; width: 10px; height: 16px; background: url("/img/comms/sybil-mark-90cd55cd.webp") center / contain no-repeat; }
-    .cm-who.hu { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); color: #141414; }
-    .cm-who.hu, .cm-who.gr { height: 28px; padding: 0 12px; }
-    .cm-changed { margin-bottom: 40px; }
-    .cm-changed .sc-h3 { margin: 0 0 24px; }
-    .cm-attr { margin: 12px 0 0; font-size: var(--fs-small); line-height: var(--lh-small); color: #4a4a4a; }
-    .cm-how { font-size: var(--fs-small); line-height: var(--lh-small); color: #4a4a4a; }
-    .cm-sub-h { margin: 120px 0 0; }
-
-    /* Failures */
-    .cm-fails { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .cm-fail { padding: 32px; background: #fff; border-radius: 20px; }
-    .cm-fn { display: block; margin-bottom: 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; color: var(--sc-soft); }
-    .cm-fail h3 { margin: 0; font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: 600; }
-    .cm-fail p { margin: 12px 0 0; font-size: var(--fs-body); line-height: var(--lh-body); color: #4a4a4a; }
-    .cm-fail p b { color: #141414; font-weight: 600; }
-    .cm-fail .cm-cost { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,.06); font-size: var(--fs-small); line-height: var(--lh-small); color: #141414; }
-
-    /* Approval flow + funnel */
-    .sc-q-flow.cm-flow { grid-template-columns: repeat(4, 1fr); }
-    .cm-flow .sc-q-k i { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--brand); color: #fff; font-style: normal; font-size: 12px; }
-    .cm-funnel { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; background: #fff; border-radius: 20px; }
-    .sc-sec:not(.alt) .cm-funnel { background: var(--sc-alt); }
-    .cm-funnel div { padding: 24px 32px; }
-    .cm-funnel div + div { border-left: 1px solid rgba(0,0,0,.06); }
-    .cm-funnel b { display: block; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; }
-    .cm-funnel span { display: block; margin-top: 4px; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--sc-soft); }
-    .sc .cm-white .sc-card, .cm-guard .sc-ai-col, .cm-guard .sc-ai-col.is-ai { background: #fff; }
-    .sc-q-flow.cm-flow { gap: 16px; }
-    .sc .cm-flow .sc-q-step { padding: 24px; border: 0; border-radius: 16px; background: #fff; }
-    .al-stats .sc-card { display: flex; flex-direction: column; padding: 32px; }
-    .al-stats .sc-tag { padding: 0; background: none; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
-    .sc .al-stats .sc-num { margin: 16px 0 8px; font-size: 48px; line-height: 56px; letter-spacing: -.02em; }
-    .sc .al-stats .sc-card .sc-t { font-size: 16px; line-height: 24px; font-weight: 600; }
-    .sc .al-stats .sc-card .sc-t + .sc-p { margin-top: 8px; font-size: 14px; line-height: 24px; color: #6b6b6b; }
-    @media (max-width: 600px) { .sc.sc-m .cm-flow .sc-q-step { padding: 20px; } .al-stats .sc-num { font-size: 40px; line-height: 48px; } }
-    .sc .sc-body > .cm-sub-h + .sc-lead { margin-top: 12px; }
-    .sc .sc-body > .sc-lead + .cm-proc { margin-top: 32px; }
-    .sc .sc-body > * + .cm-sub-h { margin-top: 64px; }
-    .cm-proc { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: none; }
-    .cm-proc li { position: relative; padding: 24px; border-radius: 20px; background: #fff; }
-    .cm-proc li + li::before { content: ""; position: absolute; left: -16px; top: 36px; width: 16px; height: 1px; background: rgba(0,0,0,.16); }
-    .cm-pn-n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 12px; line-height: 16px; font-weight: 600; }
-    .cm-proc h4 { margin: 20px 0 0; font-size: 16px; line-height: 24px; font-weight: 600; }
-    .cm-proc p { margin: 8px 0 0; font-size: 14px; line-height: 24px; color: #4a4a4a; }
-    .cm-journey { grid-template-columns: repeat(6, 1fr) !important; }
-    @media (max-width: 1100px) { .cm-proc { grid-template-columns: 1fr 1fr; } .cm-proc li::before { display: none; } .cm-journey { grid-template-columns: 1fr !important; } }
-    @media (max-width: 600px) { .cm-proc { grid-template-columns: 1fr; } .cm-proc li { padding: 20px; } }
-    .cm-learn > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-    @media (max-width: 1100px) {
-      .cm-journey { grid-template-columns: 1fr; gap: 16px; }
-      .cm-journey::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 1px; height: auto; }
-      .cm-journey li { display: grid; grid-template-columns: 16px 1fr; column-gap: 16px; }
-      .cm-jd { display: contents; }
-      .cm-jd b { grid-column: 2; grid-row: 1; align-self: center; background: none; }
-      .cm-jd i { grid-column: 1; grid-row: 1; align-self: center; }
-      .cm-jc { grid-column: 2; margin-top: 8px; }
-      .cm-row { grid-template-columns: 200px 140px 1fr; padding: 16px 24px; }
-      .cm-sybil { grid-template-columns: 1fr; gap: 48px; padding: 48px; }
-      .cm-sybil-ph { max-width: 520px; }
+    @media (min-width: 900px) {
+      .cm-fh-card { padding: 20px; border-radius: var(--cs-r); }
+      .cm-fh-in { left: max(3%, calc(50% - 540px)); top: 168px; width: 260px; }
+      .cm-fh-stat { left: max(6%, calc(50% - 440px)); top: 372px; width: 200px; }
+      .cm-fh-out { right: max(4%, calc(50% - 520px)); top: 336px; width: 220px; }
+      .cm-fh-card p { margin: 8px 0 0; font-size: var(--t-small); line-height: 1.45; color: rgba(255, 255, 255, .8); }
+      .cm-fh-card b { display: block; margin-top: 8px; font-size: var(--t-h3); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+      .cm-fh-stat p { margin-top: 0; color: rgba(255, 255, 255, .6); }
+      .cm-fh-card ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+      .cm-fh-card li { display: flex; align-items: center; gap: 12px; font-size: var(--t-small); line-height: 1.45; font-weight: 500; }
+      .cm-fh-card li svg { flex: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: rgba(78, 195, 176, .2); color: #8fdccb; }
+      .cm-fh-call { left: calc(50% + var(--pw) * .625); top: calc(72px + var(--pw) * .175); width: 220px; padding: 16px 20px; border-radius: var(--cs-r); }
+      .cm-fh-call p { margin-top: 4px; }
+      .cm-fh-call::before { content: ""; position: absolute; right: 100%; top: 50%; width: calc(var(--pw) * .35); height: 1px; background: linear-gradient(90deg, #8fdccb, rgba(143, 220, 203, .2)); }
+      .cm-fh-call::after { content: ""; position: absolute; right: calc(100% + var(--pw) * .35 - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #8fdccb; }
     }
-    @media (max-width: 900px) {
-      .cm-fh-card { background: rgba(12, 15, 17, .82); }
-      .cm-fails { grid-template-columns: 1fr; }
-      .cm-row { grid-template-columns: 1fr auto; }
-      .cm-how { grid-column: 1 / -1; }
-      .cm-funnel { grid-template-columns: 1fr 1fr; }
-      .cm-funnel div:nth-child(3) { border-left: 0; }
-      .cm-funnel div:nth-child(n+3) { border-top: 1px solid rgba(0,0,0,.06); }
-      .sc-q-flow.cm-flow { grid-template-columns: 1fr 1fr; }
-      .cm-board { padding: 24px 0 32px 24px; border-radius: 20px; }
-      .cm-board-t, .cm-board-c, .cm-swipe { padding-right: 24px; }
-      .cm-board-t { margin-bottom: 24px; }
-      .cm-shots, .cm-board.is-3 .cm-shots { flex-wrap: nowrap; justify-content: flex-start; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 24px 4px 0; scrollbar-width: none; }
-      .cm-shots::-webkit-scrollbar { display: none; }
-      .cm-shot { flex: 0 0 200px; min-width: 0; max-width: none; scroll-snap-align: start; }
-      .cm-swipe { display: block; margin: 24px 0 0; font-size: 12px; line-height: 16px; color: var(--sc-soft); }
-      .cm-flowhero { height: 520px; margin-top: 32px; }
-      .cm-fh-word { font-size: 96px; top: 24px; }
-      .cm-fh-phone { width: 230px; top: 64px; }
-      .cm-fh-card, .cm-fh-call { display: none; }
-      .cm-fh-in { display: block; left: 16px; top: 330px; width: 184px; padding: 16px; }
-      .cm-fh-in p { font-size: 14px; line-height: 20px; }
-      .cm-fh-out { display: block; right: 16px; top: 140px; width: 152px; padding: 16px; }
-      .cm-fh-out li { font-size: var(--fs-small); line-height: var(--lh-small); }
-      .cm-sub-h { margin-top: 80px; }
-    }
-    @media (max-width: 600px) {
-      .cm-board { margin-top: 32px; }
-      .cm-key { align-items: flex-start; }
-      .cm-jc { padding: 20px; }
-      .cm-fail { padding: 24px 20px; }
-      .cm-row { padding: 16px 20px; }
-      .cm-funnel div { min-width: 0; padding: 16px; }
-      .cm-funnel b { font-size: 24px; line-height: 32px; }
-      .sc-q-flow.cm-flow { grid-template-columns: 1fr; }
-      .cm-sybil { padding: 32px 24px; margin-top: 40px; gap: 32px; }
-      .cm-sybil h3 { font-size: 24px; line-height: 32px; }
-      .cm-sybil-ph { gap: 16px; }
-      .cm-sub-h { margin-top: 64px; }
-    }
-  
-    .cm-center .cm-shot h4, .cm-center .cm-shot > p { text-align: center; }
+    /* ── iPhone frame: every radius scales with the phone ── */
+    .cm-z, .cm-sybil-ph figure { container-type: inline-size; }
+    .cm-ph { position: relative; display: block; padding: 3cqw; border-radius: 15cqw; background: #151515; box-shadow: inset 0 0 0 1px #2e2e30, 0 0 0 1px rgba(0,0,0,.08); }
+    .cm-ph::before { content: ""; position: absolute; z-index: 2; top: 5.6cqw; left: 50%; width: 27cqw; height: 7.6cqw; transform: translateX(-50%); border-radius: 999px; background: #000; }
+    .cm-ph img { display: block; width: 100%; height: auto; border-radius: 12cqw; }
+    .cm-z.sc-zoom::after { right: 12px; bottom: 12px; width: 28px; height: 28px; }
+    .cm-z.sc-zoom:focus-visible { border-radius: 15cqw; }
     .cm-shimmer { position: absolute; z-index: 1; pointer-events: none; left: calc(3cqw + (100% - 6cqw) * var(--l)); top: calc(3cqw + (100% - 6cqw) * var(--t)); width: calc((100% - 6cqw) * var(--w)); height: calc((100% - 6cqw) * var(--h)); border-radius: 3cqw; overflow: hidden; }
     .cm-shimmer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .04) 40%, rgba(143, 220, 203, .16) 50%, rgba(255, 255, 255, .04) 60%, transparent 70%); background-size: 250% 100%; background-repeat: no-repeat; animation: cm-shimmer 2.4s ease-in-out infinite; }
     @keyframes cm-shimmer { 0% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
-    @media (prefers-reduced-motion: reduce) { .cm-shimmer::after { animation: none; } }
-    /* ── round E ── */
-    .cm-board-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 32px; padding-bottom: 24px; border-bottom: 1px solid rgba(0,0,0,.08); }
-    .cm-board-h .cm-board-t { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.01em; text-transform: none; color: #141414; }
-    .cm-board-n { flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(0,0,0,.1); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--sc-soft); white-space: nowrap; }
-    @media (min-width: 901px) {
-      .cm-shots[style*="--n:3"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 64px; justify-items: center; }
-      .cm-shots[style*="--n:3"] .cm-shot { width: 100%; max-width: 224px; min-width: 0; }
-      .cm-shots[style*="--n:3"] .cm-shot h4 { margin-top: 32px; }
-      .cm-shots[style*="--n:3"] .cm-shot:has(> ul) > p { min-height: 24px; }
+    /* ── AI marks, in Sybil colours ── */
+    .cm-ai, .cm-who.ai { border: 1px solid rgba(255, 255, 255, .12); background: linear-gradient(110deg, #1c2a52 0%, #1d3440 30%, #2b6b63 50%, #1d3440 70%, #1c2a52 100%) 0 0 / 300% 100%; color: #fff; font-weight: 600; animation: cm-ping 3.2s ease-in-out infinite; }
+    .cm-ai { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; font-size: var(--t-label); line-height: 1.35; letter-spacing: .02em; white-space: nowrap; }
+    .cm-ai::before, .cm-who.ai::before { content: ""; flex: none; width: 10px; height: 16px; background: url("/img/comms/sybil-mark-90cd55cd.webp") center / contain no-repeat; }
+    @keyframes cm-ping { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+    .cm-key { display: flex; align-items: center; gap: var(--s-3); max-width: 80ch; margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--sc-soft); }
+    /* ── Labels, sub headings ── */
+    .cm-fixes, .cm-fn, .cm-jd b, .cm-why > span, .cm-why-out dt, .cm-feat-k { font-size: var(--t-label); line-height: 1.35; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
+    .cm-fixes { margin: 0 0 var(--s-2); }
+    .sc-label + .sc-dec > .cm-fixes { margin-top: var(--s-5); }
+    .sc-body > * + .cm-sub-h { margin-top: calc(var(--block) + var(--gap)); }
+    .sc-body > .cm-sub-h + .sc-lead { margin-top: var(--s-3); }
+    .sc-body > .cm-sub-h + .sc-card, .sc-body > .sc-card + .sc-lead, .sc-body > .sc-lead + :is(.cm-proc, .cm-board), .sc-body > .al-stats + .cm-why, .sc-body > .cm-why + .sc-src { margin-top: var(--gap); }
+    /* ── Journey: a line across, or down the side on phones ── */
+    .cm-journey { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+    .cm-journey li { position: relative; display: flex; flex-direction: column; }
+    .cm-jd { display: flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
+    .cm-jd i { flex: none; box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.3); background: #fff; font-size: 0; }
+    .cm-journey .is-win i { border-color: var(--brand); background: var(--brand); }
+    .cm-jc { flex: 1; margin-top: var(--s-3); padding: var(--gap); border-radius: var(--cs-r); background: #fff; }
+    .cm-jc h3, .cm-proc h4 { margin: 0; font-size: var(--t-body); line-height: 1.5; font-weight: 600; }
+    .cm-jc p, .cm-proc p { margin: var(--s-1) 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--sc-soft); }
+    @media (max-width: 599px) {
+      .cm-journey li { padding-left: 28px; }
+      .cm-jd i { position: absolute; left: 0; }
+      .cm-jc { margin-top: var(--s-2); }
+      .cm-journey li:not(:last-child)::before { content: ""; position: absolute; left: 6.5px; top: 16px; bottom: calc(-1 * var(--gap)); width: 1px; background: rgba(0,0,0,.14); }
     }
-    .cm-journey::before { right: calc((100% - 80px) / 6 - 8px); }
-    .cm-jd { width: fit-content; padding-right: 12px; background: var(--sc-alt); }
-    .cm-jd b { padding-right: 0; }
-    .cm-why { display: grid; grid-template-columns: 200px 1fr; column-gap: 48px; max-width: none; margin-top: 48px; padding: 28px 40px; border: 0; border-radius: 24px; background: var(--sc-alt); }
-    .sc-sec.alt .cm-why { background: #fff; }
-    .cm-why > span { display: flex; align-items: center; gap: 8px; align-self: start; padding-top: 6px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-    .cm-why > span::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--brand); }
-    .cm-why > p { grid-column: 2; margin: 0; font-size: 20px; line-height: 32px; font-weight: 500; letter-spacing: -.01em; color: #141414; }
-    .cm-why-out { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 24px 0 0; padding-top: 24px; border-top: 1px solid rgba(0,0,0,.08); }
-    .cm-why-out div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-    .cm-why-out dt { color: var(--sc-soft); }
-    .cm-why-out dd { font-size: 16px; line-height: 24px; color: #141414; }
-    @media (max-width: 900px) {
-      .cm-board-h { margin-bottom: 24px; padding-right: 24px; padding-bottom: 16px; margin-right: 24px; padding-right: 0; }
-      .cm-why { grid-template-columns: 1fr; row-gap: 12px; padding: 24px 32px; }
-      .cm-why > p, .cm-why-out { grid-column: 1; }
+    @media (min-width: 600px) {
+      .cm-journey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) var(--cs-gap); }
+      .cm-journey li:not(:last-child) .cm-jd::after { content: ""; flex: 1; height: 1px; background: rgba(0,0,0,.14); }
     }
-    @media (max-width: 600px) {
-      .cm-board-h { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .cm-board-h .cm-board-t { font-size: 16px; line-height: 24px; }
-      .cm-why { padding: 20px 24px; border-radius: 20px; }
-      .cm-why > p { font-size: 18px; line-height: 28px; }
-      .cm-why-out { grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 1200px) { .cm-journey { grid-template-columns: repeat(6, minmax(0, 1fr)); } .cm-jc { padding: var(--s-4); } }
+    /* ── Four steps ── */
+    .cm-proc { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--cs-gap); }
+    .cm-proc li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s-3); align-content: start; padding: var(--gap); border-radius: var(--cs-r); background: #fff; }
+    .cm-pn-n { grid-row: 1 / 3; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sc-tint); color: var(--brand); font-size: var(--t-label); line-height: 1.35; font-weight: 600; }
+    .cm-proc p { grid-column: 2; }
+    @media (min-width: 600px) { .cm-proc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1200px) {
+      .cm-proc { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .cm-proc li { display: block; }
+      .cm-proc h4 { margin-top: var(--s-4); }
     }
-    /* Impact cards: same style as Alfred */
-    .al-stats .sc-edge { border: 1px solid rgba(31, 61, 255, .1); box-shadow: none; }
-    .sc .al-stats .sc-card { padding: 28px; border-radius: 20px; }
-    .sc .al-stats .sc-num { display: block; margin: 16px 0 12px; font-size: 40px; line-height: 44px; color: var(--brand); }
-    .al-stats .sc-t { font-size: 18px; line-height: 24px; }
-    .al-stats .sc-p { margin-top: 8px; font-size: 16px; line-height: 24px; }
-    .al-stats .sc-t + .sc-p { margin-top: 16px; }
-    @media (max-width: 600px) { .sc-m .al-stats .sc-card { padding: 24px 20px; } .al-stats .sc-num { margin: 16px 0 16px; } }
-    html body .sc .cm-mean { margin-top: 24px; grid-template-columns: 1fr; row-gap: 16px; padding: 28px; border-radius: 20px; background: #fff; border: 1px solid rgba(31, 61, 255, .1); }
-    html body .sc .cm-mean > span { padding-top: 0; }
-    html body .sc .cm-mean .cm-mean-p { grid-column: 1; margin: 0; max-width: none; font-size: 20px; line-height: 32px; font-weight: 500; letter-spacing: -.01em; color: #141414; }
-    .sc .cm-mean em.serif { font-size: 24px; font-weight: 400; color: var(--brand); }
-    @media (max-width: 600px) { html body .sc .cm-mean { padding: 16px; row-gap: 12px; } html body .sc .cm-mean .cm-mean-p { font-size: 16px; line-height: 24px; } .sc .cm-mean em.serif { font-size: 18px; } }
-    /* Impact: featured reach card, dark like the Sybil panel */
-    @media (min-width: 821px) { .al-stats .cm-feat { grid-column: span 2; } }
-    html body .sc .al-stats .cm-feat { position: relative; overflow: hidden; padding: 36px 40px; border: 0; color: #fff;
+    /* ── Boards of screens: a swipe row until every phone fits, then a grid. Rows line up through subgrid ── */
+    :where(.cm-board) { margin: 0; }
+    .cm-board { padding: var(--cs-pad); border-radius: var(--cs-r); background: var(--sc-alt); }
+    .alt .cm-board { background: #fff; }
+    .cm-board-h { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--gap); padding-bottom: var(--s-4); border-bottom: 1px solid rgba(0,0,0,.08); }
+    .cm-board-t { margin: 0; font-size: var(--t-h4); line-height: 1.3; font-weight: 600; color: var(--ink); }
+    .cm-board-n { flex: none; font-size: var(--t-cap); line-height: 1.45; color: var(--sc-soft); white-space: nowrap; }
+    .cm-shots { list-style: none; margin: 0 calc(-1 * var(--cs-pad)); padding: 4px var(--cs-pad); display: grid; grid-auto-flow: column; grid-auto-columns: clamp(12.5rem, 10rem + 10vw, 15rem); column-gap: var(--gap); justify-content: start; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--cs-pad); scrollbar-width: none; }
+    .cm-shots::-webkit-scrollbar { display: none; }
+    .cm-shot { display: grid; grid-row: 1 / span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; scroll-snap-align: start; }
+    .cm-shot-h { grid-row: 1; display: flex; justify-content: center; margin-bottom: var(--s-3); }
+    .cm-z { grid-row: 2; }
+    .cm-shot h4 { grid-row: 3; margin: var(--s-4) 0 0; padding: 0 8px; font-size: var(--t-body); line-height: 1.5; font-weight: 600; color: var(--ink); }
+    .cm-shot > p { grid-row: 4; margin: 2px 0 0; padding: 0 8px; font-size: var(--t-small); line-height: 1.45; color: var(--sc-soft); }
+    .cm-shot.is-no .cm-ph { opacity: .5; }
+    .cm-center h4 { text-align: center; }
+    .cm-pc { grid-row: 5; align-self: start; list-style: none; display: grid; gap: var(--s-2); margin: var(--s-4) 8px 0; padding: var(--s-4) 0 0; border-top: 1px solid rgba(0,0,0,.08); }
+    .cm-pc li { position: relative; padding-left: 20px; font-size: var(--t-small); line-height: 1.45; color: #4a4a4a; }
+    .cm-pc li::before { content: "–"; position: absolute; left: 0; top: 0; color: #9a9a9a; }
+    .cm-pc .is-pro::before { content: "+"; color: #2f8f7f; }
+    .cm-swipe { margin: var(--s-4) 0 0; font-size: var(--t-label); line-height: 1.35; color: var(--sc-soft); }
+    @media (min-width: 600px) {
+      .cm-shots[style*="--n:3"] { grid-template-columns: repeat(3, minmax(0, 14rem)); justify-content: space-around; }
+      .cm-shots[style*="--n:3"] + .cm-swipe { display: none; }
+    }
+    @media (min-width: 900px) {
+      .cm-shots { grid-template-columns: repeat(var(--n), minmax(0, 14rem)); justify-content: space-between; overflow: visible; }
+      .cm-swipe { display: none; }
+    }
+    /* ── Failures, reasons ── */
+    .cm-fails { display: grid; gap: var(--gap); }
+    .cm-fail { display: flex; flex-direction: column; padding: var(--cs-pad); border-radius: var(--cs-r); background: #fff; }
+    .cm-fn { margin-bottom: var(--s-2); color: var(--brand); }
+    .cm-fail h3 { margin: 0; font-size: var(--t-h4); line-height: 1.3; font-weight: 600; }
+    .cm-fail p { max-width: var(--measure); margin: var(--s-2) 0 var(--s-4); font-size: var(--t-body); line-height: 1.6; color: var(--sc-soft); }
+    .cm-fail p b { font-weight: 600; color: var(--ink); }
+    .cm-fail .cm-cost { max-width: none; margin: auto 0 0; padding-top: var(--s-4); border-top: 1px solid rgba(0,0,0,.08); font-size: var(--t-small); line-height: 1.45; color: var(--ink); }
+    .cm-why { display: grid; gap: var(--s-3) var(--block); padding: var(--cs-pad); border-radius: var(--cs-r); background: var(--sc-alt); }
+    .alt .cm-why { background: #fff; }
+    .cm-why > span { display: flex; align-items: center; gap: var(--s-2); color: var(--brand); }
+    .cm-why > span::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+    .cm-why > p { max-width: var(--measure); margin: 0; font-size: var(--t-h4); line-height: 1.4; font-weight: 500; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+    .cm-why .serif { font-weight: 400; color: var(--brand); }
+    .cm-why-out { display: grid; gap: var(--s-4) var(--gap); margin: var(--s-2) 0 0; padding-top: var(--s-4); border-top: 1px solid rgba(0,0,0,.08); }
+    .cm-why-out dd { margin: var(--s-1) 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--ink); }
+    @media (min-width: 600px) { .cm-fails, .cm-why-out { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 900px) {
+      .cm-why { grid-template-columns: 208px 1fr; }
+      .cm-why > span { align-self: start; padding-top: 6px; }
+      .cm-why-out { grid-column: 2; }
+    }
+    /* ── Sybil takeover ── */
+    .cm-sybil { display: grid; gap: var(--block); align-items: center; padding: clamp(1.5rem, .8333rem + 2.963vw, 3.5rem); border-radius: var(--cs-r); color: #fff;
+      background: radial-gradient(70% 80% at 90% 10%, rgba(36, 71, 158, .5) 0%, rgba(36, 71, 158, 0) 70%), radial-gradient(60% 60% at 70% 100%, rgba(78, 195, 176, .18) 0%, rgba(78, 195, 176, 0) 70%), #0c0f11; }
+    .cm-sybil h3 { margin: var(--gap) 0 var(--s-3); font-size: var(--t-h3); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+    .cm-sybil h3 .serif { color: #8fdccb; }
+    .cm-sybil-t > p { max-width: var(--measure); margin: 0; font-size: var(--t-body); line-height: 1.6; color: rgba(255,255,255,.7); }
+    .cm-sybil ul { list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+    .cm-sybil li { position: relative; padding-left: 18px; font-size: var(--t-body); line-height: 1.6; color: rgba(255,255,255,.88); }
+    .cm-sybil li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: #8fdccb; }
+    .cm-sybil-ph { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    .cm-sybil-ph figure { margin: 0; }
+    .cm-sybil-ph .cm-ph { box-shadow: inset 0 0 0 1px #2e2e30, 0 0 0 1px rgba(255,255,255,.1); }
+    .cm-sybil-v1 .cm-ph { opacity: .6; }
+    .cm-sybil figcaption { margin: var(--s-3) 0 0; text-align: center; color: rgba(255,255,255,.6); }
+    .cm-sybil-v2 figcaption { color: #8fdccb; }
+    @media (min-width: 600px) { .cm-sybil { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* ── Who leads: step, owner, what they do ── */
+    .cm-split { list-style: none; margin: 0; padding: 0 var(--cs-pad); border-radius: var(--cs-r); background: var(--sc-alt); }
+    .cm-row { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--gap); align-items: center; padding: var(--s-4) 0; }
+    .cm-row + .cm-row { border-top: 1px solid rgba(0,0,0,.08); }
+    .cm-row > .cm-step { font-size: var(--t-body); line-height: 1.5; font-weight: 600; }
+    .cm-how { grid-column: 1 / -1; max-width: var(--measure); font-size: var(--t-small); line-height: 1.45; color: #4a4a4a; }
+    .cm-who { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(0,0,0,.06); color: #3a3a3a; font-size: var(--t-label); line-height: 1.35; font-weight: 500; white-space: nowrap; }
+    .cm-who.hu { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); color: var(--ink); }
+    @media (min-width: 900px) { .cm-row { grid-template-columns: 1fr 120px 2fr; } .cm-how { grid-column: auto; } }
+    .cm-attr { margin: var(--s-3) 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--sc-soft); }
+    .sc-sec .cm-guard .sc-ai-col, .sc-sec .cm-flow .sc-q-step { background: #fff; }
+    @media (min-width: 600px) { .sc-q-flow.cm-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 900px) { .sc-q-flow.cm-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    /* ── Impact: the reach card, dark like the Sybil panel ── */
+    .al-stats .sc-card.cm-feat { box-shadow: none; color: #fff;
       background: radial-gradient(70% 90% at 95% 0%, rgba(36, 71, 158, .55) 0%, rgba(36, 71, 158, 0) 70%), radial-gradient(60% 70% at 70% 110%, rgba(78, 195, 176, .22) 0%, rgba(78, 195, 176, 0) 70%), #0c0f11; }
-    .cm-feat-k { display: block; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8fdccb; }
-    .sc .cm-feat-n { margin: 20px 0 0; font-size: 88px; line-height: 88px; font-weight: 600; letter-spacing: -.05em; color: #fff; }
-    .sc .cm-feat-n span { margin-left: 8px; font-size: 40px; line-height: 1; letter-spacing: -.03em; color: #8fdccb; }
-    html body .sc .cm-feat-t { margin: 12px 0 0; font-size: 20px; line-height: 28px; font-weight: 500; color: rgba(255,255,255,.86); }
-    .cm-feat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 32px 0 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); }
-    .cm-feat-row > div { padding: 0 16px; border-left: 1px solid rgba(255,255,255,.12); }
-    .cm-feat-row > div:first-child { padding-left: 0; border-left: 0; }
-    html body .sc .cm-feat-row .cm-feat-v { display: block;  font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
-    html body .sc .cm-feat-row .cm-feat-l { display: block;  margin: 4px 0 0; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.6); }
-    @media (max-width: 1100px) { .cm-feat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } .cm-feat-row > div:nth-child(3) { padding-left: 0; border-left: 0; } }
-    @media (max-width: 600px) {
-      html body .sc .al-stats .cm-feat { padding: 24px 20px; }
-      .sc .cm-feat-n { font-size: 64px; line-height: 64px; }
-      .sc .cm-feat-n span { font-size: 28px; margin-left: 4px; }
-      html body .sc .cm-feat-t { font-size: 18px; line-height: 24px; }
-      html body .sc .cm-feat-row .cm-feat-v { display: block;  font-size: 18px; line-height: 24px; }
-    }
-    /* Phone hero: stats on their own line, balanced wrapping */
-    .cm-hero .sc-hero-h, .cm-hero .sc-result { text-wrap: balance; }
-    html body .sc .cm-hero .sc-result b { display: block; margin-bottom: 4px; }
-    html body .sc .cm-hero .sc-result b { font-weight: 400; }
-    @media (max-width: 600px) {
-      html body .sc .cm-hero .sc-result { margin-top: 20px; font-size: 14px; line-height: 22px; }
-      html body .sc .cm-hero .sc-result b { display: block; margin: 0 auto 8px; max-width: 300px; font-size: 16px; line-height: 24px; font-weight: 400; }
-    }
-    /* Tighter hero top and brief padding */
-    html body .sc-hero.cm-hero { padding-top: 120px; }
-    html body .sc .sc-body > .sc-brief { padding-top: 48px; padding-bottom: 48px; }
-    @media (max-width: 600px) {
-      html body .sc-hero.cm-hero { padding-top: 88px; }
-      html body .sc .sc-body > .sc-brief { padding-top: 20px; padding-bottom: 20px; }
-    }
+    .cm-feat-k { color: #8fdccb; }
+    .cm-feat-n { margin: var(--s-3) 0 0; font-size: var(--t-title); line-height: 1.1; font-weight: 600; letter-spacing: -.04em; }
+    .cm-feat-n span { margin-left: 8px; font-size: var(--t-h3); letter-spacing: -.02em; color: #8fdccb; }
+    .cm-feat-t { margin: var(--s-1) 0 var(--gap); font-size: var(--t-h4); line-height: 1.3; font-weight: 500; color: rgba(255,255,255,.9); }
+    .cm-feat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--gap); margin-top: auto; padding-top: var(--gap); border-top: 1px solid rgba(255,255,255,.14); }
+    .cm-feat-v { display: block; font-size: var(--t-h4); line-height: 1.3; font-weight: 600; }
+    .cm-feat-l { display: block; margin-top: 2px; font-size: var(--t-small); line-height: 1.45; color: rgba(255,255,255,.65); }
+    @media (min-width: 600px) { .al-stats .cm-feat { grid-column: 1 / -1; } .cm-feat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 900px) { .al-stats .cm-feat { grid-column: span 2; } }
+    @media (prefers-reduced-motion: reduce) { .cm-tap, .cm-ai, .cm-who.ai, .cm-shimmer::after { animation: none; } }
+    .cm-fails p, .cm-sybil p { text-wrap: balance; }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","url":"https://www.animeshchandra.com/comms","name":"AI Product Design Case Study: Stanza Comms | Animesh Chandra","description":"Animesh Chandra designed an AI-assisted resident communications workflow for Stanza Living, used by 95% of active staff. See the research, iterations and outcomes.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://www.animeshchandra.com/#website","name":"Animesh Chandra","url":"https://www.animeshchandra.com/"},"author":{"@type":"Person","@id":"https://www.animeshchandra.com/#person","name":"Animesh Chandra","alternateName":"Ani","url":"https://www.animeshchandra.com/","sameAs":["https://www.linkedin.com/in/animesh-chandra-45b0651a8"]}}</script>
-  <link rel="stylesheet" href="/motion.css?v=3" />
+  <link rel="stylesheet" href="/motion.css?v=4" />
   <script>addEventListener("pagereveal", function (e) { try { var a = navigation.activation; if (e.viewTransition && a.navigationType === "traverse" && a.entry.index < a.from.index) e.viewTransition.types.add("back"); } catch (_) {} });</script>
 </head>
 <body id="top" class="page-case">
@@ -463,7 +257,7 @@
       <div class="cm-flowhero">
         <span class="cm-fh-word" aria-hidden="true">SYBIL</span>
         <span class="cm-fh-grid" aria-hidden="true"></span>
-        <div class="cm-fh-phone"><div class="cm-ph"><div class="cm-scr"><img src="/img/comms/q-home-sigma-e5915f0a-712.webp" srcset="/img/comms/q-home-sigma-e5915f0a-360.webp 360w, /img/comms/q-home-sigma-e5915f0a-712.webp 712w" sizes="(max-width: 900px) 240px, 320px" width="712" height="1608" alt="Sigma home screen with the announcement icon at the top right" decoding="async" fetchpriority="high" /><span class="cm-tap" aria-hidden="true"></span></div></div></div>
+        <div class="cm-fh-phone"><div class="cm-ph"><div class="cm-scr"><img src="/img/comms/q-home-sigma-e5915f0a-712.webp" srcset="/img/comms/q-home-sigma-e5915f0a-360.webp 360w, /img/comms/q-home-sigma-e5915f0a-712.webp 712w" sizes="(max-width: 899px) 280px, 320px" width="712" height="1608" alt="Sigma home screen with the announcement icon at the top right" decoding="async" fetchpriority="high" /><span class="cm-tap" aria-hidden="true"></span></div></div></div>
         <div class="cm-fh-call"><span class="cm-fh-k">Sigma home</span><p>Tap the megaphone to open Comms.</p></div>
         <div class="cm-fh-card cm-fh-in">
           <span class="cm-fh-k">The RE types</span>
@@ -526,7 +320,7 @@
         <span class="sc-label">02: The Problem</span>
         <h2 class="sc-h">WhatsApp groups were the only way <span class="serif">to reach residents.</span></h2>
         <div class="sc-body">
-          <div class="sc-grid-2 cm-plain">
+          <div class="sc-grid-2">
             <div class="sc-card"><h3 class="sc-t">Messages went unseen</h3><p class="sc-p">Residents muted the groups and missed important notices. A better-written message wouldn’t fix that. REs needed another way to reach residents.</p></div>
             <div class="sc-card"><h3 class="sc-t">No targeting</h3><p class="sc-p">One big group couldn’t reach just the girls’ floors, or just the rent defaulters.</p></div>
             <div class="sc-card"><h3 class="sc-t">Writing was a barrier</h3><p class="sc-p">Many REs write in limited English, so tone and clarity changed from property to property.</p></div>
@@ -542,11 +336,11 @@
         <span class="sc-label">03: Users &amp; Constraints</span>
         <h2 class="sc-h">Busy people on the floor, <span class="serif">and a message that can’t go wrong.</span></h2>
         <div class="sc-body">
-          <div class="sc-grid-2 cm-white">
-            <div class="sc-card"><span class="sc-tag cm-tag">Primary user</span><h3 class="sc-t">Residence Executives</h3><p class="sc-p">On the floor all day, mobile-first, with limited written English.</p></div>
-            <div class="sc-card"><span class="sc-tag cm-tag">Approver</span><h3 class="sc-t">Managers</h3><p class="sc-p">Need a say before eviction or move-out notices go out.</p></div>
-            <div class="sc-card"><span class="sc-tag cm-tag">Cost</span><h3 class="sc-t">About ₹5 per AI image</h3><p class="sc-p">Image generation needed a monthly quota for each user.</p></div>
-            <div class="sc-card"><span class="sc-tag cm-tag">Safety</span><h3 class="sc-t">Block inappropriate drafts before review</h3><p class="sc-p">Vulgar, nonsensical or inappropriate drafts are blocked before an RE sees them.</p></div>
+          <div class="sc-grid-2">
+            <div class="sc-card"><span class="sc-tag">Primary user</span><h3 class="sc-t">Residence Executives</h3><p class="sc-p">On the floor all day, mobile-first, with limited written English.</p></div>
+            <div class="sc-card"><span class="sc-tag">Approver</span><h3 class="sc-t">Managers</h3><p class="sc-p">Need a say before eviction or move-out notices go out.</p></div>
+            <div class="sc-card"><span class="sc-tag">Cost</span><h3 class="sc-t">About ₹5 per AI image</h3><p class="sc-p">Image generation needed a monthly quota for each user.</p></div>
+            <div class="sc-card"><span class="sc-tag">Safety</span><h3 class="sc-t">Block inappropriate drafts before review</h3><p class="sc-p">Vulgar, nonsensical or inappropriate drafts are blocked before an RE sees them.</p></div>
           </div>
           <h3 class="sc-h3 cm-sub-h">Four steps <span class="serif">before V1.</span></h3>
           <p class="sc-lead">How I got from the brief to the first release.</p>
@@ -566,9 +360,9 @@
         <h2 class="sc-h">I split the first release into five steps <span class="serif">to guide new users.</span></h2>
         <p class="cm-key"><span class="cm-ai">AI</span>marks every screen where AI does the work. Pins show exactly where it acts.</p>
         <div class="sc-body">
-          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">V1 · the five-step flow</p><span class="cm-board-n">5 screens</span></div><ol class="cm-shots" style="--n:5"><li class="cm-shot"><h4>Location</h4><div class="cm-ph"><img src="/img/comms/q-v1-location-c9f552c2-712.webp" srcset="/img/comms/q-v1-location-c9f552c2-360.webp 360w, /img/comms/q-v1-location-c9f552c2-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="V1 location step" decoding="async" loading="lazy" /></div><p>City, house, audience.</p></li><li class="cm-shot"><h4>Recipients</h4><div class="cm-ph"><img src="/img/comms/q-v1-recipients-21e83751-712.webp" srcset="/img/comms/q-v1-recipients-21e83751-360.webp 360w, /img/comms/q-v1-recipients-21e83751-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="V1 recipient selection" decoding="async" loading="lazy" /></div><p>Residents or rooms.</p></li><li class="cm-shot"><h4>Prompt &amp; channels</h4><div class="cm-ph"><img src="/img/comms/q-v1-prompt-8cdea935-712.webp" srcset="/img/comms/q-v1-prompt-8cdea935-360.webp 360w, /img/comms/q-v1-prompt-8cdea935-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="V1 create message with prompt and channels" decoding="async" loading="lazy" /></div><p>Just a rough prompt.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>AI writes</h4><div class="cm-ph"><img src="/img/comms/q-v1-generating-9d41d31e-712.webp" srcset="/img/comms/q-v1-generating-9d41d31e-360.webp 360w, /img/comms/q-v1-generating-9d41d31e-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Generating with Stanza AI, per channel" decoding="async" loading="lazy" /></div><p>One per channel.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Preview &amp; send</h4><div class="cm-ph"><img src="/img/comms/q-v1-preview-d3a0dd6f-712.webp" srcset="/img/comms/q-v1-preview-d3a0dd6f-360.webp 360w, /img/comms/q-v1-preview-d3a0dd6f-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Send message preview with the generated WhatsApp message" decoding="async" loading="lazy" /></div><p>Check, then send.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
-          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">Reaching the right residents</p><span class="cm-board-n">4 screens</span></div><ol class="cm-shots" style="--n:4"><li class="cm-shot"><h4>Smart Filter · gender</h4><div class="cm-ph"><img src="/img/comms/q-v1-filter-gender-f4f1b29d-712.webp" srcset="/img/comms/q-v1-filter-gender-f4f1b29d-360.webp 360w, /img/comms/q-v1-filter-gender-f4f1b29d-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Smart Filter by gender" decoding="async" loading="lazy" /></div><p>Just one gender.</p></li><li class="cm-shot"><h4>Smart Filter · onboarding</h4><div class="cm-ph"><img src="/img/comms/q-v1-filter-date-57444563-712.webp" srcset="/img/comms/q-v1-filter-date-57444563-360.webp 360w, /img/comms/q-v1-filter-date-57444563-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Smart Filter by onboarding date" decoding="async" loading="lazy" /></div><p>Or one onboarding batch.</p></li><li class="cm-shot"><h4>Sent history</h4><div class="cm-ph"><img src="/img/comms/q-v1-sent-c94deda3-712.webp" srcset="/img/comms/q-v1-sent-c94deda3-360.webp 360w, /img/comms/q-v1-sent-c94deda3-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Sent announcements list" decoding="async" loading="lazy" /></div><p>Each message’s status.</p></li><li class="cm-shot"><h4>Delivery status</h4><div class="cm-ph"><img src="/img/comms/q-v1-delivery-ee07e554-712.webp" srcset="/img/comms/q-v1-delivery-ee07e554-360.webp 360w, /img/comms/q-v1-delivery-ee07e554-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Delivery status per channel" decoding="async" loading="lazy" /></div><p>Delivery per channel.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
-          <figure class="cm-board is-3 cm-center"><div class="cm-board-h"><p class="cm-board-t">Exploring the AI loading state</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot"><h4>Light orb</h4><div class="cm-ph"><img src="/img/comms/q-ld-orb-a48f056d-712.webp" srcset="/img/comms/q-ld-orb-a48f056d-360.webp 360w, /img/comms/q-ld-orb-a48f056d-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Generation state with a light orb" decoding="async" loading="lazy" /></div></li><li class="cm-shot"><h4>Dark</h4><div class="cm-ph"><img src="/img/comms/q-ld-dark-13cd4897-712.webp" srcset="/img/comms/q-ld-dark-13cd4897-360.webp 360w, /img/comms/q-ld-dark-13cd4897-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Generation state on a dark screen" decoding="async" loading="lazy" /></div></li><li class="cm-shot"><h4>Violet orb</h4><div class="cm-ph"><img src="/img/comms/q-ld-violet-b1eeb0bf-712.webp" srcset="/img/comms/q-ld-violet-b1eeb0bf-360.webp 360w, /img/comms/q-ld-violet-b1eeb0bf-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Generation state with a violet orb" decoding="async" loading="lazy" /></div></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">V1 · the five-step flow</p><span class="cm-board-n">5 screens</span></div><ol class="cm-shots" style="--n:5"><li class="cm-shot"><h4>Location</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-location-c9f552c2-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-location-c9f552c2-712.webp" srcset="/img/comms/q-v1-location-c9f552c2-360.webp 360w, /img/comms/q-v1-location-c9f552c2-712.webp 712w" sizes="240px" width="712" height="1608" alt="V1 location step" decoding="async" loading="lazy" /></span></button><p>City, house, audience.</p></li><li class="cm-shot"><h4>Recipients</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-recipients-21e83751-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-recipients-21e83751-712.webp" srcset="/img/comms/q-v1-recipients-21e83751-360.webp 360w, /img/comms/q-v1-recipients-21e83751-712.webp 712w" sizes="240px" width="712" height="1608" alt="V1 recipient selection" decoding="async" loading="lazy" /></span></button><p>Residents or rooms.</p></li><li class="cm-shot"><h4>Prompt &amp; channels</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-prompt-8cdea935-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-prompt-8cdea935-712.webp" srcset="/img/comms/q-v1-prompt-8cdea935-360.webp 360w, /img/comms/q-v1-prompt-8cdea935-712.webp 712w" sizes="240px" width="712" height="1608" alt="V1 create message with prompt and channels" decoding="async" loading="lazy" /></span></button><p>Just a rough prompt.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>AI writes</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-generating-9d41d31e-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-generating-9d41d31e-712.webp" srcset="/img/comms/q-v1-generating-9d41d31e-360.webp 360w, /img/comms/q-v1-generating-9d41d31e-712.webp 712w" sizes="240px" width="712" height="1608" alt="Generating with Stanza AI, per channel" decoding="async" loading="lazy" /></span></button><p>One per channel.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Preview &amp; send</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-preview-d3a0dd6f-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-preview-d3a0dd6f-712.webp" srcset="/img/comms/q-v1-preview-d3a0dd6f-360.webp 360w, /img/comms/q-v1-preview-d3a0dd6f-712.webp 712w" sizes="240px" width="712" height="1608" alt="Send message preview with the generated WhatsApp message" decoding="async" loading="lazy" /></span></button><p>Check, then send.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">Reaching the right residents</p><span class="cm-board-n">4 screens</span></div><ol class="cm-shots" style="--n:4"><li class="cm-shot"><h4>Smart Filter · gender</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-filter-gender-f4f1b29d-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-filter-gender-f4f1b29d-712.webp" srcset="/img/comms/q-v1-filter-gender-f4f1b29d-360.webp 360w, /img/comms/q-v1-filter-gender-f4f1b29d-712.webp 712w" sizes="240px" width="712" height="1608" alt="Smart Filter by gender" decoding="async" loading="lazy" /></span></button><p>Just one gender.</p></li><li class="cm-shot"><h4>Smart Filter · onboarding</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-filter-date-57444563-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-filter-date-57444563-712.webp" srcset="/img/comms/q-v1-filter-date-57444563-360.webp 360w, /img/comms/q-v1-filter-date-57444563-712.webp 712w" sizes="240px" width="712" height="1608" alt="Smart Filter by onboarding date" decoding="async" loading="lazy" /></span></button><p>Or one onboarding batch.</p></li><li class="cm-shot"><h4>Sent history</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-sent-c94deda3-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-sent-c94deda3-712.webp" srcset="/img/comms/q-v1-sent-c94deda3-360.webp 360w, /img/comms/q-v1-sent-c94deda3-712.webp 712w" sizes="240px" width="712" height="1608" alt="Sent announcements list" decoding="async" loading="lazy" /></span></button><p>Each message’s status.</p></li><li class="cm-shot"><h4>Delivery status</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v1-delivery-ee07e554-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v1-delivery-ee07e554-712.webp" srcset="/img/comms/q-v1-delivery-ee07e554-360.webp 360w, /img/comms/q-v1-delivery-ee07e554-712.webp 712w" sizes="240px" width="712" height="1608" alt="Delivery status per channel" decoding="async" loading="lazy" /></span></button><p>Delivery per channel.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board is-3 cm-center"><div class="cm-board-h"><p class="cm-board-t">Exploring the AI loading state</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot"><h4>Light orb</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-ld-orb-a48f056d-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-ld-orb-a48f056d-712.webp" srcset="/img/comms/q-ld-orb-a48f056d-360.webp 360w, /img/comms/q-ld-orb-a48f056d-712.webp 712w" sizes="240px" width="712" height="1608" alt="Generation state with a light orb" decoding="async" loading="lazy" /></span></button></li><li class="cm-shot"><h4>Dark</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-ld-dark-13cd4897-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-ld-dark-13cd4897-712.webp" srcset="/img/comms/q-ld-dark-13cd4897-360.webp 360w, /img/comms/q-ld-dark-13cd4897-712.webp 712w" sizes="240px" width="712" height="1608" alt="Generation state on a dark screen" decoding="async" loading="lazy" /></span></button></li><li class="cm-shot"><h4>Violet orb</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-ld-violet-b1eeb0bf-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-ld-violet-b1eeb0bf-712.webp" srcset="/img/comms/q-ld-violet-b1eeb0bf-360.webp 360w, /img/comms/q-ld-violet-b1eeb0bf-712.webp 712w" sizes="240px" width="712" height="1608" alt="Generation state with a violet orb" decoding="async" loading="lazy" /></span></button></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
         </div>
       </div>
     </section>
@@ -596,7 +390,7 @@
         <h2 class="sc-h">Rebuilt around the four failures, <span class="serif">and relaunched.</span></h2>
         <p class="sc-lead">Same steps. Sybil writes, the image comes after the text, and delivery gets its own step.</p>
         <div class="sc-body">
-          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">V2 · the relaunched flow</p><span class="cm-board-n">5 screens</span></div><ol class="cm-shots" style="--n:5"><li class="cm-shot"><h4>Prompt &amp; channels</h4><div class="cm-ph"><img src="/img/comms/q-v2-prompt-b2379164-712.webp" srcset="/img/comms/q-v2-prompt-b2379164-360.webp 360w, /img/comms/q-v2-prompt-b2379164-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="V2 prompt and channel step" decoding="async" loading="lazy" /></div><p>Now with Alfred.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Sybil writes</h4><div class="cm-ph"><img src="/img/comms/q-v2-generating-3919f5d1-712.webp" srcset="/img/comms/q-v2-generating-3919f5d1-360.webp 360w, /img/comms/q-v2-generating-3919f5d1-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Sybil generating for each channel" decoding="async" loading="lazy" /></div><p>Drafts fill in live.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Review</h4><div class="cm-ph"><img src="/img/comms/q-v2-review-c1443f39-712.webp" srcset="/img/comms/q-v2-review-c1443f39-360.webp 360w, /img/comms/q-v2-review-c1443f39-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Review content with the drafted WhatsApp message" decoding="async" loading="lazy" /></div><p>Accept or regenerate.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Add an image?</h4><div class="cm-ph"><img src="/img/comms/q-v2-image-0ec515cb-712.webp" srcset="/img/comms/q-v2-image-0ec515cb-360.webp 360w, /img/comms/q-v2-image-0ec515cb-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Would you like to add an image sheet" decoding="async" loading="lazy" /></div><p>After the sender accepts the text.</p></li><li class="cm-shot"><h4>Delivery type</h4><div class="cm-ph"><img src="/img/comms/q-v2-delivery-0d1528ab-712.webp" srcset="/img/comms/q-v2-delivery-0d1528ab-360.webp 360w, /img/comms/q-v2-delivery-0d1528ab-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Delivery type step" decoding="async" loading="lazy" /></div><p>Now, once or recurring.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">V2 · the relaunched flow</p><span class="cm-board-n">5 screens</span></div><ol class="cm-shots" style="--n:5"><li class="cm-shot"><h4>Prompt &amp; channels</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v2-prompt-b2379164-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v2-prompt-b2379164-712.webp" srcset="/img/comms/q-v2-prompt-b2379164-360.webp 360w, /img/comms/q-v2-prompt-b2379164-712.webp 712w" sizes="240px" width="712" height="1608" alt="V2 prompt and channel step" decoding="async" loading="lazy" /></span></button><p>Now with Alfred.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Sybil writes</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v2-generating-3919f5d1-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v2-generating-3919f5d1-712.webp" srcset="/img/comms/q-v2-generating-3919f5d1-360.webp 360w, /img/comms/q-v2-generating-3919f5d1-712.webp 712w" sizes="240px" width="712" height="1608" alt="Sybil generating for each channel" decoding="async" loading="lazy" /></span></button><p>Drafts fill in live.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Review</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v2-review-c1443f39-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v2-review-c1443f39-712.webp" srcset="/img/comms/q-v2-review-c1443f39-360.webp 360w, /img/comms/q-v2-review-c1443f39-712.webp 712w" sizes="240px" width="712" height="1608" alt="Review content with the drafted WhatsApp message" decoding="async" loading="lazy" /></span></button><p>Accept or regenerate.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Add an image?</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v2-image-0ec515cb-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v2-image-0ec515cb-712.webp" srcset="/img/comms/q-v2-image-0ec515cb-360.webp 360w, /img/comms/q-v2-image-0ec515cb-712.webp 712w" sizes="240px" width="712" height="1608" alt="Would you like to add an image sheet" decoding="async" loading="lazy" /></span></button><p>After the sender accepts the text.</p></li><li class="cm-shot"><h4>Delivery type</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v2-delivery-0d1528ab-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v2-delivery-0d1528ab-712.webp" srcset="/img/comms/q-v2-delivery-0d1528ab-360.webp 360w, /img/comms/q-v2-delivery-0d1528ab-712.webp 712w" sizes="240px" width="712" height="1608" alt="Delivery type step" decoding="async" loading="lazy" /></span></button><p>Now, once or recurring.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
 
           <div class="cm-sybil">
             <div class="cm-sybil-t">
@@ -610,8 +404,8 @@
               </ul>
             </div>
             <div class="cm-sybil-ph">
-              <figure class="cm-sybil-v1"><div class="cm-ph"><img src="/img/comms/q-v1-generating-9d41d31e-712.webp" srcset="/img/comms/q-v1-generating-9d41d31e-360.webp 360w, /img/comms/q-v1-generating-9d41d31e-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="V1 generation state: light screen, Generating with Stanza AI" decoding="async" loading="lazy" /></div><figcaption>V1 · light, generic</figcaption></figure>
-              <figure class="cm-sybil-v2"><div class="cm-ph"><img src="/img/comms/q-v2-generating-3919f5d1-712.webp" srcset="/img/comms/q-v2-generating-3919f5d1-360.webp 360w, /img/comms/q-v2-generating-3919f5d1-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="V2 generation state: Sybil’s dark theme, writing each channel" decoding="async" loading="lazy" /></div><figcaption>V2 · Sybil takes over</figcaption></figure>
+              <figure class="cm-sybil-v1"><div class="cm-ph"><img src="/img/comms/q-v1-generating-9d41d31e-712.webp" srcset="/img/comms/q-v1-generating-9d41d31e-360.webp 360w, /img/comms/q-v1-generating-9d41d31e-712.webp 712w" sizes="240px" width="712" height="1608" alt="V1 generation state: light screen, Generating with Stanza AI" decoding="async" loading="lazy" /></div><figcaption>V1 · light, generic</figcaption></figure>
+              <figure class="cm-sybil-v2"><div class="cm-ph"><img src="/img/comms/q-v2-generating-3919f5d1-712.webp" srcset="/img/comms/q-v2-generating-3919f5d1-360.webp 360w, /img/comms/q-v2-generating-3919f5d1-712.webp 712w" sizes="240px" width="712" height="1608" alt="V2 generation state: Sybil’s dark theme, writing each channel" decoding="async" loading="lazy" /></div><figcaption>V2 · Sybil takes over</figcaption></figure>
             </div>
           </div>
         </div>
@@ -629,7 +423,7 @@
             <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">Text and image were generated together, so one miss wasted both.</p></div>
             <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">The image comes after the text. Skipping it is just as easy.</p></div>
           </div>
-          <figure class="cm-board is-3"><div class="cm-board-h"><p class="cm-board-t">Three options for when to make the image</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot is-ai is-yes"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Option 1 · Shipped</h4><div class="cm-ph"><img src="/img/comms/q-v2-image-0ec515cb-712.webp" srcset="/img/comms/q-v2-image-0ec515cb-360.webp 360w, /img/comms/q-v2-image-0ec515cb-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 1: would you like to add an image sheet" decoding="async" loading="lazy" /></div><p>Skip, upload or generate.</p><ul class="cm-pc"><li class="is-pro">No image generated for a rejected text draft</li><li class="is-pro">Skipping is just as easy</li><li class="is-pro">Credits shown upfront</li></ul></li><li class="cm-shot is-no"><h4>Option 2 · Together</h4><div class="cm-ph"><img src="/img/comms/q-opt2-7de5a28f-712.webp" srcset="/img/comms/q-opt2-7de5a28f-360.webp 360w, /img/comms/q-opt2-7de5a28f-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 2: text and image generated together" decoding="async" loading="lazy" /></div><p>Text and image in one go.</p><ul class="cm-pc"><li class="is-pro">One step, like V1</li><li class="is-con">Bad draft, wasted image</li><li class="is-con">Burns the quota</li></ul></li><li class="cm-shot is-no"><h4>Option 3 · After manager approval</h4><div class="cm-ph"><img src="/img/comms/q-opt3-a3073736-712.webp" srcset="/img/comms/q-opt3-a3073736-360.webp 360w, /img/comms/q-opt3-a3073736-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Option 3: Yes, Generate or Skip and Next sheet" decoding="async" loading="lazy" /></div><p>A manager approves, then the sender decides.</p><ul class="cm-pc"><li class="is-pro">No image generated for a rejected text draft</li><li class="is-con">An extra step, every time</li></ul></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board is-3"><div class="cm-board-h"><p class="cm-board-t">Three options for when to make the image</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot is-ai is-yes"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Option 1 · Shipped</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-v2-image-0ec515cb-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-v2-image-0ec515cb-712.webp" srcset="/img/comms/q-v2-image-0ec515cb-360.webp 360w, /img/comms/q-v2-image-0ec515cb-712.webp 712w" sizes="240px" width="712" height="1608" alt="Option 1: would you like to add an image sheet" decoding="async" loading="lazy" /></span></button><p>Skip, upload or generate.</p><ul class="cm-pc"><li class="is-pro">No image generated for a rejected text draft</li><li class="is-pro">Skipping is just as easy</li><li class="is-pro">Credits shown upfront</li></ul></li><li class="cm-shot is-no"><h4>Option 2 · Together</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-opt2-7de5a28f-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-opt2-7de5a28f-712.webp" srcset="/img/comms/q-opt2-7de5a28f-360.webp 360w, /img/comms/q-opt2-7de5a28f-712.webp 712w" sizes="240px" width="712" height="1608" alt="Option 2: text and image generated together" decoding="async" loading="lazy" /></span></button><p>Text and image in one go.</p><ul class="cm-pc"><li class="is-pro">One step, like V1</li><li class="is-con">Bad draft, wasted image</li><li class="is-con">Burns the quota</li></ul></li><li class="cm-shot is-no"><h4>Option 3 · After manager approval</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-opt3-a3073736-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-opt3-a3073736-712.webp" srcset="/img/comms/q-opt3-a3073736-360.webp 360w, /img/comms/q-opt3-a3073736-712.webp 712w" sizes="240px" width="712" height="1608" alt="Option 3: Yes, Generate or Skip and Next sheet" decoding="async" loading="lazy" /></span></button><p>A manager approves, then the sender decides.</p><ul class="cm-pc"><li class="is-pro">No image generated for a rejected text draft</li><li class="is-con">An extra step, every time</li></ul></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
           <div class="cm-why"><span>Why this one</span><p>Asking last made REs pause and ask if they needed an image at all, without adding a step.</p><dl class="cm-why-out"><div><dt>Shipped</dt><dd>Text first, image later</dd></div><div><dt>Next</dt><dd>AI offers the image sheet only when an announcement needs it</dd></div></dl></div>
         </article>
         <article class="sc-dec">
@@ -640,7 +434,7 @@
             <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">One message at a time, with nowhere to see what was scheduled or waiting.</p></div>
             <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">An Announcements home with every card’s status. Delivery became its own step: now, once or recurring.</p></div>
           </div>
-          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">Every announcement in flight</p><span class="cm-board-n">4 screens</span></div><ol class="cm-shots" style="--n:4"><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Announcements home</h4><div class="cm-ph"><img src="/img/comms/q-home-2ace39ba-712.webp" srcset="/img/comms/q-home-2ace39ba-360.webp 360w, /img/comms/q-home-2ace39ba-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Announcements home" decoding="async" loading="lazy" /></div><p>Every state, one list.</p></li><li class="cm-shot"><h4>Scheduled</h4><div class="cm-ph"><img src="/img/comms/q-home-scheduled-4de7edc8-712.webp" srcset="/img/comms/q-home-scheduled-4de7edc8-360.webp 360w, /img/comms/q-home-scheduled-4de7edc8-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Scheduled filter" decoding="async" loading="lazy" /></div><p>Everything queued.</p></li><li class="cm-shot"><h4>Recurring</h4><div class="cm-ph"><img src="/img/comms/q-home-recurring-4bf4b446-712.webp" srcset="/img/comms/q-home-recurring-4bf4b446-360.webp 360w, /img/comms/q-home-recurring-4bf4b446-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Recurring delivery type" decoding="async" loading="lazy" /></div><p>Frequency, dates, time.</p></li><li class="cm-shot"><h4>Edit or cancel</h4><div class="cm-ph"><img src="/img/comms/q-home-cancel-198dd88e-712.webp" srcset="/img/comms/q-home-cancel-198dd88e-360.webp 360w, /img/comms/q-home-cancel-198dd88e-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Delete announcement confirmation" decoding="async" loading="lazy" /></div><p>Edit or cancel a scheduled announcement.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">Every announcement in flight</p><span class="cm-board-n">4 screens</span></div><ol class="cm-shots" style="--n:4"><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Announcements home</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-home-2ace39ba-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-home-2ace39ba-712.webp" srcset="/img/comms/q-home-2ace39ba-360.webp 360w, /img/comms/q-home-2ace39ba-712.webp 712w" sizes="240px" width="712" height="1608" alt="Announcements home" decoding="async" loading="lazy" /></span></button><p>Every state, one list.</p></li><li class="cm-shot"><h4>Scheduled</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-home-scheduled-4de7edc8-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-home-scheduled-4de7edc8-712.webp" srcset="/img/comms/q-home-scheduled-4de7edc8-360.webp 360w, /img/comms/q-home-scheduled-4de7edc8-712.webp 712w" sizes="240px" width="712" height="1608" alt="Scheduled filter" decoding="async" loading="lazy" /></span></button><p>Everything queued.</p></li><li class="cm-shot"><h4>Recurring</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-home-recurring-4bf4b446-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-home-recurring-4bf4b446-712.webp" srcset="/img/comms/q-home-recurring-4bf4b446-360.webp 360w, /img/comms/q-home-recurring-4bf4b446-712.webp 712w" sizes="240px" width="712" height="1608" alt="Recurring delivery type" decoding="async" loading="lazy" /></span></button><p>Frequency, dates, time.</p></li><li class="cm-shot"><h4>Edit or cancel</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-home-cancel-198dd88e-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-home-cancel-198dd88e-712.webp" srcset="/img/comms/q-home-cancel-198dd88e-360.webp 360w, /img/comms/q-home-cancel-198dd88e-712.webp 712w" sizes="240px" width="712" height="1608" alt="Delete announcement confirmation" decoding="async" loading="lazy" /></span></button><p>Edit or cancel a scheduled announcement.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
         </article>
         <article class="sc-dec">
           <p class="cm-fixes">Fixes failure 03</p>
@@ -650,7 +444,7 @@
             <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">A 5-minute loading screen with no way out.</p></div>
             <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">Save draft &amp; continue working. A notification and a home-screen toast bring the RE back.</p></div>
           </div>
-          <figure class="cm-board is-3"><div class="cm-board-h"><p class="cm-board-t">Leaving while the image generates</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Leave while it generates</h4><div class="cm-ph"><img src="/img/comms/q-wait-gen-9c82fcd3-712.webp" srcset="/img/comms/q-wait-gen-9c82fcd3-360.webp 360w, /img/comms/q-wait-gen-9c82fcd3-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Review Content with the image generating and a note that you can leave" decoding="async" loading="lazy" /><i class="cm-shimmer" aria-hidden="true" style="--l:.0997;--t:.4776;--w:.8006;--h:.3358"></i></div><p>Save and keep working.</p></li><li class="cm-shot"><h4>Told when it’s ready</h4><div class="cm-ph"><img src="/img/comms/q-wait-toast-fbd4a697-712.webp" srcset="/img/comms/q-wait-toast-fbd4a697-360.webp 360w, /img/comms/q-wait-toast-fbd4a697-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Home screen toast: image generated" decoding="async" loading="lazy" /></div><p>A toast brings the RE back.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Back in review</h4><div class="cm-ph"><img src="/img/comms/q-wait-done-2a696300-712.webp" srcset="/img/comms/q-wait-done-2a696300-360.webp 360w, /img/comms/q-wait-done-2a696300-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Review with the finished image" decoding="async" loading="lazy" /></div><p>The image, ready to send.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board is-3"><div class="cm-board-h"><p class="cm-board-t">Leaving while the image generates</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Leave while it generates</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-wait-gen-9c82fcd3-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-wait-gen-9c82fcd3-712.webp" srcset="/img/comms/q-wait-gen-9c82fcd3-360.webp 360w, /img/comms/q-wait-gen-9c82fcd3-712.webp 712w" sizes="240px" width="712" height="1608" alt="Review Content with the image generating and a note that you can leave" decoding="async" loading="lazy" /><i class="cm-shimmer" aria-hidden="true" style="--l:.0997;--t:.4776;--w:.8006;--h:.3358"></i></span></button><p>Save and keep working.</p></li><li class="cm-shot"><h4>Told when it’s ready</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-wait-toast-fbd4a697-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-wait-toast-fbd4a697-712.webp" srcset="/img/comms/q-wait-toast-fbd4a697-360.webp 360w, /img/comms/q-wait-toast-fbd4a697-712.webp 712w" sizes="240px" width="712" height="1608" alt="Home screen toast: image generated" decoding="async" loading="lazy" /></span></button><p>A toast brings the RE back.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.studio</span></div><h4>Back in review</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-wait-done-2a696300-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-wait-done-2a696300-712.webp" srcset="/img/comms/q-wait-done-2a696300-360.webp 360w, /img/comms/q-wait-done-2a696300-712.webp 712w" sizes="240px" width="712" height="1608" alt="Review with the finished image" decoding="async" loading="lazy" /></span></button><p>The image, ready to send.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
         </article>
         <article class="sc-dec">
           <p class="cm-fixes">Fixes failure 04</p>
@@ -660,7 +454,7 @@
             <div class="sc-card before"><h4 class="sc-t">Before</h4><p class="sc-p">Notices sat in a muted WhatsApp group.</p></div>
             <div class="sc-card sc-edge after"><h4 class="sc-t">After</h4><p class="sc-p">Alfred, the residents’ app, became a channel. Announcements arrive as an envelope. Residents open it once and it’s gone.</p></div>
           </div>
-          <figure class="cm-board is-3"><div class="cm-board-h"><p class="cm-board-t">Alfred, the residents’ app, as a channel</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot"><h4>Alfred as a channel</h4><div class="cm-ph"><img src="/img/comms/q-alf-compose-47b157e2-712.webp" srcset="/img/comms/q-alf-compose-47b157e2-360.webp 360w, /img/comms/q-alf-compose-47b157e2-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Compose with Alfred App channel" decoding="async" loading="lazy" /></div><p>Beside WhatsApp, Email.</p></li><li class="cm-shot"><h4>Alfred preview</h4><div class="cm-ph"><img src="/img/comms/q-alf-review-9e938b6c-712.webp" srcset="/img/comms/q-alf-review-9e938b6c-360.webp 360w, /img/comms/q-alf-review-9e938b6c-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Review content with the Alfred tab" decoding="async" loading="lazy" /></div><p>See the Alfred version first.</p></li><li class="cm-shot"><h4>The envelope</h4><div class="cm-ph"><img src="/img/comms/q-alf-envelope-42c8fa94-712.webp" srcset="/img/comms/q-alf-envelope-42c8fa94-360.webp 360w, /img/comms/q-alf-envelope-42c8fa94-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Alfred envelope with the announcement" decoding="async" loading="lazy" /></div><p>Opened, then gone.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board is-3"><div class="cm-board-h"><p class="cm-board-t">Alfred, the residents’ app, as a channel</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot"><h4>Alfred as a channel</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-alf-compose-47b157e2-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-alf-compose-47b157e2-712.webp" srcset="/img/comms/q-alf-compose-47b157e2-360.webp 360w, /img/comms/q-alf-compose-47b157e2-712.webp 712w" sizes="240px" width="712" height="1608" alt="Compose with Alfred App channel" decoding="async" loading="lazy" /></span></button><p>Beside WhatsApp, Email.</p></li><li class="cm-shot"><h4>Alfred preview</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-alf-review-9e938b6c-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-alf-review-9e938b6c-712.webp" srcset="/img/comms/q-alf-review-9e938b6c-360.webp 360w, /img/comms/q-alf-review-9e938b6c-712.webp 712w" sizes="240px" width="712" height="1608" alt="Review content with the Alfred tab" decoding="async" loading="lazy" /></span></button><p>See the Alfred version first.</p></li><li class="cm-shot"><h4>The envelope</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-alf-envelope-42c8fa94-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-alf-envelope-42c8fa94-712.webp" srcset="/img/comms/q-alf-envelope-42c8fa94-360.webp 360w, /img/comms/q-alf-envelope-42c8fa94-712.webp 712w" sizes="240px" width="712" height="1608" alt="Alfred envelope with the announcement" decoding="async" loading="lazy" /></span></button><p>Opened, then gone.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
         </article>
       </div>
     </section>
@@ -691,7 +485,7 @@
             </div>
             <p class="sc-how-note">We did this before rollout. One bad message to hundreds of residents would cost trust.</p>
           </div>
-          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">What the guardrails look like to an RE</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot"><h4>A rude prompt</h4><div class="cm-ph"><img src="/img/comms/q-gr-rude-4096c1e0-712.webp" srcset="/img/comms/q-gr-rude-4096c1e0-360.webp 360w, /img/comms/q-gr-rude-4096c1e0-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Create message with a rude prompt" decoding="async" loading="lazy" /></div><p>“Tum sab pagal ho!”</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>No draft, a question</h4><div class="cm-ph"><img src="/img/comms/q-gr-suggest-95b6db54-712.webp" srcset="/img/comms/q-gr-suggest-95b6db54-360.webp 360w, /img/comms/q-gr-suggest-95b6db54-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Message Suggestion sheet" decoding="async" loading="lazy" /></div><p>Sybil asks for context.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Resolution period</h4><div class="cm-ph"><img src="/img/comms/q-gr-resolution-757687c4-712.webp" srcset="/img/comms/q-gr-resolution-757687c4-360.webp 360w, /img/comms/q-gr-resolution-757687c4-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Resolution Period sheet" decoding="async" loading="lazy" /></div><p>Sybil asks when it’ll be fixed.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">What the guardrails look like to an RE</p><span class="cm-board-n">3 screens</span></div><ol class="cm-shots" style="--n:3"><li class="cm-shot"><h4>A rude prompt</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-gr-rude-4096c1e0-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-gr-rude-4096c1e0-712.webp" srcset="/img/comms/q-gr-rude-4096c1e0-360.webp 360w, /img/comms/q-gr-rude-4096c1e0-712.webp 712w" sizes="240px" width="712" height="1608" alt="Create message with a rude prompt" decoding="async" loading="lazy" /></span></button><p>“Tum sab pagal ho!”</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>No draft, a question</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-gr-suggest-95b6db54-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-gr-suggest-95b6db54-712.webp" srcset="/img/comms/q-gr-suggest-95b6db54-360.webp 360w, /img/comms/q-gr-suggest-95b6db54-712.webp 712w" sizes="240px" width="712" height="1608" alt="Message Suggestion sheet" decoding="async" loading="lazy" /></span></button><p>Sybil asks for context.</p></li><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Resolution period</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-gr-resolution-757687c4-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-gr-resolution-757687c4-712.webp" srcset="/img/comms/q-gr-resolution-757687c4-360.webp 360w, /img/comms/q-gr-resolution-757687c4-712.webp 712w" sizes="240px" width="712" height="1608" alt="Resolution Period sheet" decoding="async" loading="lazy" /></span></button><p>Sybil asks when it’ll be fixed.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
           <h3 class="sc-h3 cm-sub-h">Manager approval: fast for game night, <span class="serif">careful for eviction notices.</span></h3>
 
           <div class="sc-card sc-how">
@@ -704,7 +498,7 @@
             </ol>
           </div>
           <p class="sc-lead">AI decides what needs approval. Game night goes straight out. Eviction notices wait for a manager.</p>
-          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">Manager approval, end to end</p><span class="cm-board-n">4 screens</span></div><ol class="cm-shots" style="--n:4"><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Flagged by Sybil</h4><div class="cm-ph"><img src="/img/comms/q-ap-tasks-13b2b348-712.webp" srcset="/img/comms/q-ap-tasks-13b2b348-360.webp 360w, /img/comms/q-ap-tasks-13b2b348-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Manager task list with a move-out notice" decoding="async" loading="lazy" /></div><p>Sensitive needs approval.</p></li><li class="cm-shot"><h4>Manager reviews</h4><div class="cm-ph"><img src="/img/comms/q-ap-review-17d809ed-712.webp" srcset="/img/comms/q-ap-review-17d809ed-360.webp 360w, /img/comms/q-ap-review-17d809ed-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Move Out Notice review" decoding="async" loading="lazy" /></div><p>Full notice and timing.</p></li><li class="cm-shot"><h4>Reject with a reason</h4><div class="cm-ph"><img src="/img/comms/q-ap-reject-88e05a0a-712.webp" srcset="/img/comms/q-ap-reject-88e05a0a-360.webp 360w, /img/comms/q-ap-reject-88e05a0a-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Reject announcement sheet" decoding="async" loading="lazy" /></div><p>A reason is required.</p></li><li class="cm-shot"><h4>Approved</h4><div class="cm-ph"><img src="/img/comms/q-ap-done-331653ea-712.webp" srcset="/img/comms/q-ap-done-331653ea-360.webp 360w, /img/comms/q-ap-done-331653ea-712.webp 712w" sizes="(max-width: 900px) 200px, 260px" width="712" height="1608" alt="Announcement approved" decoding="async" loading="lazy" /></div><p>Now or on schedule.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
+          <figure class="cm-board"><div class="cm-board-h"><p class="cm-board-t">Manager approval, end to end</p><span class="cm-board-n">4 screens</span></div><ol class="cm-shots" style="--n:4"><li class="cm-shot is-ai"><div class="cm-shot-h"><span class="cm-ai">S.speak</span></div><h4>Flagged by Sybil</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-ap-tasks-13b2b348-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-ap-tasks-13b2b348-712.webp" srcset="/img/comms/q-ap-tasks-13b2b348-360.webp 360w, /img/comms/q-ap-tasks-13b2b348-712.webp 712w" sizes="240px" width="712" height="1608" alt="Manager task list with a move-out notice" decoding="async" loading="lazy" /></span></button><p>Sensitive needs approval.</p></li><li class="cm-shot"><h4>Manager reviews</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-ap-review-17d809ed-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-ap-review-17d809ed-712.webp" srcset="/img/comms/q-ap-review-17d809ed-360.webp 360w, /img/comms/q-ap-review-17d809ed-712.webp 712w" sizes="240px" width="712" height="1608" alt="Move Out Notice review" decoding="async" loading="lazy" /></span></button><p>Full notice and timing.</p></li><li class="cm-shot"><h4>Reject with a reason</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-ap-reject-88e05a0a-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-ap-reject-88e05a0a-712.webp" srcset="/img/comms/q-ap-reject-88e05a0a-360.webp 360w, /img/comms/q-ap-reject-88e05a0a-712.webp 712w" sizes="240px" width="712" height="1608" alt="Reject announcement sheet" decoding="async" loading="lazy" /></span></button><p>A reason is required.</p></li><li class="cm-shot"><h4>Approved</h4><button type="button" class="sc-zoom cm-z" data-full="/img/comms/q-ap-done-331653ea-712.webp" aria-haspopup="dialog"><span class="cm-ph"><img src="/img/comms/q-ap-done-331653ea-712.webp" srcset="/img/comms/q-ap-done-331653ea-360.webp 360w, /img/comms/q-ap-done-331653ea-712.webp 712w" sizes="240px" width="712" height="1608" alt="Announcement approved" decoding="async" loading="lazy" /></span></button><p>Now or on schedule.</p></li></ol><p class="cm-swipe">Swipe to see every screen →</p></figure>
         </div>
       </div>
     </section>
@@ -716,10 +510,10 @@
         <div class="sc-body">
           <div class="sc-grid-3 al-stats">
             <div class="sc-card cm-feat"><span class="cm-feat-k">Measured · Reach</span><div class="cm-feat-n">3.1<span>million</span></div><h3 class="cm-feat-t">Messages sent to residents</h3><div class="cm-feat-row"><div><b class="cm-feat-v">28,020</b><span class="cm-feat-l">announcements created</span></div><div><b class="cm-feat-v">22,919</b><span class="cm-feat-l">sent (82%)</span></div><div><b class="cm-feat-v">~111</b><span class="cm-feat-l">residents each</span></div><div><b class="cm-feat-v">~170</b><span class="cm-feat-l">a day, peak 404</span></div></div></div>
-            <div class="sc-card sc-edge"><span class="sc-tag">Measured · Adoption</span><b class="sc-num">95%</b><h3 class="sc-t">Of active staff use Comms</h3><p class="sc-p">The people who ran WhatsApp groups now send every resident announcement from here.</p></div>
-            <div class="sc-card sc-edge"><span class="sc-tag">Measured · S.Studio</span><b class="sc-num">1.3 lakh</b><h3 class="sc-t">Messages carried an S.Studio image</h3><p class="sc-p">60% were rent payment, festive greetings and food updates.</p></div>
-            <div class="sc-card sc-edge"><span class="sc-tag">Measured · Behaviour</span><b class="sc-num">16%</b><h3 class="sc-t">Cancelled before sending</h3><p class="sc-p">4,534 announcements. REs manage a queue, and the V2 home is built for that.</p></div>
-            <div class="sc-card sc-edge"><span class="sc-tag">Measured · AI quality</span><b class="sc-num">0.4%</b><h3 class="sc-t">AI generation failures</h3><p class="sc-p">106 out of 28,020. Separately, managers rejected 24 at approval, 0.1%.</p></div>
+            <div class="sc-card"><span class="sc-tag">Measured · Adoption</span><b class="sc-num">95%</b><h3 class="sc-t">Of active staff use Comms</h3><p class="sc-p">The people who ran WhatsApp groups now send every resident announcement from here.</p></div>
+            <div class="sc-card"><span class="sc-tag">Measured · S.Studio</span><b class="sc-num">1.3 lakh</b><h3 class="sc-t">Messages carried an S.Studio image</h3><p class="sc-p">60% were rent payment, festive greetings and food updates.</p></div>
+            <div class="sc-card"><span class="sc-tag">Measured · Behaviour</span><b class="sc-num">16%</b><h3 class="sc-t">Cancelled before sending</h3><p class="sc-p">4,534 announcements. REs manage a queue, and the V2 home is built for that.</p></div>
+            <div class="sc-card"><span class="sc-tag">Measured · AI quality</span><b class="sc-num">0.4%</b><h3 class="sc-t">AI generation failures</h3><p class="sc-p">106 out of 28,020. Separately, managers rejected 24 at approval, 0.1%.</p></div>
           </div>
           <div class="cm-why cm-mean"><span>What the numbers mean</span><p class="cm-mean-p">A Residence Executive who only ever had a WhatsApp group now runs every resident announcement through this. The 4,534 cancellations show REs <em class="serif">managing a queue of messages.</em></p></div>
           <p class="sc-src sc-src-plain">Source: Comms dashboard, 6 Jul – 19 Dec 2026, after V2 settled in.</p>
@@ -732,7 +526,7 @@
         <span class="sc-label">10: Learnings &amp; Reflections</span>
         <h2 class="sc-h">What I’d carry <span class="serif">into the next AI feature.</span></h2>
         <div class="sc-body">
-          <div class="sc-grid-2 cm-learn">
+          <div class="sc-grid-2">
             <div class="sc-card"><h3 class="sc-t">01. Decide what the AI can’t do first</h3><p class="sc-p">Humans and guardrails kept the risky parts. That made the rest easy to hand to AI.</p></div>
             <div class="sc-card"><h3 class="sc-t">02. Order steps by cost and reversibility</h3><p class="sc-p">Cheap, editable text first. Expensive, slow images only after the text is final.</p></div>
             <div class="sc-card"><h3 class="sc-t">03. Design for the queue</h3><p class="sc-p">Real users multitask. A home for ongoing work was worth more than a polished single flow.</p></div>
@@ -816,9 +610,10 @@
       }, { passive: true });
     })();
   </script>
-  <script src="/about.js?v=27" defer></script>
+  <script src="/about.js?v=28" defer></script>
+  <script src="/zoom.js?v=1" defer></script>
   <script src="/case-toc.js?v=9" defer></script>
-  <script src="/motion.js?v=2" defer></script>
+  <script src="/motion.js?v=3" defer></script>
   <script type="speculationrules">
   {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}]}, "eagerness": "eager"}]}
   </script>

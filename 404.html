@@ -63,7 +63,7 @@
     .logo:hover { transform: translateY(-2px); box-shadow: 0 6px 0 0 var(--ink); }
     .logo i { width: 32px; height: 32px; border-radius: 50%; background: var(--brand); display: grid; place-items: center; color: var(--lime); font: 700 13px/1 var(--mono); font-style: normal; }
     .status { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px;
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font: 500 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; backdrop-filter: blur(6px); }
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; backdrop-filter: blur(6px); }
     .status b { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 0 rgba(255,79,163,.6); animation: ping 1.6s infinite; }
     @keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(255,79,163,0); } 100% { box-shadow: 0 0 0 0 rgba(255,79,163,0); } }
 
@@ -157,7 +157,7 @@
     .in:nth-child(2) { animation-delay: .08s; } .in:nth-child(3) { animation-delay: .16s; } .in:nth-child(4) { animation-delay: .24s; } .in:nth-child(5) { animation-delay: .32s; }
     @keyframes rise { to { opacity: 1; translate: 0 0; } }
 
-    @media (max-width: 900px) {
+    @media (max-width: 899px) {
       main { grid-template-columns: 1fr; padding-top: 0; gap: 4px; min-height: 0; }
       .hang { order: -1; height: 470px; }
       .strap { display: none; }
@@ -169,9 +169,9 @@
       .stk.c { display: none; }
       .log { min-height: 0; }
     }
-    @media (max-width: 480px) {
+    @media (max-width: 599px) {
       .bar { padding-top: 18px; }
-      .status { font-size: 10px; padding: 0 10px; }
+      .status { padding: 0 12px; }
       .hang { height: 420px; }
       .card { width: 208px; }
       .card-wrap { top: 70px; left: 46%; }
