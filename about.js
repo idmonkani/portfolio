@@ -52,8 +52,13 @@
       const SX = 1.18; giant.style.setProperty("--sx", SX);
       giant.style.fontSize = Math.min(300, (96 * w * (matchMedia("(max-width: 599px)").matches ? 0.86 : 1)) / (natural * SX)) + "px";
     };
-    fit(); addEventListener("resize", fit);
-    document.fonts && document.fonts.ready.then(fit);
+    // measured only when the footer is getting close: measuring it earlier would download the footer's fonts at the top of the page
+    const near = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      near.disconnect(); fit(); addEventListener("resize", fit);
+      document.fonts && document.fonts.load('800 100px "Bricolage Grotesque"').then(fit, fit);
+    }, { rootMargin: "1600px 0px" });
+    near.observe(giant.closest(".contact"));
   }
 
   /* live clock */
@@ -71,9 +76,9 @@
   /* back to top */
   const top = $("[data-to-top]");
   if (top) {
-    const foot = document.querySelector(".contact-foot"), phone = matchMedia("(max-width: 599px)");
+    const foot = document.querySelector(".contact"), phone = matchMedia("(max-width: 599px)");
     // phones: step aside once the last line of the footer is on screen, so it never covers it
-    const atEnd = () => phone.matches && foot && foot.getBoundingClientRect().top < innerHeight - 10;
+    const atEnd = () => phone.matches && foot && foot.getBoundingClientRect().bottom - 86 < innerHeight;
     const show = () => top.classList.toggle("is-shown", scrollY > innerHeight * 0.9 && !atEnd());
     addEventListener("scroll", show, { passive: true }); show();
     top.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });

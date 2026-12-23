@@ -36,3 +36,16 @@
 .ph-art-6 { --ph: url("/img/wall/art-6-87ef2624.webp"); }
 .ph-art-7 { --ph: url("/img/wall/art-7-bfd2df73.webp"); }
 .ph-art-8 { --ph: url("/img/wall/art-8-fd94a7a1.webp"); }
+/* the three prints peeking out of a closed folder are tiny, so they get their own small files */
+.pk.ph-art-1 { --ph: url("/img/wall/art-1-s216-b4df1f96.webp"); }
+.pk.ph-art-3 { --ph: url("/img/wall/art-3-s216-958895d7.webp"); }
+.pk.ph-art-6 { --ph: url("/img/wall/art-6-s216-0888dd24.webp"); }
+.pk.ph-food-1 { --ph: url("/img/wall/food-1-s216-37c9fa7a.webp"); }
+.pk.ph-food-2 { --ph: url("/img/wall/food-2-s216-9d11392f.webp"); }
+.pk.ph-food-7 { --ph: url("/img/wall/food-7-s216-0a52f2e8.webp"); }
+.pk.ph-place-1 { --ph: url("/img/wall/place-1-s216-70f5f424.webp"); }
+.pk.ph-place-2 { --ph: url("/img/wall/place-2-s216-78a5187a.webp"); }
+.pk.ph-place-3 { --ph: url("/img/wall/place-3-s216-596057e6.webp"); }
+.pk.ph-ppl-1 { --ph: url("/img/about/ph-ppl-1-s216-8bfc2c91.webp"); }
+.pk.ph-ppl-2 { --ph: url("/img/about/ph-ppl-2-s216-29ffd2d5.webp"); }
+.pk.ph-ppl-6 { --ph: url("/img/about/ph-ppl-6-s216-67f8c1b1.webp"); }

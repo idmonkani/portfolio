@@ -1874,7 +1874,9 @@ html body .nav.one .sep { margin: 0; }
 .kw-card { gap: var(--s-4); padding: var(--s-5); }
 .kw-top { gap: var(--s-2); }
 .cs-foot { gap: var(--s-4); }
-.contact { margin-top: 0; }
+/* the footer is laid out only when you scroll near it, so its two fonts (106 KB) don't compete with the top of the page */
+.contact { margin-top: 0; content-visibility: auto; contain-intrinsic-size: auto 694px; }
+@media (max-width: 1199px) { .contact { contain-intrinsic-height: auto 560px; } }
 .contact-inner { margin: 0 auto; padding: var(--sec-y) var(--gutter) 76px; }
 @media (max-width: 599px) { .contact-inner { padding-bottom: var(--s-5); } }   /* phones: back to top hides at the very end, so no room is kept for it */
 .contact-top { gap: var(--block); }
