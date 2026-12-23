@@ -449,10 +449,10 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .pimg .sheen {
   position: absolute; inset: 0; pointer-events: none;
   -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat;
-  /* gloss: light from the top left with a crisp lower edge, and a thin reflection along the bottom right */
-  background:
-    radial-gradient(130% 105% at 22% -22%, rgba(255,255,255,.62) 0, rgba(255,255,255,.3) 38%, rgba(255,255,255,.16) 59.5%, transparent 60.5%),
-    linear-gradient(135deg, transparent 80%, rgba(255,255,255,.2) 91%, transparent 98%);
+  /* soft light from the top left, fading to a little shade. It blends into the artwork, so it brightens the raised
+     threads and never sits on top as a white film */
+  background: linear-gradient(150deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.22) 32%, rgba(255,255,255,0) 58%, rgba(0,0,0,.16) 100%);
+  mix-blend-mode: overlay;
 }
 
 /* sticker size scales with the viewport: 1 at ~1700×960 (15"), smaller on 13"/tablet/phone */
@@ -1847,10 +1847,10 @@ html body .nav.one .sep { margin: 0; }
 @media (max-width: 599px) { html body .nav { gap: 3px; } }
 
 /* Hero patches: re-stitched with deep relief (2026-12-23). The light is baked in from the top left,
-   so the shadow falls down and right, and a still gloss
-   sits over the thread. Contrast and colour are lifted a little so the stitching stands out. */
-.stk-wrap { filter: contrast(1.22) saturate(1.12) drop-shadow(.5px 1px 0 rgba(20, 14, 6, .5)) drop-shadow(2px 4px 3px rgba(4, 8, 50, .38)) drop-shadow(6px 14px 16px rgba(4, 8, 60, .42)); }
-.stk-wrap.is-dragging { filter: contrast(1.22) saturate(1.12) drop-shadow(.5px 1px 0 rgba(20, 14, 6, .45)) drop-shadow(12px 28px 28px rgba(4, 8, 60, .5)); }
+   so the shadow falls down and right, and still, soft light
+   catches the thread. Contrast and colour are lifted a little so the stitching stands out. */
+.stk-wrap { filter: contrast(1.14) saturate(1.08) drop-shadow(.5px 1px 0 rgba(20, 14, 6, .5)) drop-shadow(2px 4px 3px rgba(4, 8, 50, .38)) drop-shadow(6px 14px 16px rgba(4, 8, 60, .42)); }
+.stk-wrap.is-dragging { filter: contrast(1.14) saturate(1.08) drop-shadow(.5px 1px 0 rgba(20, 14, 6, .45)) drop-shadow(12px 28px 28px rgba(4, 8, 60, .5)); }
 
 /* Home hero: a quieter subtext (2026-12-23) */
 
@@ -1865,6 +1865,7 @@ html body .nav.one .sep { margin: 0; }
 .about-lead, .faq-q, .kw-q, .web-name, .contact-title .soft, .case-load { font-size: var(--t-h4); line-height: 1.3; }
 .about-lead { line-height: 1.5; text-wrap: balance; }
 .faq-a { font-size: var(--t-body); line-height: 1.6; }
+@media (max-width: 599px) { .faq-q { font-size: 1rem; } .faq-a { font-size: var(--t-small); } .faq-n { font-size: var(--t-h4); } }   /* phones: 16, 14, 18 */
 .intro .sub { font-size: var(--t-sub); line-height: 1.5; }
 @media (max-width: 599px) { .intro .sub { text-wrap: balance; } }
 .nav a, .cta, .contact-btn, .pill-white, .btn-blue, .section-note, .clock-city, .toast, .to-top, .pg-win-p, .kw-who b, .web-kind, .cs-go-t { font-size: var(--t-small); line-height: 1.45; }
@@ -1891,6 +1892,7 @@ html body .nav.one .sep { margin: 0; }
 .cs-foot { gap: var(--s-4); }
 .contact { margin-top: 0; }
 .contact-inner { margin: 0 auto; padding: var(--sec-y) var(--gutter) 76px; }
+@media (max-width: 599px) { .contact-inner { padding-bottom: var(--s-5); } }   /* phones: back to top hides at the very end, so no room is kept for it */
 .contact-top { gap: var(--block); }
 .contact-links { gap: var(--s-2); margin-top: var(--s-5); }
 .giant { margin: var(--block) 0 var(--s-5); }

@@ -71,7 +71,10 @@
   /* back to top */
   const top = $("[data-to-top]");
   if (top) {
-    const show = () => top.classList.toggle("is-shown", scrollY > innerHeight * 0.9);
+    const foot = document.querySelector(".contact-foot"), phone = matchMedia("(max-width: 599px)");
+    // phones: step aside once the last line of the footer is on screen, so it never covers it
+    const atEnd = () => phone.matches && foot && foot.getBoundingClientRect().top < innerHeight - 10;
+    const show = () => top.classList.toggle("is-shown", scrollY > innerHeight * 0.9 && !atEnd());
     addEventListener("scroll", show, { passive: true }); show();
     top.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
   }

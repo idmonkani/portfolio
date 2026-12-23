@@ -613,8 +613,11 @@ setInterval(tick, 15000);
 (() => {
   const btn = document.querySelector("[data-to-top]");
   if (!btn) return;
+  const foot = document.querySelector(".contact-foot"), phone = matchMedia("(max-width: 599px)");
+  // phones: step aside once the last line of the footer is on screen, so it never covers it
+  const atEnd = () => phone.matches && foot && foot.getBoundingClientRect().top < innerHeight - 10;
   let ticking = false;
-  const update = () => { ticking = false; btn.classList.toggle("is-shown", scrollY > innerHeight * 0.9); };
+  const update = () => { ticking = false; btn.classList.toggle("is-shown", scrollY > innerHeight * 0.9 && !atEnd()); };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
   btn.addEventListener("click", (e) => {

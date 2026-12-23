@@ -373,7 +373,7 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
   --t-quote: clamp(1rem, .768rem + .952vw, 1.625rem);         /* 16 → 26  design brief, pull quotes */
   --t-h4:    clamp(1rem, .907rem + .381vw, 1.25rem);          /* 16 → 20 */
   --t-lead:  clamp(1rem, .954rem + .19vw, 1.125rem);          /* 16 → 18 */
-  --t-body: 1rem;  --t-small: .9375rem;  --t-sec: .875rem;  /* 16, 15, 14  paragraphs, small paragraphs, section labels */
+  --t-body: 1rem;  --t-small: .9375rem;  --t-sec: 1rem;  /* 16, 15, 16  paragraphs, small paragraphs, section labels */
   --t-ui: .8125rem;  --t-cap: .75rem;  /* 13, 12  menus and tags, captions */
 }
 .sc-hero-h { font-size: var(--t-case); line-height: 1.2; }
