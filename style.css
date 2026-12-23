@@ -2234,3 +2234,16 @@ html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: 4px 0 0; 
 /* Case study menu: next project is a plain link like the others. The project name stays in the aria-label (2026-12-23) */
 .case-bar .nav.one .nx { gap: 6px; font-weight: 500; }
 .case-bar .nav.one .nx .nx-n { display: none; }
+
+/* Menu: About's text sits midway between the word on one side and the edge of the blue pill on the other.
+   The shift is half a tab's side padding, set per breakpoint. On About's own page it is already even (2026-12-23) */
+.nav { --tab-shift: 11px; }
+@media (max-width: 1600px), (max-height: 860px) { .nav { --tab-shift: 9px; } }
+@media (max-width: 1000px) { .nav { --tab-shift: 7px; } }
+@media (max-width: 480px) { .nav { --tab-shift: 5px; } }
+@media (max-width: 360px) { .nav { --tab-shift: 3.5px; } }
+.nav a[href="/about"] { position: relative; }
+.header .nav a[href="/about"]:has(+ .is-active) { left: calc(-1 * var(--tab-shift)); }
+.header .nav .is-active + a[href="/about"] { left: var(--tab-shift); }
+/* phones hide Home on case study pages, so About is already even there */
+@media (min-width: 721px) { .case-bar .nav a[href="/about"]:has(+ .is-active) { left: calc(-1 * var(--tab-shift)); } }
