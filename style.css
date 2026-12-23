@@ -1097,7 +1097,7 @@ a.cta-ghost:hover { background: #fff; color: var(--brand); box-shadow: 0 6px 0 0
 /* even line breaks at every size: no lonely last words in headings, nicer rag in paragraphs */
 h1, h2, h3, .display, .display-sm, .cs-title, .contact-title, .about-lines { text-wrap: balance; }
 p, li, .sub, .section-note { text-wrap: pretty; }
-.faq-a p, .ab-seek { max-width: var(--measure); text-wrap: balance; }
+.ab-seek { max-width: var(--measure); text-wrap: balance; }
 
 .contact-title .soft { text-wrap: balance; }
 
