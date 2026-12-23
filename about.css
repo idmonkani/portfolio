@@ -661,3 +661,103 @@ html body main .display { font-size: 44px; line-height: 48px; letter-spacing: -.
 @media (max-width: 1199px) { html body main .display { font-size: 36px; line-height: 40px; } }
 @media (max-width: 900px)  { html body main .display { font-size: 32px; line-height: 36px; } }
 @media (max-width: 600px)  { html body main .display { font-size: 28px; line-height: 32px; } }
+
+/* ───────── Intro on the navy grid (2026-12-23) ─────────
+   Same navy and 40px grid as the case study stacks. The title above stays on white, as on Work. */
+main .ab-hero { padding-bottom: 0; }
+html body .ab-intro { position: relative; isolation: isolate; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px clamp(48px, 6vw, 88px); align-items: center; margin-top: 48px; padding: 80px 0 72px; }
+.ab-intro::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1;
+  background: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) -1px -1px / 40px 40px, #0c0e29; }
+html body .ab-portrait { width: 100%; padding: 14px; border: 0; border-radius: 32px; background: #fff; box-shadow: none; }
+html body .ab-portrait-img { border-radius: 22px; }
+html body .ab-bio { max-width: none; padding-top: 0; }
+
+/* one calm heading: the sentence is soft, what I design is white */
+html body .ab-lead.ab-lead { max-width: 640px; margin: 0; color: rgba(255, 255, 255, .56); font-size: 36px; line-height: 48px; letter-spacing: -.02em; text-wrap: balance; }
+.ab-hl { color: #fff; white-space: nowrap; }
+html body .ab-bio > p.ab-seek { margin: 16px 0 0; color: rgba(255, 255, 255, .72); font-size: 16px; line-height: 24px; }
+html body .ab-bio > p.ab-seek b { color: #fff; font-weight: 600; }
+
+/* results: two lead tiles in colour, the rest quiet */
+html body .ab-impact { margin-top: 48px; }
+html body .ab-impact .ab-pts-h { margin: 0 0 16px; font-family: var(--body); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .01em; text-transform: none; color: rgba(255, 255, 255, .6); }
+html body .ab-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; border: 0; border-radius: 0; background: none; overflow: visible; }
+html body .ab-stats > li { --c: rgba(255, 255, 255, .06); --t: #fff; grid-column: span 2; display: block; padding: 0; border: 0; transition: translate .5s var(--spring); }
+html body .ab-stats > li:nth-child(-n + 2) { grid-column: span 3; }
+.ab-stats > .is-blue { --c: var(--brand); }
+html body .ab-stats > .is-lime { --c: var(--lime); --t: var(--ink); }
+.ab-stats > li > * { position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 24px; border-radius: 20px; background: var(--c); color: var(--t); text-decoration: none; transition: background .3s; }
+html body .ab-stat-n { color: inherit; font-size: 32px; line-height: 36px; }
+html body .ab-stats > li:nth-child(-n + 2) .ab-stat-n { font-size: 40px; line-height: 44px; }
+html body .ab-stat-t { margin-top: 8px; color: inherit; font-weight: 400; opacity: .8; }
+.ab-go { position: absolute; top: 24px; right: 20px; width: 20px; height: 20px; opacity: .6; transition: translate .4s var(--spring), opacity .3s; }
+.ab-go svg { display: block; width: 100%; height: 100%; }
+@media (hover: hover) {
+  .ab-stats > li:has(a):hover { translate: 0 -4px; }
+  .ab-stats > li:has(a):hover .ab-go { translate: 3px -3px; opacity: 1; }
+  .ab-stats > li:not(.is-blue, .is-lime) > a:hover { background: rgba(255, 255, 255, .1); }
+}
+.ab-stats a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* quick facts: one panel, four equal columns */
+html body .ab-profile { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 28px 0; border-radius: 20px; background: rgba(255, 255, 255, .06); }
+html body .ab-profile > div, html body .ab-profile > div:last-child { display: block; padding: 0 24px; border: 0; }
+html body .ab-profile > div + div, html body .ab-profile > div + div:last-child { border-left: 1px solid rgba(255, 255, 255, .12); }
+html body .ab-profile dt { padding: 0; font-family: var(--body); font-size: 14px; line-height: 20px; letter-spacing: .01em; text-transform: none; color: rgba(255, 255, 255, .6); }
+html body .ab-profile dd { margin-top: 8px; font-size: 16px; line-height: 24px; color: #fff; text-wrap: balance; }
+
+@media (max-width: 1279px) {
+  html body .ab-profile { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  html body .ab-profile > div:nth-child(odd) { border-left: 0; }
+}
+@media (max-width: 1199px) {
+  html body .ab-intro { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 48px; }
+  html body .ab-lead.ab-lead { font-size: 28px; line-height: 40px; }
+  html body .ab-stats > li:nth-child(-n + 2) .ab-stat-n { font-size: 32px; line-height: 36px; }
+  html body .ab-stat-n { font-size: 28px; line-height: 32px; }
+  .ab-stats > li > * { padding: 20px; }
+  .ab-go { top: 20px; right: 16px; }
+}
+@media (max-width: 900px) {
+  html body .ab-intro { grid-template-columns: minmax(0, 1fr); margin-top: 40px; padding: 56px 0; row-gap: 40px; }
+  html body .ab-portrait { width: min(340px, 78vw); max-width: none; justify-self: center; }
+}
+@media (max-width: 600px) {
+  html body .ab-intro { margin-top: 32px; padding: 40px 0 48px; row-gap: 32px; }
+  html body .ab-portrait { padding: 10px; border-radius: 26px; }
+  html body .ab-portrait-img { border-radius: 18px; }
+  html body .ab-lead.ab-lead { font-size: 24px; line-height: 32px; }
+  html body .ab-bio > p.ab-seek { margin-top: 12px; font-size: 16px; line-height: 24px; }
+  html body .ab-impact { margin-top: 32px; }
+  html body .ab-impact .ab-pts-h { font-size: 12px; line-height: 16px; }
+  html body .ab-stats { gap: 12px; }
+  html body .ab-stats > li { grid-column: span 3; }
+  html body .ab-stats > li:nth-child(-n + 2), html body .ab-stats > li:last-child { grid-column: 1 / -1; }
+  .ab-stats > li > * { padding: 16px; border-radius: 20px; }
+  html body .ab-stats > li .ab-stat-n.ab-stat-n { font-size: 28px; line-height: 32px; }
+  .ab-go { top: 16px; }
+  html body .ab-stat-t { margin-top: 4px; font-size: 14px; line-height: 20px; }
+  html body .ab-stats > li:last-child > * { flex-direction: row; align-items: center; gap: 12px; }
+  html body .ab-stats > li:last-child .ab-stat-t { margin-top: 0; }
+  /* phones: label left, value right, one line each */
+  html body .ab-profile { grid-template-columns: 1fr; row-gap: 0; padding: 4px 16px; }
+  html body .ab-profile > div, html body .ab-profile > div:last-child { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-left: 0; }
+  html body .ab-profile > div + div, html body .ab-profile > div + div:last-child { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+  html body .ab-profile dt { font-size: 14px; line-height: 20px; }
+  html body .ab-profile dd { margin: 0; font-size: 14px; line-height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html body .ab-stats > li, .ab-go { transition: none; } .ab-stats > li:has(a):hover, .ab-stats > li:has(a):hover .ab-go { translate: none; } }
+/* solid white over navy, as on Home and Work */
+html body .header .contact-btn { background: #fff; }
+html body .header .sound { background: #fff; opacity: 1; }
+/* "obvious", with the same moving ring as Home's headline. Sized to the Instrument Serif italic "o"; blue, pink and lime, since white would vanish here. */
+.page-note .ob { white-space: nowrap; }
+.page-note .o-ring { margin: 0 .045em 0 .03em; }
+.page-note .o-ring::before { left: 50%; top: calc(50% + .105em); --o-w: .48em; --o-h: .48em; --o-stroke: .095em; border-color: var(--brand); animation-name: ringNote; }
+@keyframes ringNote {
+  0%, 100% { transform: scale(1); border-color: var(--brand); }
+  25% { transform: scale(.7) rotate(90deg); border-radius: 30%; }
+  50% { transform: scale(1.05); border-color: #ff4fa3; border-radius: 50%; }
+  75% { transform: scale(.8); border-color: var(--lime); border-radius: 22%; }
+}
