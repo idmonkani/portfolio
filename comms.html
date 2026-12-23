@@ -29,7 +29,7 @@
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="/style.css?v=149" />
-  <link rel="stylesheet" href="/cx.css?v=150" />
+  <link rel="stylesheet" href="/cx.css?v=151" />
   <link rel="stylesheet" href="/stack.css?v=29" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -93,7 +93,7 @@
     @keyframes cm-shimmer { 0% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
     /* ── AI marks, in Sybil colours ── */
     .cm-ai, .cm-who.ai { border: 1px solid rgba(255, 255, 255, .12); background: linear-gradient(110deg, #1c2a52 0%, #1d3440 30%, #2b6b63 50%, #1d3440 70%, #1c2a52 100%) 0 0 / 300% 100%; color: #fff; font-weight: 600; animation: cm-ping 3.2s ease-in-out infinite; }
-    .cm-ai { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; font-size: var(--t-label); line-height: 1.35; letter-spacing: .02em; white-space: nowrap; }
+    .cm-ai { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; font-size: var(--t-label); line-height: 1.35; letter-spacing: .02em; white-space: nowrap; }
     .cm-ai::before, .cm-who.ai::before { content: ""; flex: none; width: 10px; height: 16px; background: url("/img/comms/sybil-mark-90cd55cd.webp") center / contain no-repeat; }
     @keyframes cm-ping { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
     .cm-key { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-4) 0 0; font-size: var(--t-ui); line-height: 1.45; color: var(--sc-soft); }
@@ -208,7 +208,7 @@
     .cm-row + .cm-row { border-top: 1px solid rgba(0,0,0,.08); }
     .cm-row > .cm-step { font-size: var(--t-body); line-height: 1.5; font-weight: 600; }
     .cm-how { grid-column: 1 / -1; font-size: var(--t-small); line-height: 1.45; color: #4a4a4a; }
-    .cm-who { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: rgba(0,0,0,.06); color: #3a3a3a; font-size: var(--t-label); line-height: 1.35; font-weight: 500; white-space: nowrap; }
+    .cm-who { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(0,0,0,.06); color: #3a3a3a; font-size: var(--t-label); line-height: 1.35; font-weight: 500; white-space: nowrap; }
     .cm-who.hu { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); color: var(--ink); }
     @media (min-width: 900px) { .cm-row { grid-template-columns: 1fr 120px 2fr; } .cm-how { grid-column: auto; } }
     .cm-attr { margin: var(--s-3) 0 0; font-size: var(--t-ui); line-height: 1.45; color: var(--sc-soft); }

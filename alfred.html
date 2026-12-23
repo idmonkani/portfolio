@@ -30,7 +30,7 @@
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="/style.css?v=149" />
-  <link rel="stylesheet" href="/cx.css?v=150" />
+  <link rel="stylesheet" href="/cx.css?v=151" />
   <link rel="stylesheet" href="/stack.css?v=29" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -108,7 +108,7 @@
     /* ── Video hint: hover (desktop) or tap (phone) to play ── */
     .al-panel.has-vid { cursor: pointer; outline: none; }
     .al-panel.has-vid:focus-visible { box-shadow: 0 0 0 3px rgba(37,56,234,.35); }
-    .al-hint { position: absolute; top: var(--s-4); left: 50%; z-index: 4; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 5px; background: rgba(255,255,255,.92); box-shadow: 0 0 0 1px rgba(37,56,234,.16); color: var(--ink); font-size: var(--t-label); line-height: 1.35; font-weight: 500; white-space: nowrap; pointer-events: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s, background .35s, color .35s; }
+    .al-hint { position: absolute; top: var(--s-4); left: 50%; z-index: 4; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 5px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 0 0 1px rgba(37,56,234,.16); color: var(--ink); font-size: var(--t-label); line-height: 1.35; font-weight: 500; white-space: nowrap; pointer-events: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s, background .35s, color .35s; }
     .al-hint-ico { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; }
     .al-hint-ico svg { width: 14px; height: 14px; }
     .al-hint-ico::before, .al-hint-ico::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--brand); opacity: 0; animation: al-ripple 2.4s cubic-bezier(.2,.7,.3,1) infinite; }
