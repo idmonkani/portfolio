@@ -449,9 +449,10 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
 .pimg .sheen {
   position: absolute; inset: 0; pointer-events: none;
   -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat;
-  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.5) 46%, rgba(255,255,255,.12) 52%, transparent 64%);
-  background-size: 260% 100%; background-position: var(--sx, 85%) 0;
-  mix-blend-mode: soft-light; transition: background-position .5s var(--ease);
+  /* gloss: light from the top left with a crisp lower edge, and a thin reflection along the bottom right */
+  background:
+    radial-gradient(130% 105% at 22% -22%, rgba(255,255,255,.62) 0, rgba(255,255,255,.3) 38%, rgba(255,255,255,.16) 59.5%, transparent 60.5%),
+    linear-gradient(135deg, transparent 80%, rgba(255,255,255,.2) 91%, transparent 98%);
 }
 
 /* sticker size scales with the viewport: 1 at ~1700×960 (15"), smaller on 13"/tablet/phone */
@@ -1846,11 +1847,10 @@ html body .nav.one .sep { margin: 0; }
 @media (max-width: 599px) { html body .nav { gap: 3px; } }
 
 /* Hero patches: re-stitched with deep relief (2026-12-23). The light is baked in from the top left,
-   so the shadow falls down and right, and the moving sheen is only a faint glint on the thread. */
-.stk-wrap { filter: drop-shadow(.5px 1px 0 rgba(20, 14, 6, .5)) drop-shadow(2px 4px 3px rgba(4, 8, 50, .38)) drop-shadow(6px 14px 16px rgba(4, 8, 60, .42)); }
-.stk-wrap.is-dragging { filter: drop-shadow(.5px 1px 0 rgba(20, 14, 6, .45)) drop-shadow(12px 28px 28px rgba(4, 8, 60, .5)); }
-.pimg .sheen { opacity: .4; }
-.stk-wrap:hover .sheen { opacity: .7; }
+   so the shadow falls down and right, and a still gloss
+   sits over the thread. Contrast and colour are lifted a little so the stitching stands out. */
+.stk-wrap { filter: contrast(1.22) saturate(1.12) drop-shadow(.5px 1px 0 rgba(20, 14, 6, .5)) drop-shadow(2px 4px 3px rgba(4, 8, 50, .38)) drop-shadow(6px 14px 16px rgba(4, 8, 60, .42)); }
+.stk-wrap.is-dragging { filter: contrast(1.22) saturate(1.12) drop-shadow(.5px 1px 0 rgba(20, 14, 6, .45)) drop-shadow(12px 28px 28px rgba(4, 8, 60, .5)); }
 
 /* Home hero: a quieter subtext (2026-12-23) */
 

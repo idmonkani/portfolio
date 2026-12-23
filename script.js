@@ -609,26 +609,6 @@ setInterval(tick, 15000);
   });
 })();
 
-/* Patch sheen: the light streak on each woven patch follows the pointer,
-   like a glossy thread catching light as you move around it. */
-(() => {
-  const wraps = [...document.querySelectorAll(".stk-wrap")];
-  if (!wraps.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let raf = 0, px = 0, py = 0;
-  const paint = () => {
-    raf = 0;
-    // measure every patch first, then write, so the page is laid out once; patches off screen are skipped
-    const rects = wraps.map((w) => w.getBoundingClientRect());
-    wraps.forEach((w, i) => {
-      const r = rects[i];
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const dx = (px - (r.left + r.width / 2)) / innerWidth, dy = (py - (r.top + r.height / 2)) / innerHeight;
-      w.style.setProperty("--sx", `${Math.max(0, Math.min(100, 50 - (dx + dy * 0.5) * 140))}%`);
-    });
-  };
-  addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
-})();
-
 /* ── Back to top: show after the hero, smooth scroll up ── */
 (() => {
   const btn = document.querySelector("[data-to-top]");
