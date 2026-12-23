@@ -2257,3 +2257,7 @@ html body .nav.one .sep { margin: 0; }
 .stk-wrap.is-dragging { filter: drop-shadow(.5px 1px 0 rgba(20, 14, 6, .45)) drop-shadow(12px 28px 28px rgba(4, 8, 60, .5)); }
 .pimg .sheen { opacity: .4; }
 .stk-wrap:hover .sheen { opacity: .7; }
+
+/* Home hero: a quieter subtext (2026-12-23) */
+html body .intro p.sub { font-size: 16px; line-height: 24px; }
+@media (max-width: 720px) { html body .intro p.sub { font-size: 14px; line-height: 20px; } }

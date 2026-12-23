@@ -15,7 +15,7 @@ html body .cs-list.is-stack .cs-card {
    Buttons follow one rule: lime on blue, brand blue on lime and white. */
 html body .cs-list.is-stack :is(.cs-cx, .cs-karbon, .cs-pet)  { --c: var(--brand); --t: #fff; --st-acc: var(--lime); --st-on: var(--ink); }
 html body .cs-list.is-stack :is(.cs-alf, .cs-cng, .cs-scoot)  { --c: var(--lime); --t: var(--ink); --st-acc: var(--brand); --st-on: #fff; }
-html body .cs-list.is-stack :is(.cs-comms, .cs-pill)          { --c: #fff; --sh: .1; --t: var(--ink); --st-acc: var(--brand); --st-on: #fff; }
+html body .cs-list.is-stack :is(.cs-comms, .cs-pill)          { --c: #fff; --sh: 0; --t: var(--ink); --st-acc: var(--brand); --st-on: #fff; }
 html body .cs-list.is-stack .cs-chowk                         { --c: #ff9a3c; --t: var(--ink); --st-acc: var(--ink); --st-on: #fff; }
 
 /* The heading stays pinned under the nav while its own cards stack below it.
@@ -42,6 +42,8 @@ html body .is-stack .cs-card::before { content: ""; position: absolute; z-index:
 .cs-card:not(:first-child) > .st-tab::before { right: 100%; background: radial-gradient(circle at 0 0, transparent 13.5px, color-mix(in srgb, #080a28 calc(var(--sh, .24) * 80%), var(--c)) 14px); }
 .st-tab b, .st-slot b { font-weight: 500; opacity: .7; font-variant-numeric: tabular-nums; }
 .st-slot { z-index: 0; top: 8px; height: calc(var(--tab-h) - 8px); color: var(--muted); border: 1.5px dashed rgba(20, 20, 20, .22); border-bottom: 0; transition: color .2s, border-color .2s; }
+.is-stack.is-full { --slot: calc(100% / var(--n)); }
+.is-full .cs-card > .st-last { width: calc(var(--slot) - 14px); }
 .st-slot:hover { color: var(--ink); border-color: rgba(20, 20, 20, .5); }
 
 /* The folder never changes size, so its top-left corner stays flush under its tab.
@@ -51,6 +53,9 @@ html body .is-stack .cs-card::before { content: ""; position: absolute; z-index:
   overflow: hidden; isolation: isolate; pointer-events: auto;
 }
 .cs-card:first-child > .st-body { border-top-left-radius: 0; }
+/* when the tabs fill the width, the last one runs straight down the folder's right edge */
+.is-full .cs-card:last-child > .st-body { border-top-right-radius: 0; }
+.is-full .cs-card > .st-last::after { display: none; }
 .st-in { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
   transform: translateY(calc(-28px * var(--p, 0))) scale(calc(1 - .08 * var(--p, 0))); transform-origin: 50% 0; }
 .st-body::after { content: ""; position: absolute; inset: 0; z-index: 3; background: #0c0e2b; opacity: calc(.42 * var(--p, 0)); pointer-events: none; }
@@ -96,9 +101,9 @@ html body .is-stack .cs-card .cs-media {
 @media (max-width: 600px) {
   .st-tab, .st-slot { left: calc(var(--i) * var(--slot) + 6px); width: calc(var(--slot) - 12px); font-size: 12px; line-height: 16px; border-radius: 12px 12px 0 0; }
   .cs-card:first-child > .st-tab { width: calc(var(--slot) - 6px); }
-  .st-tab::after, .st-tab::before { width: 6px; height: 6px; }
-  .st-tab::after { background: radial-gradient(circle at 100% 0, transparent 5.5px, color-mix(in srgb, #080a28 calc(var(--sh, .24) * 80%), var(--c)) 6px); }
-  .cs-card:not(:first-child) > .st-tab::before { background: radial-gradient(circle at 0 0, transparent 5.5px, color-mix(in srgb, #080a28 calc(var(--sh, .24) * 80%), var(--c)) 6px); }
+  /* straight sides on phones: there is no room for the curved feet */
+  html body .cs-card > .st-tab::after, html body .cs-card > .st-tab::before { display: none; }
+  .is-full .cs-card > .st-last { width: calc(var(--slot) - 6px); }
   .st-tab b, .st-slot b { display: none; }
   html body .is-stack .cs-card .cs-media { margin: 16px 16px 0; }
   html body .is-stack .cs-card .cs-text { padding: 20px 16px 16px; }

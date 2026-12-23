@@ -19,7 +19,7 @@
       const body = document.createElement("div"); body.className = "st-body";
       const inner = document.createElement("div"); inner.className = "st-in";
       inner.append(...card.childNodes); body.append(inner);
-      const tab = el("st-tab", label[i]);
+      const tab = el("st-tab" + (i === cards.length - 1 ? " st-last" : ""), label[i]);
       tab.addEventListener("click", go(i));
       card.append(tab, body);
       s.bodies.push(body);
@@ -27,7 +27,7 @@
     });
     /* dashed slots sit behind everything, inside the first folder */
     cards.slice(1).forEach((_, k) => {
-      const slot = el("st-slot", label[k + 1]); slot.style.setProperty("--i", k + 1);
+      const slot = el("st-slot" + (k === cards.length - 2 ? " st-last" : ""), label[k + 1]); slot.style.setProperty("--i", k + 1);
       slot.addEventListener("click", go(k + 1)); cards[0].prepend(slot);
     });
     list.style.setProperty("--n", cards.length);
@@ -58,6 +58,8 @@
       s.list.classList.add("is-stack");
       const cs = getComputedStyle(s.list), tab = parseFloat(cs.getPropertyValue("--tab-h"));
       s.gap = parseFloat(cs.rowGap);
+      /* tabs fill the whole width: the last one then sits flush with the right edge (see .is-full) */
+      s.list.classList.toggle("is-full", innerWidth <= 600 || s.cards.length * 196 >= s.list.clientWidth - 16);
       const text = Math.max(...s.bodies.map((b) => { const t = b.querySelector(".cs-text"); t.style.cssText = narrow ? "height:auto" : "height:auto;align-self:start"; const h = t.offsetHeight; t.style.cssText = ""; return h; }));
       const fit = (from) => { const room = vh - from - tab - 16; return { room, h: Math.max(text + (narrow ? 160 : 0), Math.min(room, narrow ? text + innerWidth * .62 : 580)) }; };
       /* heading pinned under the nav, folders right below it. Roomy spacing first, tighter on short screens */

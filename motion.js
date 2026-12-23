@@ -35,14 +35,20 @@
     return { ms: 1300 + n * 60, done: () => { h.innerHTML = html; h.classList.remove("mo-split", "mo-r", "go"); h.style.removeProperty("--lag"); } };
   }
 
+  /* phones: the first screen of About and Work comes in with the page, so its text must not move again (see motion.css) */
+  const phone = matchMedia("(max-width: 720px)").matches;
+  const still = ".ab-title, .page-note, .ab-portrait, .ab-lead, .ab-seek, #work > .wk-group:first-child, #work > .st-stage:first-child > .wk-group";
+
   $$(".reveal").forEach((el) => {
     if (el.closest(".intro")) return;               // the Home hero has its own entrance
+    if (phone && el.matches(still)) return;
     el.classList.add("mo-r");
     if (el.matches("h1, h2")) { const s = split(el); watch(el, s.ms, s.done); }
     else watch(el, 1100 + secs(el), () => el.classList.remove("mo-r", "go"));
   });
 
   $$(".is-stack .cs-card").forEach((c) => {
+    if (phone && c.getBoundingClientRect().top < innerHeight) return;
     const body = c.querySelector(".st-body");
     body.classList.add("mo-card");
     $$(".cs-text > *", body).forEach((x) => x.classList.contains("cs-eyebrow") && x.style.setProperty("--mo-o", ".72"));

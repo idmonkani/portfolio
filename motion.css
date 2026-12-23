@@ -22,7 +22,7 @@
   @keyframes mo-rise-back { from { transform: translateY(-6%) scale(.95); filter: brightness(.55); } }
 
   /* ── Reveals: a longer, softer settle ── */
-  html.js .reveal.mo-r, html.js .reveal.mo-r.in { opacity: 0; transform: translateY(32px); }
+  html.js .reveal.mo-r, html.js .reveal.mo-r.in { opacity: 0; transform: translateY(var(--mo-y, 32px)); transition: none; }
   html.js .reveal.mo-r.go { opacity: 1; transform: none; transition: opacity .7s ease calc(var(--delay, 0s) * 1.4), transform 1s var(--glide) calc(var(--delay, 0s) * 1.4); }
 
   /* ── Headlines: words rise out of the line, one after another ── */
@@ -62,7 +62,10 @@
   }
   @media (max-width: 720px) {
     html body #work::before { --mo-in: 12px; }
-    html.js .reveal.mo-r, html.js .reveal.mo-r.in { transform: translateY(24px); }
+    html { --mo-y: 24px; }   /* a variable, so it can never outrank the .go step above */
+    /* phones: whatever is on the first screen of About and Work arrives with the page itself and then stays put */
+    html.js :is(.ab-title, .page-note, .ab-portrait, .ab-lead, .ab-seek, #work > .wk-group:first-child, #work > .st-stage:first-child > .wk-group).reveal { opacity: 1; transform: none; transition: none; }
+    html body .is-stack .cs-card .cs-media { transition: none; }   /* covers sit at their tilt from the start */
   }
 }
 @media print { .mo-b, .mo-r, .mo-card .cs-text > *, .giant .ch { opacity: 1 !important; translate: none !important; transform: none !important; } .mo-w > i { transform: none !important; } }

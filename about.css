@@ -515,7 +515,9 @@ html body .page-note { max-width: 520px; margin-top: 16px; font-size: 16px; line
 html body .page-note { font-style: italic; font-synthesis: style; }
 
 /* Page header notes in the same italic serif + grey as the title phrase (2026-12-18) */
-html body .page-note { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-synthesis: none;
+/* stand-in while Instrument Serif loads: a system serif narrowed to the same width, so the line wraps the same way */
+@font-face { font-family: "Serif Stand-in"; font-style: italic; src: local("Georgia Italic"), local("Georgia-Italic"), local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Noto Serif Italic"), local("Noto Serif"); size-adjust: 78.5%; }
+html body .page-note { font-family: "Instrument Serif", "Serif Stand-in", Georgia, serif; font-style: italic; font-weight: 400; font-synthesis: none;
   color: var(--muted-2, #8c8c87); font-size: 24px; line-height: 32px; letter-spacing: -.005em; max-width: 640px; margin-top: 16px; }
 @media (max-width: 900px) { html body .page-note { font-size: 22px; line-height: 28px; } }
 @media (max-width: 600px) { html body .page-note { font-size: 20px; line-height: 28px; margin-top: 12px; } }
