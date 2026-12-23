@@ -376,6 +376,8 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
   --t-body: 1rem;  --t-small: .9375rem;  --t-sec: 1rem;  /* 16, 15, 16  paragraphs, small paragraphs, section labels */
   --t-ui: .8125rem;  --t-cap: .75rem;  /* 13, 12  menus and tags, captions */
 }
+/* phones: paragraphs 14, small paragraphs 13 */
+@media (max-width: 599px) { .sc > :not(.sc-next-sec), .sc-next-h { --t-lead: .875rem; --t-body: .875rem; --t-small: .8125rem; } }
 .sc-hero-h { font-size: var(--t-case); line-height: 1.2; }
 .sc-im-n { font-size: var(--t-title); line-height: 1.1; }
 .sc-h { font-size: var(--t-h3); line-height: 1.2; }
