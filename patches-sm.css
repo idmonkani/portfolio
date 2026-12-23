@@ -1,5 +1,5 @@
 /* Phone copy of patches.css: only the three patches phones show (Stanza, years, NID),
    sized for phone screens. index.html loads this instead of patches.css up to 720px wide. */
-.pimg-stanza { --img: url("/img/patches/sm/stanza-d3e96cab.webp"); aspect-ratio: 491 / 260; }
-.pimg-years { --img: url("/img/patches/sm/years-ca70748a.webp"); aspect-ratio: 560 / 557; }
-.pimg-nid { --img: url("/img/patches/sm/nid-7464980b.webp"); aspect-ratio: 407 / 560; }
+.pimg-stanza { --img: url("/img/patches/sm/stanza-c8d7fa67.webp"); aspect-ratio: 300 / 156; }
+.pimg-years { --img: url("/img/patches/sm/years-0ea62091.webp"); aspect-ratio: 300 / 298; }
+.pimg-nid { --img: url("/img/patches/sm/nid-de118654.webp"); aspect-ratio: 200 / 282; }

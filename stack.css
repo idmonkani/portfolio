@@ -183,7 +183,7 @@ html body #websites:not(.web-page) .section-note { color: rgba(255, 255, 255, .7
 .wt-card:nth-child(even) { margin-top: var(--drop); margin-bottom: calc(-1 * var(--drop)); }
 /* reveal owns transform, so the tilt and lift use rotate and translate */
 html body .wt-card { transition: rotate .6s var(--spring), translate .6s var(--spring), opacity .7s ease var(--delay, 0s), transform 1s cubic-bezier(.22, 1, .36, 1) var(--delay, 0s); }
-@media (hover: hover) { html body .wt-card:hover { rotate: 0deg; translate: 0 -10px; } .wt-card:hover .wt-go { background: var(--brand); } }
+@media (hover: hover) { html body .wt-card:hover { rotate: 0deg; translate: 0 -10px; } .wt-card:hover .wt-go { background: #0c0e29; } }
 .wt-card:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; rotate: 0deg; }
 .wt-shot { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 22px; background: #1b1c22; }
 .wt-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -194,7 +194,7 @@ html body .wt-card { transition: rotate .6s var(--spring), translate .6s var(--s
 .wt-kind::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 @media (max-width: 600px) { .wt-kind { font-size: 12px; line-height: 16px; } }
 .wt-name { display: block; margin-top: 4px; font-family: "Poppins", system-ui, sans-serif; font-weight: 600; font-size: 28px; line-height: 36px; letter-spacing: -.025em; }
-.wt-go { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 20px; border-radius: 999px; background: #0c0e29; color: #fff; font-family: var(--body); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; transition: background .3s; }
+.wt-go { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 20px; border-radius: 999px; background: var(--brand); color: #fff; font-family: var(--body); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; transition: background .3s; }
 @media (max-width: 1000px) {
   .wt-card { padding: 10px; border-radius: 26px; } .wt-shot { border-radius: 18px; }
   .wt-meta { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 8px 8px; }

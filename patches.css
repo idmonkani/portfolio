@@ -1,8 +1,8 @@
 /* Woven patch artwork: WebP files in /img/patches/ (loaded after first paint, preloaded in index.html). */
-.pimg-consumer { --img: url("/img/patches/consumer-62af824a.webp"); aspect-ratio: 560 / 259; }
-.pimg-years { --img: url("/img/patches/years-acb4ed1f.webp"); aspect-ratio: 560 / 557; }
-.pimg-nid { --img: url("/img/patches/nid-d5dd614c.webp"); aspect-ratio: 407 / 560; }
-.pimg-thinker { --img: url("/img/patches/thinker-12510497.webp"); aspect-ratio: 560 / 453; }
-.pimg-stanza { --img: url("/img/patches/stanza-51b7dd19.webp"); aspect-ratio: 491 / 260; }
-.pimg-hygge { --img: url("/img/patches/hygge-e02b6a79.webp"); aspect-ratio: 387 / 302; }
-.pimg-sustech { --img: url("/img/patches/sustech-9a05229d.webp"); aspect-ratio: 481 / 193; }
+.pimg-consumer { --img: url("/img/patches/consumer-7b7710df.webp"); aspect-ratio: 600 / 276; }
+.pimg-years { --img: url("/img/patches/years-59ab605d.webp"); aspect-ratio: 560 / 556; }
+.pimg-nid { --img: url("/img/patches/nid-acbf69eb.webp"); aspect-ratio: 380 / 535; }
+.pimg-thinker { --img: url("/img/patches/thinker-288072b5.webp"); aspect-ratio: 500 / 404; }
+.pimg-stanza { --img: url("/img/patches/stanza-6d2583ee.webp"); aspect-ratio: 600 / 311; }
+.pimg-hygge { --img: url("/img/patches/hygge-ce80e1ba.webp"); aspect-ratio: 460 / 356; }
+.pimg-sustech { --img: url("/img/patches/sustech-aa767789.webp"); aspect-ratio: 520 / 201; }
