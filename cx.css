@@ -372,8 +372,9 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
   --t-mid:   clamp(1.125rem, .963rem + .735vw, 1.625rem);     /* 18 → 26 */
   --t-quote: clamp(1rem, .768rem + .952vw, 1.625rem);         /* 16 → 26  design brief, pull quotes */
   --t-h4:    clamp(1rem, .907rem + .381vw, 1.25rem);          /* 16 → 20 */
-  --t-lead:  clamp(.875rem, .829rem + .19vw, 1rem);           /* 14 → 16 */
-  --t-body: .875rem;  --t-small: .8125rem;  --t-cap: .75rem;  /* 14, 13, 12 */
+  --t-lead:  clamp(1rem, .954rem + .19vw, 1.125rem);          /* 16 → 18 */
+  --t-body: 1rem;  --t-small: .9375rem;  --t-sec: .875rem;  /* 16, 15, 14  paragraphs, small paragraphs, section labels */
+  --t-ui: .8125rem;  --t-cap: .75rem;  /* 13, 12  menus and tags, captions */
 }
 .sc-hero-h { font-size: var(--t-case); line-height: 1.2; }
 .sc-im-n { font-size: var(--t-title); line-height: 1.1; }
@@ -383,8 +384,10 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 .sc-brief q, .sc-im-q { font-size: var(--t-quote); line-height: 1.4; }
 .sc-h3, .sc-sub, .sc-t, .sc-next-h, .sc-stat b, .sc-ins-top b, .sc-note h4, .sc-im-b { font-size: var(--t-h4); line-height: 1.3; }
 .sc-p, .sc-ins p, .sc-callout, .sc-brief-was, .sc-note p, .sc-checks li { font-size: var(--t-body); line-height: 1.6; }
-.sc-label, .sc-kicker, .sc figcaption, .sc-chip, .sc-route li, .sc-tags li { font-size: var(--t-cap); line-height: 1.45; }
-.sc-vid-tag, .sc-brief span, .sc-src, .sc-how-note, .sc-mini p, .sc-im-s, .sc-im-from p, .sc-tiles span, .toc a, .toc-fab { font-size: var(--t-small); line-height: 1.45; }
+.sc-label { font-size: var(--t-sec); line-height: 1.45; }
+.sc-kicker, .sc figcaption, .sc-chip, .sc-route li, .sc-tags li { font-size: var(--t-cap); line-height: 1.45; }
+.sc-how-note, .sc-mini p, .sc-im-from p { font-size: var(--t-small); line-height: 1.45; }
+.sc-vid-tag, .sc-brief span, .sc-src, .sc-im-s, .sc-tiles span, .toc a, .toc-fab { font-size: var(--t-ui); line-height: 1.45; }
 .sc-tag, .sc-role-tags li, .sc-q-k, .sc-role-n, .sc-new, .sc-old-cap, .sc-old-n, .sc-note-k, .sc-mini-k, .sc-im-from small, .sc-made, .sc-meta p > span { font-size: var(--t-label); line-height: 1.35; }
 .sc-meta p, .sc-oc .sc-t, .al-stats .sc-t, .sc-tiles b, .sc-mini b { font-size: var(--t-body); line-height: 1.5; }
 .sc-mini .sc-mini-k + b { font-size: var(--t-h4); line-height: 1.3; }

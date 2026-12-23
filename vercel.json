@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/(style|about|work|cx).css",
+      "source": "/(style|about|work|cx|stack|motion).css",
       "headers": [
         {
           "key": "Cache-Control",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/(cursor|sound|about|script|loader|lanyard).js",
+      "source": "/(cursor|sound|about|script|loader|lanyard|stack|motion|zoom|case-toc).js",
       "headers": [
         {
           "key": "Cache-Control",

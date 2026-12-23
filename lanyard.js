@@ -9,7 +9,7 @@
   var th = reduce ? 0 : 0.35, w = 0;        // swing angle (rad) and angular speed
   var len = reduce ? 0 : -260, lv = 0;      // extra strap length (px): starts pulled up, drops in
   var dragging = false, moved = 0, grab = null, lastTh = 0, lastT = 0;
-  var flipped = false, last = performance.now();
+  var flipped = false, last = performance.now(), running = false;
 
   function anchor() {
     var r = wrap.getBoundingClientRect();
@@ -29,16 +29,22 @@
       lv += (-170 * len - 11 * lv) * dt;    // strap springs back to rest length
       len += lv * dt;
     }
+    // at rest: stop, instead of redrawing the same frame forever
+    if (!dragging && Math.abs(th) + Math.abs(w) < 0.0005 && Math.abs(len) + Math.abs(lv) < 0.05) { th = w = len = lv = 0; running = false; render(); return; }
     render();
     requestAnimationFrame(step);
   }
+  function wake() { if (reduce || running) return; running = true; last = performance.now(); requestAnimationFrame(step); }
 
   /* brushing past nudges it */
-  var px = null, py = null;
+  var px = null, py = null, wasNear = false;
   addEventListener("pointermove", function (e) {
     if (dragging || e.pointerType === "touch") return;
     var r = badge.getBoundingClientRect(), pad = 40;
     var near = e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
+    if (!near && !wasNear) { px = e.clientX; py = e.clientY; return; }
+    wasNear = near;
+    if (near) wake();
     if (near && px !== null) w += Math.max(-1.2, Math.min(1.2, (e.clientX - px) * 0.018));
     // tilt toward the cursor while hovering
     if (near) {
@@ -55,7 +61,7 @@
   /* pull it */
   badge.addEventListener("pointerdown", function (e) {
     if (e.target.closest("a")) return;      // links on the back stay clickable
-    dragging = true; moved = 0;
+    dragging = true; moved = 0; wake();
     var a = anchor();
     grab = { d: Math.hypot(e.clientX - a.x, e.clientY - a.y) - len, x: e.clientX, y: e.clientY };
     lastTh = th; lastT = performance.now();
@@ -86,12 +92,12 @@
   function flip() {
     flipped = !flipped;
     badge.classList.toggle("is-flipped", flipped);
-    w += flipped ? 1.4 : -1.4;
+    w += flipped ? 1.4 : -1.4; wake();
   }
   badge.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
   });
 
   render();
-  if (!reduce) requestAnimationFrame(step);
+  wake();
 })();

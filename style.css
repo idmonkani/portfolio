@@ -1828,16 +1828,20 @@ html body .cs-card .cs-stats :is(.cs-stat, .cs-stat.hl) span { margin: var(--s-1
 .case-bar .nav.one .nx .nx-n { display: none; }
 
 /* Menu: every tab is the same width in the same place on every page, so nothing moves when the blue pill
-   moves and About is always the exact centre of the bar. On case study pages the back and Next areas match
-   each other, which keeps the three tabs centred there too (2026-12-23) */
-.nav { --tab: clamp(52px, min((100vw - 198px) / 3, 58.6px + 1.35vw), 90px); --side: clamp(56px, min(100vw - 318px, 67.5px + 1.15vw), 92px); }
+   moves and About is always the exact centre of the bar. Case study pages add a round
+   back arrow and Next around the same three tabs (2026-12-23) */
+.nav { --tab: clamp(52px, min((100vw - 198px) / 3, 58.6px + 1.35vw), 90px); --side: clamp(56px, 100vw - 318px, 76px); }
 html body .nav { gap: 6px; }
 html body .nav a { flex: none; justify-content: center; box-sizing: border-box; width: var(--tab); padding: 0; }
 /* the pill is 48px tall: each tab's touch area fills it, so it is over 44px without looking bigger */
 .nav a, .contact-btn { position: relative; }
 .nav a::after, .header .contact-btn::after { content: ""; position: absolute; inset: -6px 0; }
 .header .contact-btn::after { inset: -4px; }
-html body .nav.one a:is(.ic, .nx) { width: var(--side); }
+html body .nav.one .nx { width: var(--side); }
+html body .nav.one .ic { width: auto; height: 100%; aspect-ratio: 1; }   /* the back arrow sits in a circle */
+.nav.one .ic::after { inset: -6px; }
+/* the arrow is narrower than Next, so the bar moves over by half the difference and About stays centred */
+@media (min-width: 600px) { html body .nav.one { translate: calc((var(--side) - clamp(48px, 3vw, 56px) + 12px) / 2) 0; } }
 html body .nav.one .sep { margin: 0; }
 @media (max-width: 599px) { html body .nav { gap: 3px; } }
 

@@ -7,12 +7,14 @@
 
   /* start when a piece is a little way into the screen; anything already scrolled past just shows */
   const after = new Map();
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
+  const seen = (es, o) => es.forEach((e) => {
     if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
     const el = e.target, { ms, done } = after.get(el);
-    io.unobserve(el); el.classList.add("go"); setTimeout(done, ms);
-  }), { rootMargin: "0px 0px -9% 0px" });
-  const watch = (el, ms, done) => { after.set(el, { ms, done }); io.observe(el); };
+    o.unobserve(el); el.classList.add("go"); setTimeout(done, ms);
+  });
+  const io = new IntersectionObserver(seen, { rootMargin: "0px 0px -9% 0px" });
+  const early = new IntersectionObserver(seen, { rootMargin: "0px 0px 6% 0px" });   // case study blocks start just before they reach the screen
+  const watch = (el, ms, done, o = io) => { after.set(el, { ms, done }); o.observe(el); };
   const secs = (el) => (parseFloat(el.style.getPropertyValue("--delay")) || 0) * 1400;
 
   /* headlines: wrap each word, then put the original markup back once they have landed */
@@ -60,8 +62,8 @@
     const r = el.getBoundingClientRect(), pos = getComputedStyle(el).position;
     if (!r.height || r.top < innerHeight || pos === "absolute" || pos === "sticky" || pos === "fixed") return;
     el.classList.add("mo-b");
-    if (getComputedStyle(wrap).display === "grid") el.style.setProperty("--d", Math.min(i, 4) * 0.08 + "s");
-    watch(el, 1400, () => { el.classList.remove("mo-b", "go"); el.style.removeProperty("--d"); });
+    if (getComputedStyle(wrap).display === "grid") el.style.setProperty("--d", Math.min(i, 4) * 0.05 + "s");
+    watch(el, 1000, () => { el.classList.remove("mo-b", "go"); el.style.removeProperty("--d"); }, early);
   }));
 
   const giant = document.querySelector(".contact .giant");

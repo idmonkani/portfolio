@@ -425,7 +425,7 @@ const stickers = $$(".sticker", play);
   // ── autoplay ──
   const SPEED = 91; // px per second (1.3x of 70)
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let pos = 0, last = 0, holdUntil = 0, hovering = false, visible = false, mine = false;
+  let pos = 0, last = 0, holdUntil = 0, hovering = false, visible = false, mine = false, raf = 0;
   const hold = (ms = 2600) => { holdUntil = performance.now() + ms; };
   function tick(t) {
     const dt = last ? Math.min(64, t - last) : 0; last = t;
@@ -435,12 +435,11 @@ const stickers = $$(".sticker", play);
       if (pos >= w) pos -= w;
       mine = true; rail.scrollLeft = pos;
     } else pos = rail.scrollLeft;
-    requestAnimationFrame(tick);
+    raf = visible ? requestAnimationFrame(tick) : 0;   // sleeps while the rail is off screen
   }
   rail.addEventListener("scroll", () => { if (mine) { mine = false; return; } wrap(); pos = rail.scrollLeft; }, { passive: true });
   if (!still) {
-    new IntersectionObserver((es) => (visible = es[0].isIntersecting), { threshold: 0.2 }).observe(rail);
-    requestAnimationFrame(tick);
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { threshold: 0.2 }).observe(rail);
   }
   rail.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
   rail.addEventListener("pointerleave", () => { hovering = false; hold(600); });
@@ -618,8 +617,11 @@ setInterval(tick, 15000);
   let raf = 0, px = 0, py = 0;
   const paint = () => {
     raf = 0;
-    wraps.forEach((w) => {
-      const r = w.getBoundingClientRect();
+    // measure every patch first, then write, so the page is laid out once; patches off screen are skipped
+    const rects = wraps.map((w) => w.getBoundingClientRect());
+    wraps.forEach((w, i) => {
+      const r = rects[i];
+      if (r.bottom < 0 || r.top > innerHeight) return;
       const dx = (px - (r.left + r.width / 2)) / innerWidth, dy = (py - (r.top + r.height / 2)) / innerHeight;
       w.style.setProperty("--sx", `${Math.max(0, Math.min(100, 50 - (dx + dy * 0.5) * 140))}%`);
     });

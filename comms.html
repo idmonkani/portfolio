@@ -28,8 +28,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-bd51d639.woff2" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=140" />
-  <link rel="stylesheet" href="/cx.css?v=145" />
+  <link rel="stylesheet" href="/style.css?v=141" />
+  <link rel="stylesheet" href="/cx.css?v=146" />
   <link rel="stylesheet" href="/stack.css?v=28" />
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -57,7 +57,7 @@
     @keyframes cm-tap { 0% { transform: scale(.9); opacity: 1; box-shadow: 0 0 0 0 rgba(143, 220, 203, .5); } 70%, 100% { transform: scale(1.25); opacity: 0; box-shadow: 0 0 0 6px rgba(143, 220, 203, 0); } }
     .cm-fh-card, .cm-fh-call { position: absolute; z-index: 3; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); text-align: left; }
     .cm-fh-k { display: block; font-size: var(--t-label); line-height: 1.35; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8fdccb; }
-    .cm-fh-call p { margin: 0; font-size: var(--t-small); line-height: 1.45; color: rgba(255, 255, 255, .86); }
+    .cm-fh-call p { margin: 0; font-size: var(--t-ui); line-height: 1.45; color: rgba(255, 255, 255, .86); }
     @media (max-width: 899px) {
       .cm-fh-phone .cm-ph { -webkit-mask-image: linear-gradient(#000 52%, transparent 88%); mask-image: linear-gradient(#000 52%, transparent 88%); }
       .cm-fh-phone::before { inset: -20% -40% 0; }
@@ -70,11 +70,11 @@
       .cm-fh-in { left: max(3%, calc(50% - 540px)); top: 168px; width: 260px; }
       .cm-fh-stat { left: max(6%, calc(50% - 440px)); top: 372px; width: 200px; }
       .cm-fh-out { right: max(4%, calc(50% - 520px)); top: 336px; width: 220px; }
-      .cm-fh-card p { margin: 8px 0 0; font-size: var(--t-small); line-height: 1.45; color: rgba(255, 255, 255, .8); }
+      .cm-fh-card p { margin: 8px 0 0; font-size: var(--t-ui); line-height: 1.45; color: rgba(255, 255, 255, .8); }
       .cm-fh-card b { display: block; margin-top: 8px; font-size: var(--t-h3); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
       .cm-fh-stat p { margin-top: 0; color: rgba(255, 255, 255, .6); }
       .cm-fh-card ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
-      .cm-fh-card li { display: flex; align-items: center; gap: 12px; font-size: var(--t-small); line-height: 1.45; font-weight: 500; }
+      .cm-fh-card li { display: flex; align-items: center; gap: 12px; font-size: var(--t-ui); line-height: 1.45; font-weight: 500; }
       .cm-fh-card li svg { flex: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: rgba(78, 195, 176, .2); color: #8fdccb; }
       .cm-fh-call { left: calc(50% + var(--pw) * .625); top: calc(72px + var(--pw) * .175); width: 220px; padding: 16px 20px; border-radius: var(--cs-r); }
       .cm-fh-call p { margin-top: 4px; }
@@ -96,7 +96,7 @@
     .cm-ai { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; font-size: var(--t-label); line-height: 1.35; letter-spacing: .02em; white-space: nowrap; }
     .cm-ai::before, .cm-who.ai::before { content: ""; flex: none; width: 10px; height: 16px; background: url("/img/comms/sybil-mark-90cd55cd.webp") center / contain no-repeat; }
     @keyframes cm-ping { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
-    .cm-key { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-4) 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--sc-soft); }
+    .cm-key { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-4) 0 0; font-size: var(--t-ui); line-height: 1.45; color: var(--sc-soft); }
     /* ── Labels, sub headings ── */
     .cm-fixes, .cm-fn, .cm-jd b, .cm-why > span, .cm-why-out dt, .cm-feat-k { font-size: var(--t-label); line-height: 1.35; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sc-soft); }
     .cm-fixes { margin: 0 0 var(--s-2); }
@@ -211,7 +211,7 @@
     .cm-who { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(0,0,0,.06); color: #3a3a3a; font-size: var(--t-label); line-height: 1.35; font-weight: 500; white-space: nowrap; }
     .cm-who.hu { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.16); color: var(--ink); }
     @media (min-width: 900px) { .cm-row { grid-template-columns: 1fr 120px 2fr; } .cm-how { grid-column: auto; } }
-    .cm-attr { margin: var(--s-3) 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--sc-soft); }
+    .cm-attr { margin: var(--s-3) 0 0; font-size: var(--t-ui); line-height: 1.45; color: var(--sc-soft); }
     .sc-sec .cm-guard .sc-ai-col, .sc-sec .cm-flow .sc-q-step { background: #fff; }
     @media (min-width: 600px) { .sc-q-flow.cm-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 900px) { .sc-q-flow.cm-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -224,13 +224,13 @@
     .cm-feat-t { margin: var(--s-1) 0 var(--gap); font-size: var(--t-h4); line-height: 1.3; font-weight: 500; color: rgba(255,255,255,.9); }
     .cm-feat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--gap); margin-top: auto; padding-top: var(--gap); border-top: 1px solid rgba(255,255,255,.14); }
     .cm-feat-v { display: block; font-size: var(--t-h4); line-height: 1.3; font-weight: 600; }
-    .cm-feat-l { display: block; margin-top: 2px; font-size: var(--t-small); line-height: 1.45; color: rgba(255,255,255,.65); }
+    .cm-feat-l { display: block; margin-top: 2px; font-size: var(--t-ui); line-height: 1.45; color: rgba(255,255,255,.65); }
     @media (min-width: 600px) { .al-stats .cm-feat { grid-column: 1 / -1; } .cm-feat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (min-width: 900px) { .al-stats .cm-feat { grid-column: span 2; } }
     @media (prefers-reduced-motion: reduce) { .cm-tap, .cm-ai, .cm-who.ai, .cm-shimmer::after { animation: none; } }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","url":"https://www.animeshchandra.com/comms","name":"AI Product Design Case Study: Stanza Comms | Animesh Chandra","description":"Animesh Chandra designed an AI-assisted resident communications workflow for Stanza Living, used by 95% of active staff. See the research, iterations and outcomes.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://www.animeshchandra.com/#website","name":"Animesh Chandra","url":"https://www.animeshchandra.com/"},"author":{"@type":"Person","@id":"https://www.animeshchandra.com/#person","name":"Animesh Chandra","alternateName":"Ani","url":"https://www.animeshchandra.com/","sameAs":["https://www.linkedin.com/in/animesh-chandra-45b0651a8"]}}</script>
-  <link rel="stylesheet" href="/motion.css?v=4" />
+  <link rel="stylesheet" href="/motion.css?v=5" />
   <script>addEventListener("pagereveal", function (e) { try { var a = navigation.activation; if (e.viewTransition && a.navigationType === "traverse" && a.entry.index < a.from.index) e.viewTransition.types.add("back"); } catch (_) {} });</script>
 </head>
 <body id="top" class="page-case">
@@ -612,9 +612,9 @@
   <script src="/about.js?v=28" defer></script>
   <script src="/zoom.js?v=1" defer></script>
   <script src="/case-toc.js?v=9" defer></script>
-  <script src="/motion.js?v=3" defer></script>
+  <script src="/motion.js?v=4" defer></script>
   <script type="speculationrules">
-  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}]}, "eagerness": "eager"}]}
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "eager"}]}
   </script>
 </body>
 </html>
