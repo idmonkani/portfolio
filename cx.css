@@ -359,6 +359,8 @@ main.sc { --display: "Bricolage Rupee", "Poppins", system-ui, sans-serif; font-s
 .toc ol a.is-cur { color: var(--sc-blue, var(--brand)); }
 /* the cursor's name tag steps aside so it never covers the chapter names */
 body:has(.toc:hover) .cur-tag { opacity: 0; }
+/* the tag hangs below and right of the pointer, so it also hides just above and left of the list */
+@media (min-width: 1200px) { .toc::before { content: ""; position: absolute; z-index: -1; inset: -64px 0 -8px -64px; } }
 @media (max-width: 1199px) {
   .toc.is-open .toc-fab svg { rotate: 180deg; }
 }
@@ -390,7 +392,9 @@ body:has(.toc:hover) .cur-tag { opacity: 0; }
 .sc-label { font-size: var(--t-sec); line-height: 1.45; }
 .sc-kicker, .sc figcaption, .sc-chip, .sc-route li, .sc-tags li { font-size: var(--t-cap); line-height: 1.45; }
 .sc-how-note, .sc-mini p, .sc-im-from p { font-size: var(--t-small); line-height: 1.45; }
-.sc-vid-tag, .sc-brief span, .sc-src, .sc-im-s, .sc-tiles span, .toc a, .toc-fab { font-size: var(--t-ui); line-height: 1.45; }
+.sc-vid-tag, .sc-brief span, .sc-src, .sc-im-s, .sc-tiles span { font-size: var(--t-ui); line-height: 1.45; }
+/* the chapter menu sits outside main, so it takes the site's own 14px from :root */
+.toc a, .toc-fab { font-size: var(--t-small); line-height: 1.45; }
 .sc-tag, .sc-role-tags li, .sc-q-k, .sc-role-n, .sc-new, .sc-old-cap, .sc-old-n, .sc-note-k, .sc-mini-k, .sc-im-from small, .sc-made, .sc-meta p > span { font-size: var(--t-label); line-height: 1.35; }
 .sc-meta p, .sc-oc .sc-t, .al-stats .sc-t, .sc-tiles b, .sc-mini b { font-size: var(--t-body); line-height: 1.5; }
 .sc-mini .sc-mini-k + b { font-size: var(--t-h4); line-height: 1.3; }
