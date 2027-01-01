@@ -61,7 +61,10 @@
       /* tabs fill the whole width: the last one then sits flush with the right edge (see .is-full) */
       s.list.classList.toggle("is-full", innerWidth < 600 || s.cards.length * 196 >= s.list.clientWidth - 16);
       const text = Math.max(...s.bodies.map((b) => { const t = b.querySelector(".cs-text"); t.style.cssText = narrow ? "height:auto" : "height:auto;align-self:start"; const h = t.offsetHeight; t.style.cssText = ""; return h; }));
-      const fit = (from) => { const room = vh - from - tab - 16; return { room, h: Math.max(text + (narrow ? 160 : 0), Math.min(room, narrow ? text + innerWidth * .62 : 580)) }; };
+      /* narrow: the cover is 6:5 on phones and 4:3 on tablets. Wide: the whole folder is 2:1 */
+      const w = s.list.clientWidth, pad = parseFloat(getComputedStyle(s.bodies[0].querySelector(".cs-text")).paddingLeft);
+      const ideal = narrow ? text + pad + (w - 2 * pad) * (innerWidth < 600 ? 5 / 6 : 3 / 4) : Math.min(580, w / 2);
+      const fit = (from) => { const room = vh - from - tab - 16; return { room, h: Math.max(text + (narrow ? 160 : 0), Math.min(room, ideal)) }; };
       /* heading pinned under the nav, folders right below it. Roomy spacing first, tighter on short screens */
       let pin = 0;
       if (s.head) {
@@ -70,10 +73,10 @@
           const from = Math.round((top - (narrow ? 8 : 16)) + above + hh + below), room = vh - from - tab - 16;
           pin = room >= least ? from : 0;
           if (pin) { s.gapHead = below; s.headTop = from - below - hh; }
-          if (room >= (narrow ? text + 200 : 500)) break;
+          if (room >= (narrow ? text + 200 : Math.min(500, ideal))) break;
         }
       }
-      if (pin) { s.top = pin; s.h = Math.max(text + (narrow ? 112 : 0), Math.min(vh - pin - tab - 16, narrow ? text + innerWidth * .62 : 580)); }
+      if (pin) { s.top = pin; s.h = Math.max(text + (narrow ? 112 : 0), Math.min(vh - pin - tab - 16, ideal)); }
       else {
         s.h = fit(top).h;
         /* a folder taller than the screen pins higher, so its button is never cut off */

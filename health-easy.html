@@ -73,8 +73,8 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
-  <link rel="stylesheet" href="/motion.css?v=6" />
-  <script>try { if (document.referrer && new URL(document.referrer).origin === location.origin) document.documentElement.classList.add("hop"); } catch (_) {}</script>
+  <link rel="stylesheet" href="/motion.css?v=7" />
+  <script>try { ((d, s) => { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add("hop"); const h = JSON.parse(s.getItem("ac-hop")); s.setItem("ac-hop", "null"); if (h && h.to === location.pathname && Date.now() - h.t < 8000) { d.classList.add("swap", "swap-" + h.dir); for (const k in h.v) d.style.setProperty(k, h.v[k]); } })(document.documentElement, sessionStorage); } catch (_) {}</script>
 </head>
 <body id="top">
   <div class="case-wrap">
@@ -136,6 +136,7 @@
   </script>
   <script src="/about.js?v=30" defer></script>
   <script src="/warm.js?v=1" defer></script>
+  <script src="/page-turn.js?v=1" defer></script>
   <script type="speculationrules">
   {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "eager"}]}
   </script>

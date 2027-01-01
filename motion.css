@@ -10,6 +10,30 @@
   html.js .reveal.mo-r, html.js .reveal.mo-r.in { opacity: 0; transform: translateY(var(--mo-y, 32px)); transition: none; }
   html.js .reveal.mo-r.go { opacity: 1; transform: none; transition: opacity .7s ease calc(var(--delay, 0s) * 1.4), transform 1s var(--glide) calc(var(--delay, 0s) * 1.4); }
 
+  /* ── Switching pages: the new page is already there, and a sheet in the old page's colour slides off it.
+     Nothing waits for it, and only transforms move, so it costs no loading time. page-turn.js stores the colour,
+     direction and menu distance on the click; the small script in each page's head puts them on <html> ── */
+  html.swap::before, html.swap::after { content: ""; position: fixed; z-index: 900; pointer-events: none; will-change: transform; animation: swap-off .6s cubic-bezier(.3, .35, .1, 1) both; }
+  html.swap::after { background: var(--sw-c); }
+  html.swap::before { background: var(--sw-e); animation-duration: .74s; }        /* a thin band of accent follows the sheet */
+  html.swap-next { --sw-x: -101%; --sw-in: 40px; }
+  html.swap-prev { --sw-x: 101%; --sw-in: -40px; }
+  html.swap-next::before, html.swap-next::after { inset: 0 -16vw 0 0; border-radius: 0 16vw 16vw 0 / 0 50% 50% 0; }
+  html.swap-prev::before, html.swap-prev::after { inset: 0 0 0 -16vw; border-radius: 16vw 0 0 16vw / 50% 0 0 50%; }
+  html.swap-open { --sw-y: -101%; }
+  html.swap-shut { --sw-y: 101%; }
+  html.swap-open::before, html.swap-open::after { inset: 0 0 -16vh; border-radius: 0 0 50% 50% / 0 0 16vh 16vh; }
+  html.swap-shut::before, html.swap-shut::after { inset: -16vh 0 0; border-radius: 50% 50% 0 0 / 16vh 16vh 0 0; }
+  @keyframes swap-off { to { transform: translate3d(var(--sw-x, 0), var(--sw-y, 0), 0); } }
+  html.swap main .reveal { animation: swap-in .8s var(--glide); }
+  @keyframes swap-in { from { translate: var(--sw-in, 0) 0; } }
+  /* the menu stays above the sheet, and its blue pill glides over from the tab you left */
+  html.swap :is(.header, .case-bar) { z-index: 950; }
+  html.swap .nav a.is-active { background: none; isolation: isolate; animation: swap-word .3s ease-out .1s both; }
+  html.swap .nav a.is-active::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--brand); animation: swap-pill .55s var(--glide) both; }
+  @keyframes swap-pill { from { transform: translateX(var(--sw-pill, 0)); } }
+  @keyframes swap-word { from { color: var(--ink); } }
+
   /* ── Headlines: words rise out of the line, one after another ── */
   html.js .reveal.mo-r.mo-split, html.js .reveal.mo-r.mo-split.in, html.js .reveal.mo-r.mo-split.go { opacity: 1; transform: none; transition: none; }
   .mo-w { display: inline-block; clip-path: inset(-.15em -.2em -.22em -.2em); }

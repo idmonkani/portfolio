@@ -29,7 +29,7 @@
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="/style.css?v=151" />
-  <link rel="stylesheet" href="/stack.css?v=29" />
+  <link rel="stylesheet" href="/stack.css?v=30" />
   <!-- above-the-fold: fonts and the ID photo -->
   <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolagegrotesque-0a5ff3ae.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/instrumentserif-6c8e8a29.woff2" crossorigin />
@@ -52,8 +52,8 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
-  <link rel="stylesheet" href="/motion.css?v=6" />
-  <script>try { if (document.referrer && new URL(document.referrer).origin === location.origin) document.documentElement.classList.add("hop"); } catch (_) {}</script>
+  <link rel="stylesheet" href="/motion.css?v=7" />
+  <script>try { ((d, s) => { if (document.referrer && new URL(document.referrer).origin === location.origin) d.classList.add("hop"); const h = JSON.parse(s.getItem("ac-hop")); s.setItem("ac-hop", "null"); if (h && h.to === location.pathname && Date.now() - h.t < 8000) { d.classList.add("swap", "swap-" + h.dir); for (const k in h.v) d.style.setProperty(k, h.v[k]); } })(document.documentElement, sessionStorage); } catch (_) {}</script>
   <!-- files the other tabs need, fetched while this page is idle -->
   <link rel="prefetch" as="style" href="/about.css?v=61" />
   <link rel="prefetch" as="style" href="/work.css?v=16" />
@@ -356,10 +356,11 @@
   <script src="/loader.js?v=6" defer></script>
 
   <script src="/script.js?v=34" defer></script>
-  <script src="/stack.js?v=10" defer></script>
+  <script src="/stack.js?v=11" defer></script>
   <script src="/lanyard.js?v=4" defer></script>
   <script src="/motion.js?v=5" defer></script>
   <script src="/warm.js?v=1" defer></script>
+  <script src="/page-turn.js?v=1" defer></script>
   <script type="speculationrules">
   {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "eager"}]}
   </script>

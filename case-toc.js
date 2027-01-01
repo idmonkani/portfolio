@@ -34,7 +34,7 @@
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = "#" + s.id;
-    a.innerHTML = '<i aria-hidden="true"></i><span>' + s.dataset.toc + "</span>";
+    a.innerHTML = "<span>" + s.dataset.toc + "</span>";
     a.addEventListener("click", (e) => {
       e.preventDefault();
       s.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "start" });
@@ -44,6 +44,11 @@
     li.append(a); ol.append(li);
     return a;
   });
+  const mark = document.createElement("li");
+  mark.className = "toc-mark";
+  mark.setAttribute("role", "presentation");
+  mark.setAttribute("aria-hidden", "true");
+  ol.append(mark);
   nav.append(ol, fab);
   document.body.append(nav);
 
@@ -52,6 +57,14 @@
   const nextSec = document.querySelector(".sc-next-sec"); // navy: the index leaves before it
   const firstWrap = secs[0].querySelector(".sc-wrap") || secs[0];
   let cur = -1, ticking = false;
+
+  /* where the marker rests: the middle of the current chapter's row */
+  const mid = (a) => a.offsetTop + a.offsetHeight / 2;
+  const place = () => {
+    if (cur < 0) return;
+    ol.style.setProperty("--y0", mid(links[0]) + "px");
+    ol.style.setProperty("--y", mid(links[cur]) + "px");
+  };
 
   const update = () => {
     ticking = false;
@@ -65,6 +78,7 @@
         if (i === idx) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
       });
       fabCur.textContent = secs[idx].dataset.toc;
+      place();
     }
     const startTop = firstWrap.getBoundingClientRect().top;
     if (wide.matches) {
@@ -87,14 +101,14 @@
     if (!wide.matches) { nav.style.left = ""; return; }
     const contentLeft = firstWrap.getBoundingClientRect().left + parseFloat(getComputedStyle(firstWrap).paddingLeft);
     /* centre the list in the gutter between the screen edge and the content */
-    const w = Math.max(...[...nav.querySelectorAll("ol a")].map(a => { const r = document.createRange(); r.selectNodeContents(a); return r.getBoundingClientRect().width; }), 0) || nav.offsetWidth;
+    const w = Math.max(...links.map((a) => a.firstChild.getBoundingClientRect().right)) - ol.getBoundingClientRect().left;
     nav.style.left = Math.max(24, Math.round((contentLeft - w) / 2)) + "px";
   };
 
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", () => { fit(); onScroll(); });
-  addEventListener("load", () => { fit(); update(); });
+  addEventListener("resize", () => { fit(); place(); onScroll(); });
+  addEventListener("load", () => { fit(); place(); update(); });
   fit();
   update();
 })();
