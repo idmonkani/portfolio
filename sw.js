@@ -5,7 +5,7 @@
    the visitor gets /404.html (kept in this cache) in the matching state:
    offline · slow · server. That page retries and reloads by itself.
    ───────────────────────────────────────────── */
-const CACHE = "ac-error-v2";
+const CACHE = "ac-error-v3";
 const PAGE = "/404.html";
 const SLOW_MS = 15000;
 const ASSETS = [

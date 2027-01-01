@@ -445,15 +445,7 @@ a.pill:active, button.pill:active { transform: translateY(3px); box-shadow: 0 1p
   transform-origin: 50% 50%;
   transition: transform .75s var(--spring) var(--in, 0s), opacity .25s ease var(--in, 0s);
 }
-.pimg { position: relative; background: var(--img) center / contain no-repeat; }
-.pimg .sheen {
-  position: absolute; inset: 0; pointer-events: none;
-  -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat;
-  /* soft light from the top left, fading to a little shade. It blends into the artwork, so it brightens the raised
-     threads and never sits on top as a white film */
-  background: linear-gradient(150deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.22) 32%, rgba(255,255,255,0) 58%, rgba(0,0,0,.16) 100%);
-  mix-blend-mode: overlay;
-}
+.pimg img { display: block; width: 100%; height: auto; pointer-events: none; }
 
 /* sticker size scales with the viewport: 1 at ~1700×960 (15"), smaller on 13"/tablet/phone */
 .intro { --k: min(1px, 100vw / 1700, 100svh / 960); }

@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://cdn.loom.com" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=150" />
+  <link rel="stylesheet" href="/style.css?v=151" />
   <style>
     body { background: #fff; }
     /* the case study fills one screen; scrolling past its end carries on into the footer */
@@ -93,7 +93,7 @@
       .case-wrap { height: auto; }
       .case-intro { display: block; padding: calc(var(--bar-h, 72px) + var(--s-5)) var(--gutter) var(--s-5); }
       .case-intro .mono {  color: var(--g); letter-spacing: .06em; }
-      .case-intro h1 { font-family: var(--display); font-weight: 800;  letter-spacing: -.03em;  margin: var(--s-2) 0; }
+      .case-intro h1 { font-family: var(--display); font-weight: 720;  letter-spacing: -.03em;  margin: var(--s-2) 0; }
       .case-intro p:last-child {  color: var(--g);  }
       .case-frame { flex: none; aspect-ratio: 16 / 9; margin: 0 var(--gutter); border-radius: 16px; overflow: hidden; background: #111; }
     }
@@ -189,6 +189,7 @@
     })();
   </script>
   <script src="/about.js?v=30" defer></script>
+  <script src="/warm.js?v=1" defer></script>
   <script type="speculationrules">
   {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/#*"}}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "eager"}]}
   </script>

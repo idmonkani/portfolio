@@ -342,12 +342,12 @@ const stickers = $$(".sticker", play);
     tEl.textContent = took + "s"; mEl.textContent = "All matched";
     play.classList.add("is-won");
     $(".pg-win-chip", card).textContent = "9/9 · " + took + "s";
-    $(".pg-win-p", card).textContent = "All nine in " + took + " seconds. That's the off-the-clock me, pieced together by you.";
+    $(".pg-win-p", card).textContent = "All nine in " + took + " seconds. That’s the off-the-clock me, pieced together by you.";
     setTimeout(() => { if (state !== "won") return; play.classList.add("is-done"); card.classList.add("on"); $(".pg-win-btn", card).focus({ preventScroll: true }); }, 1100);
     winT = setTimeout(reset, 9000);
   }
   function lose() {
-    stop(); state = "up"; tEl.textContent = "0:00"; mEl.textContent = "Time's up";
+    stop(); state = "up"; tEl.textContent = "0:00"; mEl.textContent = "Time’s up";
     play.classList.add("is-up");
     setTimeout(() => { play.classList.remove("is-up"); pileAll(true); state = "idle"; tEl.textContent = fmt(LIMIT); mEl.textContent = "Try again"; }, 1200);
   }
