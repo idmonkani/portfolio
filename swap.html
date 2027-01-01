@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script>if (/Win/.test(navigator.platform || "") || /Windows/.test(navigator.userAgent)) document.documentElement.classList.add("is-win");</script>
   <script>if (!navigator.webdriver) document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="/style.css?v=149" />
+  <link rel="stylesheet" href="/style.css?v=150" />
   <style>
     body { background: #fff; }
     /* the case study fills one screen; scrolling past its end carries on into the footer */
@@ -73,8 +73,8 @@
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });</script>
-  <link rel="stylesheet" href="/motion.css?v=5" />
-  <script>addEventListener("pagereveal", function (e) { try { var a = navigation.activation; if (e.viewTransition && a.navigationType === "traverse" && a.entry.index < a.from.index) e.viewTransition.types.add("back"); } catch (_) {} });</script>
+  <link rel="stylesheet" href="/motion.css?v=6" />
+  <script>try { if (document.referrer && new URL(document.referrer).origin === location.origin) document.documentElement.classList.add("hop"); } catch (_) {}</script>
 </head>
 <body id="top">
   <div class="case-wrap">

@@ -1,27 +1,12 @@
-/* Site motion (2026-12-23). One idea: every page and section behaves like a folder sliding over the last.
+/* Site motion (2026-12-23). One idea: every section settles in as you reach it.
    To switch it all off, remove motion.css and motion.js from the pages.
    Everything sits inside no-preference, so reduced-motion visitors get the plain site. */
 @media (prefers-reduced-motion: no-preference) {
   :root { --glide: cubic-bezier(.22, 1, .36, 1); }
 
-  /* ── Page to page: the new page slides up over the old one, which sinks back ── */
-  ::view-transition { background: #0c0e29; }
-  ::view-transition-image-pair(root) { isolation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .6s; animation-timing-function: var(--glide); animation-fill-mode: both; }
-  ::view-transition-old(root) { z-index: 1; animation-name: mo-sink; }
-  ::view-transition-new(root) { z-index: 2; animation-name: mo-sheet; }
-  .header .contact-btn { view-transition-name: site-contact; }
-  .header .sound { view-transition-name: site-sound; }
-  ::view-transition-group(site-nav), ::view-transition-group(site-contact), ::view-transition-group(site-sound) { z-index: 5; animation-duration: .45s; animation-timing-function: var(--glide); }
-  @keyframes mo-sheet { from { transform: translateY(100%); clip-path: inset(0 round 40px 40px 0 0); } to { transform: none; clip-path: inset(0 round 0); } }
-  @keyframes mo-sink { to { transform: translateY(-6%) scale(.95); filter: brightness(.55); } }
-  /* going back: the page on top slides away and the one below comes forward */
-  html:active-view-transition-type(back)::view-transition-old(root) { z-index: 2; animation-name: mo-sheet-out; }
-  html:active-view-transition-type(back)::view-transition-new(root) { z-index: 1; animation-name: mo-rise-back; }
-  @keyframes mo-sheet-out { to { transform: translateY(100%); clip-path: inset(0 round 40px 40px 0 0); } }
-  @keyframes mo-rise-back { from { transform: translateY(-6%) scale(.95); filter: brightness(.55); } }
-
   /* ── Reveals: a longer, softer settle ── */
+  /* coming from another page of this site: the first screen is simply there; motion.js hides only what sits below it */
+  html.js.hop .reveal { opacity: 1; transform: none; transition: none; }
   html.js .reveal.mo-r, html.js .reveal.mo-r.in { opacity: 0; transform: translateY(var(--mo-y, 32px)); transition: none; }
   html.js .reveal.mo-r.go { opacity: 1; transform: none; transition: opacity .7s ease calc(var(--delay, 0s) * 1.4), transform 1s var(--glide) calc(var(--delay, 0s) * 1.4); }
 

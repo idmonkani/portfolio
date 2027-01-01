@@ -41,8 +41,13 @@
   const phone = matchMedia("(max-width: 599px)").matches;
   const still = ".ab-title, .page-note, .ab-portrait, .ab-lead, .ab-seek, #work > .wk-group:first-child, #work > .st-stage:first-child > .wk-group";
 
+  /* switched here from another page of the site: whatever is on the first screen stays put */
+  const hop = document.documentElement.classList.contains("hop");
+  const first = new Set(hop ? $$(".reveal, .is-stack .cs-card").filter((el) => !el.closest(".contact") && el.getBoundingClientRect().top < innerHeight) : []);
+
   $$(".reveal").forEach((el) => {
     if (el.closest(".intro")) return;               // the Home hero has its own entrance
+    if (first.has(el)) return;
     if (phone && el.matches(still)) return;
     el.classList.add("mo-r");
     if (el.matches("h1, h2")) { const s = split(el); watch(el, s.ms, s.done); }
@@ -50,7 +55,7 @@
   });
 
   $$(".is-stack .cs-card").forEach((c) => {
-    if (phone && c.getBoundingClientRect().top < innerHeight) return;
+    if (first.has(c) || (phone && c.getBoundingClientRect().top < innerHeight)) return;
     const body = c.querySelector(".st-body");
     body.classList.add("mo-card");
     $$(".cs-text > *", body).forEach((x) => x.classList.contains("cs-eyebrow") && x.style.setProperty("--mo-o", ".72"));
