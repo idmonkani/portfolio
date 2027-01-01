@@ -109,6 +109,12 @@
 }
 .tile:nth-child(3n) { border-right: 0; }
 .tile:nth-last-child(-n + 3) { border-bottom: 0; }
+/* five tools: three on top, two sharing the bottom row */
+.tiles-5 { grid-template-columns: repeat(6, 1fr); }
+.tiles-5 .tile { grid-column: span 2; }
+.tiles-5 .tile:nth-child(n + 4) { grid-column: span 3; }
+.tiles-5 .tile:nth-child(3) { border-bottom: 1px solid var(--line); }
+.tiles-5 .tile:last-child { border-right: 0; }
 /* tool icons: real embroidered patches, lying on the dotted mat with a soft contact shadow */
 .tile b {
   display: block; width: 74px; height: 74px; background: var(--img) center / contain no-repeat;
